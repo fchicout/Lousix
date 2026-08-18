@@ -1,0 +1,147 @@
+/* ==========================================================================
+   Slide Specific Layouts & Custom Grids
+   ========================================================================== */
+
+/* Bio Split Layout */
+.bio-split {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 36px;
+  align-items: center;
+  margin-top: 16px;
+}
+
+.bio-photo-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.bio-photo-wrapper img.portrait {
+  border-radius: var(--radius-md);
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
+}
+
+.bio-photo-wrapper img.qr {
+  position: absolute;
+  bottom: -20px;
+  left: -15px;
+  width: 90px;
+  height: 90px;
+  background-color: white;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--accent-secondary);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+  z-index: 10;
+}
+
+.bio-info h3 {
+  font-size: 1.1rem;
+  color: var(--accent-secondary);
+  font-weight: 500;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 8px;
+}
+
+/* 3-Block Roadmap Cards */
+.block-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.block-card {
+  background: rgba(17, 24, 39, 0.8);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+}
+
+.block-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent-primary);
+}
+
+.block-card .block-tag {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.block-card.b1 .block-tag { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+.block-card.b2 .block-tag { background: rgba(56, 189, 248, 0.2); color: #7dd3fc; }
+.block-card.b3 .block-tag { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+
+.block-card h4 {
+  font-size: 1.1rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+}
+
+.block-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Memory Diagram Grid */
+.memory-diagram {
+  margin: 24px 0;
+  padding: 18px;
+  background: #090d16;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.memory-diagram .diagram-title {
+  font-size: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--accent-primary);
+  margin-bottom: 12px;
+}
+
+.memory-cells {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.cell {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  text-align: center;
+}
+
+.cell .field-name {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent-secondary);
+  font-size: 0.95rem;
+}
+
+.cell .field-type {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Side by Side Split */
+.split-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}

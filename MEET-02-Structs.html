@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet 02: Structs e Consistência de Dados em C — Coding 2026.2</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Modular Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --primary-teal: #10B981;      /* Emerald Primary Accent */
+      --primary-teal-glow: rgba(16, 185, 129, 0.45);
+      --secondary-amber: #F59E0B;   /* Amber Highlight */
+      --secondary-emerald: #06B6D4; /* Cyan Accent */
+    }
+
+    .top-bar .institution-tag {
+      color: var(--primary-teal);
+    }
+    .top-bar .badge-delivery {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--primary-teal);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .code-container {
+      background-color: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0.8rem 0;
+    }
+    .code-header {
+      background: #111827;
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    pre.code-block {
+      background-color: #090d16;
+      padding: 14px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .sprint-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .sprint-1 { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+
+    .arena-banner {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.15));
+      border: 1px solid var(--primary-teal);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .arena-banner .url {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--secondary-amber);
+    }
+
+    .verdict-badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-right: 6px;
+    }
+    .verdict-ac { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .verdict-wa { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+    .verdict-tle { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+    .verdict-ce { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #ea580c; }
+
+    /* Visual Memory Container Layouts */
+    .container-diagram-grid {
+      display: flex;
+      gap: 10px;
+      margin: 1.2rem 0;
+      background: #090d16;
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .memory-cell {
+      border-radius: 8px;
+      padding: 14px 10px;
+      text-align: center;
+      font-family: var(--font-mono);
+      position: relative;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .memory-cell.equal-width {
+      flex: 1;
+      border: 1px solid #0ea5e9;
+      background: rgba(14, 165, 233, 0.12);
+    }
+    .memory-cell.equal-width .cell-size { background: rgba(14, 165, 233, 0.3); color: #38bdf8; }
+
+    .memory-cell.var-width-1b {
+      flex: 1.2;
+      border: 1px solid #f59e0b;
+      background: rgba(245, 158, 11, 0.15);
+    }
+    .memory-cell.var-width-1b .cell-size { background: rgba(245, 158, 11, 0.3); color: #fbbf24; }
+
+    .memory-cell.var-width-4b {
+      flex: 3;
+      border: 1px solid #10b981;
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .memory-cell.var-width-4b .cell-size { background: rgba(16, 185, 129, 0.3); color: #34d399; }
+
+    .memory-cell.var-width-8b {
+      flex: 5;
+      border: 1px solid #8b5cf6;
+      background: rgba(139, 92, 246, 0.15);
+    }
+    .memory-cell.var-width-8b .cell-size { background: rgba(139, 92, 246, 0.3); color: #c084fc; }
+
+    .memory-cell.padding-cell {
+      flex: 1.8;
+      border: 1px dashed #64748b;
+      background: rgba(100, 116, 139, 0.15);
+      color: #64748b;
+    }
+    .memory-cell.padding-cell .cell-size { background: rgba(100, 116, 139, 0.3); color: #94a3b8; }
+
+    .memory-cell .cell-header { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+    .memory-cell .cell-value { font-size: 1rem; font-weight: 800; color: #fff; margin: 6px 0; }
+    .memory-cell .cell-size { font-size: 0.72rem; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+    .memory-cell .cell-addr { font-size: 0.72rem; color: var(--text-dim); margin-top: 6px; }
+  </style>
+</head>
+<body>
+
+  <!-- Background Mesh Glow -->
+  <div class="bg-mesh"></div>
+
+  <!-- Presentation Main Container -->
+  <div class="presentation-container">
+
+    <!-- Top Navigation Header -->
+    <header class="top-bar">
+      <div class="institution-tag">
+        <span>Faculdade Senac Recife</span>
+        <span style="color: var(--text-dim);">|</span>
+        <span>Coding: Linguagens e Técnicas</span>
+      </div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 02 — Structs e Consistência de Dados</div>
+      <div class="badge-delivery">Prof. Fábio Chicout</div>
+    </header>
+
+    <!-- Slide Viewport (Center Stage) -->
+    <main class="slide-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active" id="slide-1">
+        <div style="text-align: center; max-width: 950px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Análise e Desenvolvimento de Sistemas — 2º Módulo
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: #fff;">
+            Meet 02: Structs e Consistência de Dados em C
+          </h1>
+          <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
+            Agrupando Dados Heterogêneos e Garantindo Entidades de Domínio na Linguagem C
+          </p>
+
+          <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Docente &amp; Local</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: #fff;">Prof. Fábio Chicout — Sala 1406</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Arena de Autojulgamento</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">https://arena.fchicout.dev</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Focus Overview -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <h2>Roteiro do Meet 02: Estruturas de Dados Heterogêneas</h2>
+          <div class="subtitle">Exposição teórica (10 min) seguida de desafio prático submetido na Arena DOMjudge</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <span class="sprint-badge sprint-1">Conceito Chave</span>
+            <h3><code>struct</code> em C99</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Agrupamento de propriedades de tipos diferentes (inteiros, floats, arrays) em um único bloco contíguo de memória.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Declaração de estruturas e membros.</li>
+              <li>Acesso aos campos através do operador ponto (<code>.</code>).</li>
+              <li>Inicialização direta por lista e nomeada (C99).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="sprint-badge sprint-1">Aplicação Prática</span>
+            <h3>Vetores de Structs na Stack</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Armazenando coleções de registros na memória da função.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Iteração sobre vetores de structs.</li>
+              <li>Ordenação por troca de structs completas na memória.</li>
+              <li>Entendendo a passagem de structs por valor.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: DOMjudge Arena Guide -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <h2>Guia de Submissão na Arena DOMjudge</h2>
+          <div class="subtitle">Como enviar os desafios presenciais e interpretar os vereditos em tempo real</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <h3>🌐 Acesso à Plataforma</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Acesse a plataforma em: <strong style="color: var(--secondary-amber);">https://arena.fchicout.dev</strong>
+            </p>
+            <ol style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Faça login com a sua credencial individual fornecida pelo professor.</li>
+              <li>Selecione o Contest ativo: <code>Meet 02.1 — Structs e Dados</code>.</li>
+              <li>Escolha o Problema correspondente (A1, A2 ou A3).</li>
+              <li>Selecione a linguagem: <strong>C (GCC / C99)</strong>.</li>
+              <li>Envie o arquivo <code>.c</code> e aguarde o julgamento automatizado.</li>
+            </ol>
+          </div>
+
+          <div class="card">
+            <h3>📊 Dicionário de Vereditos da Arena</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.8; list-style: none;">
+              <li><span class="verdict-badge verdict-ac">CORRECT / AC</span> 🟢 <strong>Pontuação Total!</strong> Seu código passou em todos os casos de teste.</li>
+              <li><span class="verdict-badge verdict-wa">WRONG ANSWER</span> 🔴 <strong>Erro de Lógica:</strong> A saída gerada divergiu do esperado.</li>
+              <li><span class="verdict-badge verdict-tle">TIME LIMIT EXCEEDED</span> 🟡 <strong>Laço Infinito:</strong> O código ultrapassou o tempo limite.</li>
+              <li><span class="verdict-badge verdict-ce">COMPILER ERROR</span> 🍊 <strong>Erro de Sintaxe:</strong> O código não compilou com <code>gcc</code>.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4 (NEW): VISUAL ARRAYS (HOMOGENEOUS CONTAINERS) -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Arquitetura de Memória — Parte 1</span>
+          <h2>Contêineres Homogêneos: Vetores (Arrays)</h2>
+          <div class="subtitle">Coleções de elementos com tipo idêntico e tamanho estritamente uniforme na RAM</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🧩 Propriedade de Homogeneidade</h3>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>Tipo Único:</strong> Todos os elementos compartilham o mesmo tipo primitivo (ex: <code>int arr[4]</code>).</li>
+              <li><strong>Tamanho Simétrico:</strong> Cada posição reserva exatamente o mesmo número de bytes em RAM.</li>
+              <li><strong>Cálculo Direto de Offset:</strong> O acesso indexado $arr[i]$ utiliza aritmética direta de ponteiros:
+                <div style="background: rgba(14,165,233,0.15); color: #38bdf8; font-family: var(--font-mono); padding: 6px 10px; border-radius: 6px; margin-top: 6px; font-size: 0.82rem;">
+                  Endereço(arr[i]) = Base + (i × sizeof(tipo))
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="card highlight">
+            <h3>📐 Visualização da Memória RAM (Sintaxe: <code>int arr[4]</code>)</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Note como todas as células possuem <strong>larguras idênticas</strong> (4 Bytes cada), alinhadas de forma 100% simétrica:
+            </p>
+
+            <div class="container-diagram-grid">
+              <div class="memory-cell equal-width">
+                <div class="cell-header">arr[0]</div>
+                <div class="cell-value">10</div>
+                <div><span class="cell-size">4 Bytes</span></div>
+                <div class="cell-addr">0x1000</div>
+              </div>
+              <div class="memory-cell equal-width">
+                <div class="cell-header">arr[1]</div>
+                <div class="cell-value">20</div>
+                <div><span class="cell-size">4 Bytes</span></div>
+                <div class="cell-addr">0x1004</div>
+              </div>
+              <div class="memory-cell equal-width">
+                <div class="cell-header">arr[2]</div>
+                <div class="cell-value">30</div>
+                <div><span class="cell-size">4 Bytes</span></div>
+                <div class="cell-addr">0x1008</div>
+              </div>
+              <div class="memory-cell equal-width">
+                <div class="cell-header">arr[3]</div>
+                <div class="cell-value">40</div>
+                <div><span class="cell-size">4 Bytes</span></div>
+                <div class="cell-addr">0x100C</div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.78rem; color: var(--secondary-amber); text-align: center; font-weight: 700;">
+              Total em RAM: 4 elementos × 4 Bytes = 16 Bytes Contíguos
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5 (NEW): VISUAL STRUCTS (HETEROGENEOUS CONTAINERS) -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Arquitetura de Memória — Parte 2</span>
+          <h2>Contêineres Heterogêneos: Estruturas (Structs)</h2>
+          <div class="subtitle">Agrupando membros de tipos e tamanhos variados sob um único bloco contíguo</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>🎨 Propriedade de Heterogeneidade</h3>
+            <ul style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>Tipos Variados:</strong> Reúne campos de diferentes tipos (ex: <code>char</code>, <code>int</code>, <code>float</code>, <code>double</code>).</li>
+              <li><strong>Tamanhos Assimétricos:</strong> Cada membro ocupa uma quantidade própria de bytes na RAM.</li>
+              <li><strong>Alinhamento e Padding:</strong> O compilador pode inserir <em>bytes de preenchimento (padding)</em> para alinhar membros aos limites de palavras da CPU (4 ou 8 bytes).</li>
+            </ul>
+          </div>
+
+          <div class="card highlight">
+            <h3>🏗️ Layout de Memória da Struct (<code>struct Aluno</code>)</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              Note como a largura gráfica das células varia proporcionalmente ao tamanho em bytes de cada membro:
+            </p>
+
+            <div class="container-diagram-grid">
+              <div class="memory-cell var-width-1b" title="char id (1 Byte)">
+                <div class="cell-header">.id</div>
+                <div class="cell-value">'A'</div>
+                <div><span class="cell-size">1 B</span></div>
+                <div class="cell-addr">0x2000</div>
+              </div>
+
+              <div class="memory-cell padding-cell" title="Padding de Alinhamento da CPU (3 Bytes)">
+                <div class="cell-header">Pad</div>
+                <div class="cell-value">░░</div>
+                <div><span class="cell-size">3 B</span></div>
+                <div class="cell-addr">0x2001</div>
+              </div>
+
+              <div class="memory-cell var-width-4b" title="int matricula (4 Bytes)">
+                <div class="cell-header">.matricula</div>
+                <div class="cell-value">101</div>
+                <div><span class="cell-size">4 B</span></div>
+                <div class="cell-addr">0x2004</div>
+              </div>
+
+              <div class="memory-cell var-width-4b" title="float nota (4 Bytes)">
+                <div class="cell-header">.nota</div>
+                <div class="cell-value">9.5</div>
+                <div><span class="cell-size">4 B</span></div>
+                <div class="cell-addr">0x2008</div>
+              </div>
+
+              <div class="memory-cell var-width-8b" title="double media (8 Bytes)">
+                <div class="cell-header">.media</div>
+                <div class="cell-value">9.50</div>
+                <div><span class="cell-size">8 B</span></div>
+                <div class="cell-addr">0x200C</div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.78rem; color: var(--primary-teal); text-align: center; font-weight: 700;">
+              Total em RAM: 1B + 3B(Pad) + 4B + 4B + 8B = 20 Bytes Contíguos
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Struct Concept & Syntax -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Micro-Palestra — Bloco 1</span>
+          <h2>A <code>struct</code> como Garantia de Consistência de Dados</h2>
+          <div class="subtitle">Agrupando propriedades heterogêneas sob uma única entidade de domínio</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. Declaração e Inicialização</h3>
+            <div class="code-container">
+              <div class="code-header"><span>aluno_decl.c</span></div>
+              <pre class="code-block"><code>struct Aluno {
+    int id;
+    char nome[50];
+    float nota;
+};
+
+// Inicialização por Lista
+struct Aluno a1 = {101, "Ana Silva", 8.5f};
+
+// Inicialização Nomeada (C99)
+struct Aluno a2 = {.id = 102, .nota = 9.0f};</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3>2. Acesso a Campos: Operador Ponto (<code>.</code>)</h3>
+            <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>Leitura:</strong> <code>printf("%f", a1.nota);</code></li>
+              <li><strong>Escrita Direta:</strong> <code>a1.nota = 9.8f;</code></li>
+              <li><strong>Escrita de Strings:</strong> Requer <code>strcpy(a1.nome, "Novo Nome");</code> em C puro (arrays de char não aceitam atribuição direta <code>=</code>).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Struct Arrays & Pass by Value -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Micro-Palestra — Bloco 2</span>
+          <h2>Vetores de Structs e Passagem por Valor</h2>
+          <div class="subtitle">Trabalhando com coleções estáticas na Stack</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Vetores de Structs na Stack</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>struct Aluno turma[3] = {
+    {101, "Ana", 9.0f},
+    {102, "Carlos", 7.5f},
+    {103, "Beatriz", 8.0f}
+};
+
+// Acessando campos do índice i
+turma[1].nota = 8.5f;</code></pre>
+            </div>
+          </div>
+
+          <div>
+            <h3>Passagem de Struct por Valor</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5; margin-bottom: 0.5rem;">
+              Ao passar uma struct para uma função sem ponteiros:
+            </p>
+            <div class="code-container">
+              <pre class="code-block"><code>void exibir(struct Aluno a) {
+    printf("%s: %.1f\n", a.nome, a.nota);
+}</code></pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--secondary-amber);">
+              ⚠️ O C copia <strong>todos os bytes</strong> da struct para a pilha local da função!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Practical Challenge -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Desafio Prático (Problema A)</span>
+          <h2>Desafio 1: "O Cadastro Consistente"</h2>
+          <div class="subtitle">Foco: Operador Ponto, Structs e Formatadores em C99</div>
+        </div>
+
+        <div class="card">
+          <h3 style="color: var(--primary-teal);">🎯 Objetivo do Exercício</h3>
+          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
+            Criar um programa em C puro que gerencie registros de alunos e produtos mantendo a integridade dos dados.
+          </p>
+
+          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
+            <li>Declare <code>struct Aluno</code> com os campos: <code>int matricula</code>, <code>char nome[50]</code> e <code>float nota</code>.</li>
+            <li>Leia os dados via <code>scanf("%d %49s %f", ...)</code>.</li>
+            <li>Exiba a ficha formatada utilizando o operador ponto (<code>.</code>):<br>
+            <code>[MATRICULA: 101] Aluno: Ana | Nota: 9.5</code></li>
+            <li>Atenção rigorosa ao formato da saída e casas decimais exigidas na Arena!</li>
+          </ul>
+
+          <div class="arena-banner">
+            <div>
+              <strong>🚀 Enviar Resolução:</strong> Submeta seu código <code>sol_a1.c</code> na Arena
+            </div>
+            <div class="url">https://arena.fchicout.dev ➔ Meet 02.1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Summary & Transition -->
+      <section class="slide" id="slide-9">
+        <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+          <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Conclusão do Meet 02
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
+            Parabéns! Você Dominou o Agrupamento de Dados em Structs.
+          </h1>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+            No próximo encontro (<strong>Meet 03</strong>), avançaremos para <strong>typedef</strong>, <strong>ponteiros</strong> e <strong>alocação dinâmica de memória (malloc/free)</strong>!
+          </p>
+
+          <div class="card highlight" style="display: inline-block; padding: 1.2rem 2.5rem;">
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-teal);">
+              Vejo vocês no Meet 03! Bons estudos e bom código! 🚀
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar & Controls -->
+    <footer class="bottom-bar">
+      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 1.2rem;">
+        <span class="slide-counter">1 / 09</span>
+        <button class="btn-ctrl" id="btn-next">Próximo →</button>
+        <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
+        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
+        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (F5 / F)">⛶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Print View Banner Overlay -->
+  <div class="print-controls-overlay" id="print-controls-overlay">
+    <span><strong>Modo de Impressão</strong> (Atalho: P) — 1 slide por página</span>
+    <button class="btn-ctrl" id="btn-do-print">🖨️ Imprimir / Salvar PDF</button>
+    <button class="btn-ctrl" id="btn-exit-print">✕ Sair (Esc / P)</button>
+  </div>
+
+  <!-- Shared Modular Presentation Engine JS -->
+  <script src="script.js"></script>
+</body>
+</html>

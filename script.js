@@ -1,0 +1,458 @@
+/**
+ * SENAC HTML Presentation Engine - Script JS
+ * Modular Prezi-Style 3D Zoom Spotlight & Sub-Step Focus Engine
+ * Winner Master Template (2026.2)
+ */
+
+document.addEventListener('DOMContentLoaded', () => {
+  const slides = document.querySelectorAll('.slide');
+  const progressBarFill = document.querySelector('.progress-bar-fill');
+  const slideCounter = document.querySelector('.slide-counter');
+  const btnPrev = document.getElementById('btn-prev');
+  const btnNext = document.getElementById('btn-next');
+  const btnFullscreen = document.getElementById('btn-fullscreen');
+  const btnPrint = document.getElementById('btn-print');
+  const btnDoPrint = document.getElementById('btn-do-print');
+  const btnExitPrint = document.getElementById('btn-exit-print');
+  const btnHelp = document.getElementById('btn-help') || document.getElementById('btn-shortcuts');
+
+  let currentSlideIndex = 0;
+  let currentSubStep = 0; // 0 = Full Overview, 1..N = Focus on Block N
+  const totalSlides = slides.length;
+
+  // --------------------------------------------------------------------------
+  // Dynamic UI Components (Black Screen Overlay & Shortcuts Modal Injection)
+  // --------------------------------------------------------------------------
+  let blackScreenOverlay = document.querySelector('.black-screen-overlay');
+  if (!blackScreenOverlay) {
+    blackScreenOverlay = document.createElement('div');
+    blackScreenOverlay.className = 'black-screen-overlay';
+    document.body.appendChild(blackScreenOverlay);
+  }
+
+  let shortcutsOverlay = document.querySelector('.shortcuts-modal-overlay');
+  if (!shortcutsOverlay) {
+    shortcutsOverlay = document.createElement('div');
+    shortcutsOverlay.className = 'shortcuts-modal-overlay';
+    shortcutsOverlay.innerHTML = `
+      <div class="shortcuts-modal">
+        <div class="shortcuts-modal-header">
+          <h3>⌨️ Atalhos do Teclado — Apresentação</h3>
+          <button class="shortcuts-modal-close" id="btn-close-modal" title="Fechar (Esc)">✕</button>
+        </div>
+        <table class="shortcuts-table">
+          <tr>
+            <td class="shortcut-desc">Próximo Slide / Passo Zoom</td>
+            <td class="shortcut-keys"><kbd>→</kbd><kbd>↓</kbd><kbd>Espaço</kbd><kbd>PgDn</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Slide / Passo Anterior</td>
+            <td class="shortcut-keys"><kbd>←</kbd><kbd>↑</kbd><kbd>PgUp</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Primeiro / Último Slide</td>
+            <td class="shortcut-keys"><kbd>Home</kbd><kbd>End</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
+            <td class="shortcut-keys"><kbd>F5</kbd><kbd>F</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Tela Preta (Modo Blackout)</td>
+            <td class="shortcut-keys"><kbd>.</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Modo Impressão / Exportar PDF</td>
+            <td class="shortcut-keys"><kbd>P</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Exibir Ajuda de Atalhos</td>
+            <td class="shortcut-keys"><kbd>?</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Sair / Voltar (Fechar Modais, Tela Preta e Zoom)</td>
+            <td class="shortcut-keys"><kbd>Esc</kbd></td>
+          </tr>
+        </table>
+      </div>
+    `;
+    document.body.appendChild(shortcutsOverlay);
+  }
+
+  const btnCloseModal = document.getElementById('btn-close-modal');
+  if (btnCloseModal) {
+    btnCloseModal.addEventListener('click', toggleHelpModal);
+  }
+
+  // Toggle Black Screen (Period Key)
+  function toggleBlackScreen() {
+    if (shortcutsOverlay.classList.contains('active')) {
+      shortcutsOverlay.classList.remove('active');
+    }
+    blackScreenOverlay.classList.toggle('active');
+  }
+
+  // Toggle Shortcuts Help Modal (?)
+  function toggleHelpModal() {
+    if (blackScreenOverlay.classList.contains('active')) {
+      blackScreenOverlay.classList.remove('active');
+    }
+    shortcutsOverlay.classList.toggle('active');
+  }
+
+  // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box)
+  function getSlideBlocks(slide) {
+    if (!slide) return [];
+    return Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box'));
+  }
+
+  // Clear zoom & spotlight focus states on a slide
+  function resetSlideZoom(slide) {
+    if (!slide) return;
+    slide.classList.remove('zoom-mode');
+    const blocks = getSlideBlocks(slide);
+    blocks.forEach((block) => {
+      block.classList.remove('focused-target');
+      block.style.transform = '';
+    });
+  }
+
+  // Apply Prezi Zoom Focus & Perfect Viewport Boundary Containment
+  function applyBlockFocus(slide, blockIndex) {
+    if (document.body.classList.contains('print-mode')) return;
+
+    const blocks = getSlideBlocks(slide);
+
+    blocks.forEach((block) => {
+      block.classList.remove('focused-target');
+      block.style.transform = '';
+    });
+
+    if (blockIndex >= 0 && blockIndex < blocks.length) {
+      slide.classList.add('zoom-mode');
+      const targetBlock = blocks[blockIndex];
+      targetBlock.classList.add('focused-target');
+
+      const slideViewport = document.querySelector('.slide-viewport');
+      const viewportRect = slideViewport ? slideViewport.getBoundingClientRect() : slide.getBoundingClientRect();
+      const targetRect = targetBlock.getBoundingClientRect();
+
+      if (targetRect.width <= 0 || targetRect.height <= 0) return;
+
+      const marginY = 20;
+      const marginX = 30;
+
+      const maxAvailableHeight = viewportRect.height - (2 * marginY);
+      const maxAvailableWidth = viewportRect.width - (2 * marginX);
+
+      let scaleFactor = 1.3;
+      const widthScale = maxAvailableWidth / targetRect.width;
+      const heightScale = maxAvailableHeight / targetRect.height;
+
+      scaleFactor = Math.min(scaleFactor, widthScale, heightScale);
+
+      if (targetBlock.classList.contains('matrix-table')) {
+        scaleFactor = Math.min(1.2, scaleFactor);
+      }
+      scaleFactor = Math.max(1.02, scaleFactor);
+
+      const viewportCenterX = viewportRect.left + viewportRect.width / 2;
+      const viewportCenterY = viewportRect.top + viewportRect.height / 2;
+
+      const targetCenterX = targetRect.left + targetRect.width / 2;
+      const targetCenterY = targetRect.top + targetRect.height / 2;
+
+      let deltaX = viewportCenterX - targetCenterX;
+      let deltaY = viewportCenterY - targetCenterY;
+
+      const scaledHalfHeight = (targetRect.height * scaleFactor) / 2;
+      const finalCenterY = targetCenterY + deltaY;
+
+      const finalTop = finalCenterY - scaledHalfHeight;
+      const finalBottom = finalCenterY + scaledHalfHeight;
+
+      const allowedMinTop = viewportRect.top + marginY;
+      const allowedMaxBottom = viewportRect.bottom - marginY;
+
+      if (finalTop < allowedMinTop) {
+        deltaY += (allowedMinTop - finalTop);
+      } else if (finalBottom > allowedMaxBottom) {
+        deltaY -= (finalBottom - allowedMaxBottom);
+      }
+
+      targetBlock.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${scaleFactor})`;
+    } else {
+      slide.classList.remove('zoom-mode');
+    }
+  }
+
+  // Main UI & Active Slide State Updater
+  function updateSlide(index, subStep = 0) {
+    if (document.body.classList.contains('print-mode')) return;
+    if (index < 0 || index >= totalSlides) return;
+
+    if (currentSlideIndex !== index && slides[currentSlideIndex]) {
+      resetSlideZoom(slides[currentSlideIndex]);
+    }
+
+    currentSlideIndex = index;
+    currentSubStep = subStep;
+
+    slides.forEach((slide, i) => {
+      slide.classList.remove('active', 'exit-forward', 'exit-backward');
+      if (i === currentSlideIndex) {
+        slide.classList.add('active');
+      } else if (i < currentSlideIndex) {
+        slide.classList.add('exit-forward');
+      } else {
+        slide.classList.add('exit-backward');
+      }
+    });
+
+    const activeSlide = slides[currentSlideIndex];
+    if (activeSlide) {
+      applyBlockFocus(activeSlide, currentSubStep - 1);
+    }
+
+    if (slideCounter) {
+      const slideNum = String(currentSlideIndex + 1).padStart(2, '0');
+      const totalNum = String(totalSlides).padStart(2, '0');
+      slideCounter.textContent = `${slideNum} / ${totalNum}`;
+    }
+
+    if (progressBarFill) {
+      const percentage = ((currentSlideIndex + 1) / totalSlides) * 100;
+      progressBarFill.style.width = `${percentage}%`;
+    }
+  }
+
+  // Next Step / Sub-Step Navigation Handler
+  function nextStep() {
+    if (document.body.classList.contains('print-mode')) return;
+    const activeSlide = slides[currentSlideIndex];
+    const blocks = getSlideBlocks(activeSlide);
+
+    if (currentSubStep < blocks.length) {
+      updateSlide(currentSlideIndex, currentSubStep + 1);
+    } else {
+      if (currentSlideIndex < totalSlides - 1) {
+        updateSlide(currentSlideIndex + 1, 0);
+      }
+    }
+  }
+
+  // Previous Step / Sub-Step Navigation Handler
+  function prevStep() {
+    if (document.body.classList.contains('print-mode')) return;
+    if (currentSubStep > 0) {
+      updateSlide(currentSlideIndex, currentSubStep - 1);
+    } else {
+      if (currentSlideIndex > 0) {
+        const prevSlide = slides[currentSlideIndex - 1];
+        const prevBlocks = getSlideBlocks(prevSlide);
+        updateSlide(currentSlideIndex - 1, prevBlocks.length);
+      }
+    }
+  }
+
+  // Print Mode Toggle Functionality
+  function togglePrintMode() {
+    const isPrint = document.body.classList.toggle('print-mode');
+    if (isPrint) {
+      if (document.fullscreenElement && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+      slides.forEach((slide) => {
+        slide.classList.add('active');
+        resetSlideZoom(slide);
+      });
+    } else {
+      updateSlide(currentSlideIndex, currentSubStep);
+    }
+  }
+
+  // Fullscreen Toggle Functionality
+  function toggleFullscreen() {
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch((err) => {
+        console.warn(`Error attempting to enable fullscreen: ${err.message}`);
+      });
+    } else {
+      if (document.exitFullscreen) {
+        document.exitFullscreen();
+      }
+    }
+  }
+
+  // Native browser print events handler
+  window.addEventListener('beforeprint', () => {
+    document.body.classList.add('print-mode');
+    slides.forEach((slide) => {
+      slide.classList.add('active');
+      resetSlideZoom(slide);
+    });
+  });
+
+  window.addEventListener('afterprint', () => {
+    if (!document.body.classList.contains('print-mode')) {
+      updateSlide(currentSlideIndex, currentSubStep);
+    }
+  });
+
+  // Mouse Right Click Handler: Move Forward (Prevent Context Menu)
+  document.addEventListener('contextmenu', (e) => {
+    if (document.body.classList.contains('print-mode')) return;
+    e.preventDefault();
+    nextStep();
+  });
+
+  // Mouse Left Click Handler: Move Backward (Ignore clicks on controls)
+  document.addEventListener('click', (e) => {
+    if (document.body.classList.contains('print-mode')) return;
+    if (e.button !== 0) return;
+    if (e.target.closest('.shortcuts-modal-overlay, .black-screen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, button, a, input, select, textarea')) return;
+
+    prevStep();
+  });
+
+  // Touch Interactions
+  let touchStartX = 0;
+  let touchEndX = 0;
+  let initialPinchDistance = 0;
+  let isPinching = false;
+
+  function getTouchDistance(touches) {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  document.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      isPinching = false;
+    } else if (e.touches.length === 2) {
+      initialPinchDistance = getTouchDistance(e.touches);
+      isPinching = true;
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchmove', (e) => {
+    if (isPinching && e.touches.length === 2) {
+      const currentDistance = getTouchDistance(e.touches);
+      if (initialPinchDistance > 0) {
+        const ratio = currentDistance / initialPinchDistance;
+
+        if (ratio > 1.35) {
+          if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen().catch(() => {});
+          }
+          isPinching = false;
+        } else if (ratio < 0.65) {
+          if (document.fullscreenElement && document.exitFullscreen) {
+            document.exitFullscreen().catch(() => {});
+          }
+          isPinching = false;
+        }
+      }
+    }
+  }, { passive: true });
+
+  document.addEventListener('touchend', (e) => {
+    if (document.body.classList.contains('print-mode')) return;
+    if (!isPinching && e.changedTouches.length === 1) {
+      touchEndX = e.changedTouches[0].clientX;
+      const swipeThreshold = 50;
+      if (touchEndX < touchStartX - swipeThreshold) {
+        nextStep();
+      } else if (touchEndX > touchStartX + swipeThreshold) {
+        prevStep();
+      }
+    }
+  }, { passive: true });
+
+  // Event Listeners for UI Buttons
+  if (btnNext) btnNext.addEventListener('click', nextStep);
+  if (btnPrev) btnPrev.addEventListener('click', prevStep);
+  if (btnFullscreen) btnFullscreen.addEventListener('click', toggleFullscreen);
+  if (btnHelp) btnHelp.addEventListener('click', toggleHelpModal);
+
+  if (btnPrint) btnPrint.addEventListener('click', togglePrintMode);
+  if (btnDoPrint) btnDoPrint.addEventListener('click', () => window.print());
+  if (btnExitPrint) btnExitPrint.addEventListener('click', togglePrintMode);
+
+  // Global Keyboard Controls
+  document.addEventListener('keydown', (e) => {
+    if (e.target.closest('.shortcuts-modal-overlay input, textarea, select')) return;
+
+    switch (e.key) {
+      case 'ArrowRight':
+      case 'ArrowDown':
+      case ' ':
+      case 'PageDown':
+        e.preventDefault();
+        nextStep();
+        break;
+
+      case 'ArrowLeft':
+      case 'ArrowUp':
+      case 'PageUp':
+        e.preventDefault();
+        prevStep();
+        break;
+
+      case 'Home':
+        e.preventDefault();
+        updateSlide(0, 0);
+        break;
+
+      case 'End':
+        e.preventDefault();
+        updateSlide(totalSlides - 1, 0);
+        break;
+
+      case 'F5':
+      case 'f':
+      case 'F':
+        e.preventDefault();
+        toggleFullscreen();
+        break;
+
+      case '.':
+        e.preventDefault();
+        toggleBlackScreen();
+        break;
+
+      case '?':
+        e.preventDefault();
+        toggleHelpModal();
+        break;
+
+      case 'p':
+      case 'P':
+        e.preventDefault();
+        togglePrintMode();
+        break;
+
+      case 'Escape':
+        e.preventDefault();
+        if (shortcutsOverlay.classList.contains('active')) {
+          shortcutsOverlay.classList.remove('active');
+        } else if (blackScreenOverlay.classList.contains('active')) {
+          blackScreenOverlay.classList.remove('active');
+        } else if (document.body.classList.contains('print-mode')) {
+          togglePrintMode();
+        } else if (currentSubStep > 0) {
+          const activeSlide = slides[currentSlideIndex];
+          resetSlideZoom(activeSlide);
+          currentSubStep = 0;
+        } else if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen().catch(() => {});
+        }
+        break;
+    }
+  });
+
+  // Initialize First Slide
+  updateSlide(0, 0);
+});

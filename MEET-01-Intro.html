@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet 01: Linguagem C (struct & typedef) - Coding 2026.2</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Modular Stylesheet (Reused from thesis_plan) -->
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* Custom Supplementary Styling for Code & Memory Grids */
+    .code-container {
+      background-color: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      overflow: hidden;
+      margin: 0.8rem 0;
+    }
+    .code-header {
+      background: #111827;
+      padding: 6px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    pre.code-block {
+      background-color: #090d16;
+      padding: 14px 18px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .badge-concept {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.8rem;
+      text-align: center;
+      min-width: 40px;
+    }
+    .badge-e { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+    .badge-o { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
+    .badge-b { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+    .badge-ans { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #ea580c; }
+    .badge-i { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+    
+    .memory-diagram {
+      margin: 1rem 0;
+      padding: 1rem;
+      background: #090d16;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+    }
+    .memory-cells {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .memory-cell {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+    .memory-cell .field-name {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--secondary-amber);
+      font-size: 0.9rem;
+    }
+    .memory-cell .field-type {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Mesh Glow -->
+  <div class="bg-mesh"></div>
+
+  <!-- Presentation Main Container -->
+  <div class="presentation-container">
+
+    <!-- Top Navigation Header -->
+    <header class="top-bar">
+      <div class="institution-tag">
+        <span>Faculdade Senac Recife</span>
+        <span style="color: var(--text-dim);">|</span>
+        <span>Coding: Linguagens e Técnicas</span>
+      </div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 01 — Semestre 2026.2</div>
+      <div class="badge-delivery">Prof. Fábio Chicout</div>
+    </header>
+
+    <!-- Slide Viewport (Center Stage) -->
+    <main class="slide-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active" id="slide-1">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Análise e Desenvolvimento de Sistemas — 2º Módulo
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.8rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: #fff;">
+            Coding: Linguagens e Técnicas
+          </h1>
+          <p style="font-size: 1.2rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
+            Meet 01: Linguagem C (Agrupamento Semântico com <code>struct</code> & <code>typedef</code>)
+          </p>
+
+          <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Docente</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: #fff;">Prof. Fábio Chicout</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Instituição</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: #fff;">Faculdade Senac Pernambuco</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Docente & Pesquisador -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <h2>Docente & Pesquisador</h2>
+          <div class="subtitle">Quem conduzirá a sua jornada de engenharia neste semestre</div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 220px 1fr; gap: 2rem; align-items: center;">
+          <div style="position: relative;">
+            <img src="../../../00-common/profile.jpeg" style="width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 10px 30px rgba(0,0,0,0.5);" alt="Prof. Fábio Chicout">
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://www.linkedin.com/in/fabiocesar" style="position: absolute; bottom: -15px; left: -10px; width: 85px; height: 85px; background: #fff; padding: 4px; border-radius: 8px; border: 2px solid var(--secondary-amber);" alt="QR LinkedIn">
+          </div>
+
+          <div class="card highlight">
+            <h3 style="color: var(--secondary-amber); font-size: 1.4rem; margin-bottom: 0.4rem;">Fábio Chicout</h3>
+            <div style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 1rem; font-weight: 500;">Pesquisador de Cibersegurança & Especialista DevSecOps</div>
+            <ul style="line-height: 1.8; color: var(--text-main); margin-left: 1.2rem;">
+              <li>Pesquisador no <strong>CISSA</strong> (CyberSecurity & Artificial Intelligence).</li>
+              <li>Liderando a cultura <strong>DevSecOps</strong> na TI da <strong>UFPE</strong>.</li>
+              <li>Especialista em Automação de Infraestrutura & Arquitetura Web.</li>
+              <li>Quasi-Bacharel em Matemática.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 3-Block Roadmap -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <h2>A Jornada do Semestre 2026.2</h2>
+          <div class="subtitle">Uma transição estratégica do baixo nível à engenharia web enterprise</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div style="color: var(--secondary-amber); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem;">Bloco 1 (Meets 01–02)</div>
+            <h3><span>💻</span> Conclusão de C Puro</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Fechamento de memória básica: <code>struct</code>, <code>typedef</code>, ponteiros e alocação dinâmica com <code>malloc</code> e <code>free</code>.
+            </p>
+          </div>
+
+          <div class="card accent-emerald">
+            <div style="color: var(--secondary-emerald); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem;">Bloco 2 (Meets 03–11)</div>
+            <h3><span>☕</span> POO & Linguagem Java</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Abstração orientada a objetos: JVM, Encapsulamento, Herança, Polimorfismo, Interfaces, Collections e SOLID.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="color: var(--primary-teal); font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.5rem;">Bloco 3 (Meets 12–18)</div>
+            <h3><span>🌐</span> Web Full-Stack</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Aplicações enterprise: Client Angular REST + Backend Java com Spring Boot, REST APIs e Spring Data JPA.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: High Contrast Table Slide -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <h2>Sistema de Conceitos (Senac)</h2>
+          <div class="subtitle">Avaliamos competências técnicas e autonomia arquitetural</div>
+        </div>
+
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="width: 15%;">Conceito</th>
+              <th style="width: 25%;">Aproveitamento</th>
+              <th style="width: 60%;">Significado & Expectativa Técnica</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="badge-concept badge-e">E</span></td>
+              <td><strong style="color: var(--secondary-emerald);">&gt; 95%</strong></td>
+              <td><strong>Excelente:</strong> Superou as expectativas. Código limpo, testado e com arquitetura soberana.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-concept badge-o">O</span></td>
+              <td><strong style="color: var(--primary-teal);">&gt; 85%</strong></td>
+              <td><strong>Ótimo:</strong> Atendeu plenamente aos requisitos funcionais e analíticos do problema.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-concept badge-b">B</span></td>
+              <td><strong style="color: var(--secondary-amber);">&gt; 70%</strong></td>
+              <td><strong>Bom:</strong> Atendeu aos requisitos operacionais básicos. Código funcional.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-concept badge-ans">ANS</span></td>
+              <td><strong style="color: #fb923c;">50% a 70%</strong></td>
+              <td><strong>Atendimento Não Suficiente:</strong> Base fraca. Requer convocação para Recuperação.</td>
+            </tr>
+            <tr>
+              <td><span class="badge-concept badge-i">I</span></td>
+              <td><strong style="color: #f87171;">&lt; 50%</strong></td>
+              <td><strong>Insuficiente:</strong> Reprovado ou plágio detectado na defesa técnica.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 5: Microsoft Teams & Ambiente Virtual -->
+      <section class="slide" id="slide-teams">
+        <div class="slide-header">
+          <h2>Ambiente Virtual & Comunicação Oficial</h2>
+          <div class="subtitle">Microsoft Teams — Coding: Linguagens e Técnicas de Programação (2026.2)</div>
+        </div>
+
+        <div class="teams-code-box">
+          <div style="font-size: 0.85rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;">Código de Acesso Oficial - Microsoft Teams</div>
+          <div class="teams-code">bo9urc1</div>
+        </div>
+
+        <div class="grid-2" style="font-size: 0.9rem; margin-top: 1rem;">
+          <div class="card accent-amber">
+            <h3 style="color: var(--secondary-amber); font-size: 1rem; margin-bottom: 0.4rem;">📌 Passo a Passo de Acesso</h3>
+            <ul style="line-height: 1.6; margin-left: 1rem; color: var(--text-muted);">
+              <li>Abra o <strong>Microsoft Teams</strong> com sua conta institucional Senac.</li>
+              <li>Clique em <strong>Equipes</strong> &rarr; <em>"Criar ou entrar em uma equipe"</em>.</li>
+              <li>Insira o código <code style="color: #fff;">bo9urc1</code> e confirme o acesso.</li>
+            </ul>
+          </div>
+          <div class="card accent-teal">
+            <h3 style="color: var(--primary-teal); font-size: 1rem; margin-bottom: 0.4rem;">📢 Avisos & Atividades Assíncronas</h3>
+            <p style="color: var(--text-muted); line-height: 1.6;">
+              Todas as listas de exercícios, gabaritos, comunicados da coordenação e liberações de atividades assíncronas de sábado serão divulgadas exclusivamente nesta equipe.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Hypatia Method -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <h2>Metodologia Hypatia: "Pain-First"</h2>
+          <div class="subtitle">Por que começamos induzindo a dor da arquitetura?</div>
+        </div>
+
+        <p style="color: var(--text-muted); margin-bottom: 1rem;">Adotamos o protocolo de <strong>PBL (Problem-Based Learning)</strong> em 4 ciclos:</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3 style="color: #f87171;"><span>💥</span> 1. Indução da Dor</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Apresentamos um bug grave ou falha de escala antes da teoria.</p>
+          </div>
+          <div class="card accent-amber">
+            <h3 style="color: var(--secondary-amber);"><span>🧠</span> 2. Dissonância Cognitiva</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">A solução manual/ingênua racha ou corrompe dados.</p>
+          </div>
+          <div class="card">
+            <h3 style="color: var(--primary-teal);"><span>🛠️</span> 3. A Ferramenta</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Apresentamos a técnica ou estrutura que cura a dor.</p>
+          </div>
+          <div class="card accent-emerald">
+            <h3 style="color: var(--secondary-emerald);"><span>🏆</span> 4. Soberania</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted);">Você domina o modelo mental definitivo.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Calendar & Dates -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <h2>Calendário Acadêmico 2026.2</h2>
+          <div class="subtitle">Datas-chave do semestre (Faculdade Senac Recife)</div>
+        </div>
+
+        <div class="card">
+          <ul style="line-height: 2; color: var(--text-main); margin-left: 1.2rem;">
+            <li><strong>Início das Aulas:</strong> 10 de Agosto de 2026</li>
+            <li><strong>1º Processo Avaliativo (Devolutiva):</strong> 05 a 10 de Outubro</li>
+            <li><strong>2º Processo Avaliativo (Devolutiva):</strong> 07 a 12 de Dezembro</li>
+            <li><strong>Feriado Recife (N. Sra. da Conceição):</strong> 08 de Dezembro (Terça-feira - Sem aula)</li>
+            <li><strong>Recuperação do Semestre:</strong> 14 a 18 de Dezembro (Devolutiva: 21 e 22/12)</li>
+            <li><strong>Fechamento Oficial do Semestre:</strong> 23 de Dezembro</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Meet 01 Lead -->
+      <section class="slide" id="slide-7">
+        <div style="text-align: center; max-width: 900px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Bloco 1 — Programação Estruturada em C
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.8rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
+            Meet 01: Linguagem C Puro
+          </h1>
+          <p style="font-size: 1.2rem; color: var(--secondary-amber); font-weight: 600;">
+            Da Memória Fragmentada ao Agrupamento Semântico (<code>struct</code> & <code>typedef</code>)
+          </p>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Phase 1 Indução da Dor -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <h2>Phase 1: Indução da Dor</h2>
+          <div class="subtitle">O Pesadelo dos Vetores Paralelos em C</div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Imagine gerenciar o diário de classe de uma turma em C puro (C99):</p>
+
+        <div class="code-container">
+          <div class="code-header"><span>demos/c/meet-01/pesadelo_vetores.c</span><span>C99 Standard</span></div>
+          <pre class="code-block"><code>#include &lt;stdio.h&gt;
+
+int ids[5] = {101, 102, 103, 104, 105};
+char nomes[5][50] = {"Bernardo", "Ana Silva", "Carlos Lima", "Daniela", "Eduardo"};
+int idades[5] = {21, 19, 23, 20, 22};
+float notas[5] = {8.5f, 9.8f, 6.2f, 7.5f, 9.0f};</code></pre>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #f87171;">
+          <strong style="color: #f87171;">💥 O Bug da Fragmentação de Memória:</strong> Os dados de um único aluno estão dispersos em 4 vetores independentes na RAM. Não existe ligação física entre <code>nomes[1]</code> ("Ana Silva") e <code>notas[1]</code> (9.8).
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Pressure Test Challenge -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <h2>Desafio em Sala: The Swap Bug Test</h2>
+          <div class="subtitle">Instruções para os Alunos (Desafio de 3 Minutos)</div>
+        </div>
+
+        <p style="color: var(--text-main); margin-bottom: 0.5rem;"><strong>🎯 Objetivo:</strong> Abrir a demo compilada e implementar a troca de alunos entre índice 1 e índice 2:</p>
+
+        <div class="code-container">
+          <div class="code-header"><span>Terminal: gcc -std=c99 -Wall pesadelo_vetores.c -o pesadelo &amp;&amp; ./pesadelo</span></div>
+          <pre class="code-block"><code>void trocar_posicao(int i, int j) {
+    // 1. Trocar ids[i] &lt;-&gt; ids[j]
+    // 2. Trocar nomes[i] &lt;-&gt; nomes[j] (usando strcpy)
+    // 3. Trocar idades[i] &lt;-&gt; idades[j]
+    // 4. E se você ESQUECER de trocar o vetor notas[i] &lt;-&gt; notas[j]?
+}</code></pre>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #f87171;">
+          <strong style="color: #f87171;">🚨 O Desastre em Tela:</strong> Ao esquecer 1 único vetor (ex: <code>notas</code>), a Ana Silva (nota 9.8) passa para o índice 2, mas a nota 9.8 FICA no índice 1 com o Carlos! A Ana fica com nota 6.2 e o Carlos com 9.8!
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Phase 2 Dissonância Cognitiva -->
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <h2>Phase 2: Dissonância Cognitiva</h2>
+          <div class="subtitle">Por que o código imperativo simples falha na escala?</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3><span>1️⃣</span> Homogeneidade dos Vetores</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              Vetores em C guardam múltiplos elementos do <strong>mesmo tipo</strong>. Mas entidades do mundo real são <strong>heterogêneas</strong> (texto, números inteiros e decimais).
+            </p>
+          </div>
+
+          <div class="card">
+            <h3><span>2️⃣</span> Poluição de Assinaturas</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>// Passar 4 ponteiros para cada função!
+void atualizar(int ids[], char nomes[][50],
+               int idades[], float notas[],
+               int idx);</code></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top: 1rem; border-left: 4px solid var(--secondary-amber);">
+          <strong style="color: var(--secondary-amber);">Conclusão Hypatia:</strong> Leitura cara, manutenção frágil e risco iminente de desincronização de índices.
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Phase 3 Struct Cure -->
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <h2>Phase 3: A Cura — Plain C <code>struct</code></h2>
+          <div class="subtitle">Agrupamento semântico contíguo em memória RAM</div>
+        </div>
+
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Uma <code>struct</code> define um <strong>molde de memória</strong> que agrupa campos heterogêneos sob uma única entidade.</p>
+
+        <div class="code-container">
+          <div class="code-header"><span>aluno.h</span><span>Plain C</span></div>
+          <pre class="code-block"><code>#include &lt;stdio.h&gt;
+
+struct Aluno {
+    int id;
+    char nome[50];
+    int idade;
+    float nota;
+};</code></pre>
+        </div>
+
+        <div class="card accent-emerald">
+          <strong style="color: var(--secondary-emerald);">Vantagem Arquitetural:</strong> Todos os campos pertencem a um único bloco contíguo de memória RAM.
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Memory Layout Forensics -->
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <h2>Anatomia de Memória de uma <code>struct</code></h2>
+          <div class="subtitle">Como a CPU visualiza a estrutura contígua na RAM</div>
+        </div>
+
+        <div class="memory-diagram">
+          <div style="font-size: 0.85rem; font-family: var(--font-mono); color: var(--primary-teal); margin-bottom: 8px;">
+            Layout de RAM para: struct Aluno a1; (Total: ~64 bytes)
+          </div>
+          <div class="memory-cells">
+            <div class="memory-cell">
+              <div class="field-name">id</div>
+              <div class="field-type">int (4 bytes)</div>
+            </div>
+            <div class="memory-cell">
+              <div class="field-name">nome</div>
+              <div class="field-type">char[50] (50 bytes)</div>
+            </div>
+            <div class="memory-cell">
+              <div class="field-name">idade</div>
+              <div class="field-type">int (4 bytes)</div>
+            </div>
+            <div class="memory-cell">
+              <div class="field-name">nota</div>
+              <div class="field-type">float (4 bytes)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="code-container">
+          <pre class="code-block"><code>struct Aluno a1 = {101, "Carlos Silva", 20, 8.5f};
+
+printf("Tamanho em RAM: %lu bytes\n", sizeof(struct Aluno));
+printf("Endereço base (id):   %p\n", (void*)&amp;a1.id);
+printf("Endereço campo nome:  %p\n", (void*)&amp;a1.nome);</code></pre>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Typedef Sugar -->
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <h2>Phase 4: Syntactic Sugar — <code>typedef</code></h2>
+          <div class="subtitle">Criando tipos de primeira classe no domínio da aplicação</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Sem typedef (Verboso)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>struct Aluno a1;
+
+void imprimir(struct Aluno a) {
+    // ...
+}</code></pre>
+            </div>
+          </div>
+
+          <div class="card accent-emerald">
+            <h3>Com typedef (Limpo)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>typedef struct {
+    int id;
+    char nome[50];
+    int idade;
+    float nota;
+} Aluno;
+
+Aluno a1; // Direto!
+void imprimir(Aluno a);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Atomic Swap Refactoring -->
+      <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <h2>Phase 5: Refatoração & Swap Atômico</h2>
+          <div class="subtitle">A elegância da cópia de bloco completo em C</div>
+        </div>
+
+        <div class="code-container">
+          <div class="code-header"><span>swap_clean.c</span></div>
+          <pre class="code-block"><code>Aluno turma[100];
+
+void trocar_aluno(Aluno turma[], int i, int j) {
+    Aluno temp = turma[i];
+    turma[i] = turma[j];
+    turma[j] = temp; // 1 linha de atribuição atômica no bloco de RAM!
+}</code></pre>
+        </div>
+
+        <div class="card accent-emerald">
+          <strong style="color: var(--secondary-emerald);">Vencer a Dor:</strong> Impossível corromper dados! Toda a estrutura contígua é movida em bloco.
+        </div>
+      </section>
+
+      <!-- SLIDE 15: Embedded Saboteur Bridge to Meet 02 -->
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <h2>💣 O Sabotador Embutido (Passagem por Valor)</h2>
+          <div class="subtitle">Por que a nota NÃO mudou na main()?</div>
+        </div>
+
+        <div class="code-container">
+          <pre class="code-block"><code>void atualizar_nota(Aluno a, float nova_nota) {
+    a.nota = nova_nota; // Modifica apenas a CÓPIA local na pilha
+}
+
+int main() {
+    Aluno a1 = {1, "Ana", 19, 7.0f};
+    atualizar_nota(a1, 10.0f);
+    printf("Nota final: %.1f\n", a1.nota); // Imprime 7.0!
+    return 0;
+}</code></pre>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #f87171;">
+          <strong style="color: #f87171;">Pergunta Hypatia:</strong> Em C, structs são passadas por <em>Cópia (Valor)</em> na Stack. Para alterar o estado original, precisamos de <strong>Ponteiros e Endereços de Memória (<code>&amp;a1</code>)</strong>.
+        </div>
+      </section>
+
+      <!-- SLIDE 16: Closing & Next Steps -->
+      <section class="slide" id="slide-16">
+        <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+          <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Próximos Passos: Meet 02
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: #fff; margin-bottom: 1rem;">
+            Aritmética de Ponteiros & Alocação Dinâmica (<code>malloc</code> / <code>free</code>)
+          </h1>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+            Como passar referências de <code>struct</code> usando o operador seta (<code>-&gt;</code>) e gerenciar coleções dinâmicas na Heap.
+          </p>
+
+          <div class="card highlight" style="display: inline-block; padding: 1.2rem 2.5rem;">
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-teal);">
+              Vejo vocês na próxima terça, às 08:00 na Sala 1406!
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar & Controls (Reused from thesis_plan) -->
+    <footer class="bottom-bar">
+      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 1.5rem;">
+        <span class="slide-counter">1 / 16</span>
+        <button class="btn-ctrl" id="btn-next">Próximo →</button>
+        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (Atalho: P)">🖨️ PDF</button>
+        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (Atalho: F)">⛶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Print View Banner Overlay -->
+  <div class="print-controls-overlay" id="print-controls-overlay">
+    <span><strong>Modo de Impressão</strong> (Atalho: P) — 1 slide por página</span>
+    <button class="btn-ctrl" id="btn-do-print">🖨️ Imprimir / Salvar PDF</button>
+    <button class="btn-ctrl" id="btn-exit-print">✕ Sair (Esc / P)</button>
+  </div>
+
+  <!-- Shared Modular Presentation Engine JS (Reused from thesis_plan) -->
+  <script src="script.js"></script>
+</body>
+</html>
