@@ -123,15 +123,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const blocks = getSlideBlocks(slide);
 
+    // CRITICAL FIX: Temporarily remove zoom-mode and clear all block transforms to force an un-transformed layout calculation
+    slide.classList.remove('zoom-mode');
     blocks.forEach((block) => {
       block.classList.remove('focused-target');
-      block.style.transform = '';
+      block.style.transform = 'none';
     });
 
     if (blockIndex >= 0 && blockIndex < blocks.length) {
-      slide.classList.add('zoom-mode');
       const targetBlock = blocks[blockIndex];
-      targetBlock.classList.add('focused-target');
+
+      // Force DOM reflow so getBoundingClientRect returns exact un-transformed static position
+      void slide.offsetHeight;
 
       const slideViewport = document.querySelector('.slide-viewport');
       const viewportRect = slideViewport ? slideViewport.getBoundingClientRect() : slide.getBoundingClientRect();
@@ -180,9 +183,10 @@ document.addEventListener('DOMContentLoaded', () => {
         deltaY -= (finalBottom - allowedMaxBottom);
       }
 
+      // Re-enable zoom-mode and apply the calculated transformation cleanly
+      slide.classList.add('zoom-mode');
+      targetBlock.classList.add('focused-target');
       targetBlock.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${scaleFactor})`;
-    } else {
-      slide.classList.remove('zoom-mode');
     }
   }
 
