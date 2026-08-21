@@ -117,40 +117,55 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Get un-transformed static layout offset of an element relative to its container slide
+  function getElementOffsetRelativeToSlide(element, slide) {
+    let top = 0;
+    let left = 0;
+    let curr = element;
+    while (curr && curr !== slide) {
+      top += curr.offsetTop || 0;
+      left += curr.offsetLeft || 0;
+      curr = curr.offsetParent;
+    }
+    return {
+      top: top,
+      left: left,
+      width: element.offsetWidth || element.clientWidth || 1,
+      height: element.offsetHeight || element.clientHeight || 1
+    };
+  }
+
   // Apply Prezi Zoom Focus & Perfect Viewport Boundary Containment
   function applyBlockFocus(slide, blockIndex) {
     if (document.body.classList.contains('print-mode')) return;
 
     const blocks = getSlideBlocks(slide);
 
-    // CRITICAL FIX: Temporarily remove zoom-mode and clear all block transforms to force an un-transformed layout calculation
-    slide.classList.remove('zoom-mode');
+    // Reset all block transforms & focus states
     blocks.forEach((block) => {
       block.classList.remove('focused-target');
-      block.style.transform = 'none';
+      block.style.transform = '';
     });
 
     if (blockIndex >= 0 && blockIndex < blocks.length) {
       const targetBlock = blocks[blockIndex];
 
-      // Force DOM reflow so getBoundingClientRect returns exact un-transformed static position
-      void slide.offsetHeight;
+      // Measure un-transformed layout metrics relative to slide container
+      const blockOffset = getElementOffsetRelativeToSlide(targetBlock, slide);
+      const slideWidth = slide.clientWidth || slide.offsetWidth || 1000;
+      const slideHeight = slide.clientHeight || slide.offsetHeight || 600;
 
-      const slideViewport = document.querySelector('.slide-viewport');
-      const viewportRect = slideViewport ? slideViewport.getBoundingClientRect() : slide.getBoundingClientRect();
-      const targetRect = targetBlock.getBoundingClientRect();
+      if (blockOffset.width <= 0 || blockOffset.height <= 0) return;
 
-      if (targetRect.width <= 0 || targetRect.height <= 0) return;
+      const marginY = 25;
+      const marginX = 35;
 
-      const marginY = 20;
-      const marginX = 30;
-
-      const maxAvailableHeight = viewportRect.height - (2 * marginY);
-      const maxAvailableWidth = viewportRect.width - (2 * marginX);
+      const maxAvailableHeight = slideHeight - (2 * marginY);
+      const maxAvailableWidth = slideWidth - (2 * marginX);
 
       let scaleFactor = 1.3;
-      const widthScale = maxAvailableWidth / targetRect.width;
-      const heightScale = maxAvailableHeight / targetRect.height;
+      const widthScale = maxAvailableWidth / blockOffset.width;
+      const heightScale = maxAvailableHeight / blockOffset.height;
 
       scaleFactor = Math.min(scaleFactor, widthScale, heightScale);
 
@@ -159,23 +174,27 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       scaleFactor = Math.max(1.02, scaleFactor);
 
-      const viewportCenterX = viewportRect.left + viewportRect.width / 2;
-      const viewportCenterY = viewportRect.top + viewportRect.height / 2;
+      // Slide center coordinates in local slide space
+      const slideCenterX = slideWidth / 2;
+      const slideCenterY = slideHeight / 2;
 
-      const targetCenterX = targetRect.left + targetRect.width / 2;
-      const targetCenterY = targetRect.top + targetRect.height / 2;
+      // Target block center coordinates in local slide space
+      const blockCenterX = blockOffset.left + blockOffset.width / 2;
+      const blockCenterY = blockOffset.top + blockOffset.height / 2;
 
-      let deltaX = viewportCenterX - targetCenterX;
-      let deltaY = viewportCenterY - targetCenterY;
+      // Delta translation inside slide to align target block center with slide center
+      let deltaX = slideCenterX - blockCenterX;
+      let deltaY = slideCenterY - blockCenterY;
 
-      const scaledHalfHeight = (targetRect.height * scaleFactor) / 2;
-      const finalCenterY = targetCenterY + deltaY;
+      // Boundary clamping to ensure scaled block stays within top/bottom margins
+      const scaledHalfHeight = (blockOffset.height * scaleFactor) / 2;
+      const finalCenterY = blockCenterY + deltaY;
 
       const finalTop = finalCenterY - scaledHalfHeight;
       const finalBottom = finalCenterY + scaledHalfHeight;
 
-      const allowedMinTop = viewportRect.top + marginY;
-      const allowedMaxBottom = viewportRect.bottom - marginY;
+      const allowedMinTop = marginY;
+      const allowedMaxBottom = slideHeight - marginY;
 
       if (finalTop < allowedMinTop) {
         deltaY += (allowedMinTop - finalTop);
@@ -183,10 +202,12 @@ document.addEventListener('DOMContentLoaded', () => {
         deltaY -= (finalBottom - allowedMaxBottom);
       }
 
-      // Re-enable zoom-mode and apply the calculated transformation cleanly
+      // Re-enable zoom-mode & apply local 3D transform
       slide.classList.add('zoom-mode');
       targetBlock.classList.add('focused-target');
       targetBlock.style.transform = `translate3d(${deltaX}px, ${deltaY}px, 0) scale(${scaleFactor})`;
+    } else {
+      slide.classList.remove('zoom-mode');
     }
   }
 
