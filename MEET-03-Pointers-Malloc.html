@@ -244,28 +244,41 @@
           <div>
             <h3>Sem typedef (Verboso)</h3>
             <div class="code-container">
-              <pre class="code-block"><code>struct Aluno a1;
+              <pre class="code-block"><code>// 1. Definição da struct
+struct Aluno {
+    int id;
+    char nome[50];
+    float nota;
+};
+
+// 2. Uso (obriga a palavra 'struct')
+struct Aluno a1;
 
 void imprimir(struct Aluno a) {
     printf("%s", a.nome);
 }</code></pre>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">A palavra-chave <code>struct</code> é obrigatória antes de cada variável.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">A palavra-chave <code>struct</code> é obrigatória antes de cada declaração de variável e parâmetro.</p>
           </div>
 
           <div>
             <h3>Com typedef (Sintaxe Limpa)</h3>
             <div class="code-container">
-              <pre class="code-block"><code>typedef struct {
+              <pre class="code-block"><code>// 1. Definição com alias
+typedef struct {
     int id;
     char nome[50];
     float nota;
 } Aluno;
 
-Aluno a1; // Tipo de 1ª classe!
-void imprimir(Aluno a);</code></pre>
+// 2. Uso limpo (como tipo direto)
+Aluno a1;
+
+void imprimir(Aluno a) {
+    printf("%s", a.nome);
+}</code></pre>
             </div>
-            <p style="font-size: 0.85rem; color: var(--primary-teal);"><code>Aluno</code> se torna um nome de tipo direto e elegante.</p>
+            <p style="font-size: 0.85rem; color: var(--primary-teal);"><code>Aluno</code> se torna um nome de tipo direto e elegante em todo o código.</p>
           </div>
         </div>
       </section>
