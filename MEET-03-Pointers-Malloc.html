@@ -356,40 +356,96 @@ typedef size_t tamanho_buffer;</code></pre>
       <section class="slide" id="slide-7">
         <div class="slide-header">
           <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
-          <h2>O Modelo de Memória RAM &amp; Operador <code>&amp;</code></h2>
-          <div class="subtitle">Entendendo onde as variáveis realmente residem no hardware</div>
+          <h2>O Modelo de Memória RAM e o Operador <code>&amp;</code></h2>
+          <div class="subtitle">Entendendo onde as variáveis e estruturas residem no hardware</div>
         </div>
 
-        <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 0.8rem;">
-          Toda variável em C ocupa um número de bytes sequenciais em um <strong>Endereço Físico de Memória</strong> hexadecimal.
-        </p>
+        <div class="grid-2">
+          <div>
+            <div class="code-container" style="margin-top: 0;">
+              <div class="code-header"><span>endereco_memoria.c</span></div>
+              <pre class="code-block" style="font-size: 0.8rem; line-height: 1.45;"><code>// Definição da struct Produto
+typedef struct {
+    int codigo;     // 4 bytes (32 bits)
+    char nome[50];  // 50 bytes (400 bits)
+    float preco;    // 4 bytes (32 bits)
+} Produto;
 
-        <div class="code-container">
-          <div class="code-header"><span>endereco_memoria.c</span></div>
-          <pre class="code-block"><code>int x = 42;
+int x = 42;         // 4 bytes (32 bits)
 Produto p1 = {101, "Teclado", 150.0f};
 
-// O operador & (Address-Of) recupera o endereço de memória
-printf("Endereço de x:  %p\n", (void*)&x);   // Ex: 0x7ffd93db1e30
-printf("Endereço de p1: %p\n", (void*)&p1);  // Ex: 0x7ffd93db1e40</code></pre>
-        </div>
+// Operador & (Address-Of) recupera o endereço inicial
+printf("&x:         %p\n", (void*)&x);         // 0x7ffd93db1e30
+printf("&p1:        %p\n", (void*)&p1);        // 0x7ffd93db1e40
+printf("&p1.codigo: %p\n", (void*)&p1.codigo); // 0x7ffd93db1e40
+printf("&p1.nome:   %p\n", (void*)&p1.nome);   // 0x7ffd93db1e44
+printf("&p1.preco:  %p\n", (void*)&p1.preco);  // 0x7ffd93db1e78</code></pre>
+            </div>
+          </div>
 
-        <div class="memory-box-grid">
-          <div class="memory-box">
-            <div class="title">x (42)</div>
-            <div class="addr">0x7ffd93db1e30</div>
-          </div>
-          <div class="memory-box">
-            <div class="title">p1.codigo</div>
-            <div class="addr">0x7ffd93db1e40</div>
-          </div>
-          <div class="memory-box">
-            <div class="title">p1.nome</div>
-            <div class="addr">0x7ffd93db1e44</div>
-          </div>
-          <div class="memory-box">
-            <div class="title">p1.preco</div>
-            <div class="addr">0x7ffd93db1e64</div>
+          <div>
+            <!-- Variable x block -->
+            <div class="memory-standalone-box" style="margin-bottom: 0.8rem; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 8px 14px;">
+              <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                  <span style="font-weight: 700; color: #fff;">x</span> 
+                  <span style="font-size: 0.8rem; color: var(--text-muted);">(Valor: 42)</span>
+                </div>
+                <div style="font-size: 0.75rem; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); border-radius: 6px; padding: 2px 8px; font-weight: 600;">
+                  int • 4 Bytes (32 bits)
+                </div>
+              </div>
+              <div style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--secondary-amber); margin-top: 4px;">
+                Endereço: 0x7ffd93db1e30
+              </div>
+            </div>
+
+            <!-- Rounded rectangle container wrapping the struct fields -->
+            <div class="struct-memory-wrapper" style="background: rgba(15, 23, 42, 0.8); border: 2px dashed var(--primary-teal); border-radius: 16px; padding: 12px 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.1);">
+                <span style="font-weight: 700; font-family: var(--font-heading); color: var(--primary-teal); font-size: 0.92rem;">
+                  📦 Estrutura <code>p1</code> na Memória (60 Bytes Totais)
+                </span>
+                <span style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--secondary-amber); font-weight: 700;">
+                  Endereço Base: 0x7ffd93db1e40
+                </span>
+              </div>
+
+              <div style="display: flex; flex-direction: column; gap: 8px;">
+                <!-- Field 1: codigo -->
+                <div class="memory-box" style="background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-weight: 700; color: #fff; font-size: 0.85rem;">p1.codigo <span style="font-weight: 400; color: var(--text-muted); font-size: 0.78rem;">(101)</span></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--secondary-amber);">0x7ffd93db1e40</div>
+                  </div>
+                  <div style="font-size: 0.75rem; background: rgba(139, 92, 246, 0.2); color: #c084fc; border: 1px solid rgba(139, 92, 246, 0.4); border-radius: 6px; padding: 3px 8px; font-weight: 600;">
+                    int • 4 Bytes (32 bits)
+                  </div>
+                </div>
+
+                <!-- Field 2: nome -->
+                <div class="memory-box" style="background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-weight: 700; color: #fff; font-size: 0.85rem;">p1.nome <span style="font-weight: 400; color: var(--text-muted); font-size: 0.78rem;">("Teclado")</span></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--secondary-amber);">0x7ffd93db1e44</div>
+                  </div>
+                  <div style="font-size: 0.75rem; background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid rgba(16, 185, 129, 0.4); border-radius: 6px; padding: 3px 8px; font-weight: 600;">
+                    char[50] • 50 Bytes (400 bits)
+                  </div>
+                </div>
+
+                <!-- Field 3: preco -->
+                <div class="memory-box" style="background: rgba(30, 41, 59, 0.9); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 8px 12px; display: flex; justify-content: space-between; align-items: center;">
+                  <div>
+                    <div style="font-weight: 700; color: #fff; font-size: 0.85rem;">p1.preco <span style="font-weight: 400; color: var(--text-muted); font-size: 0.78rem;">(150.0f)</span></div>
+                    <div style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--secondary-amber);">0x7ffd93db1e78 <span style="font-size: 0.7rem; color: var(--text-muted);">(+2B padding)</span></div>
+                  </div>
+                  <div style="font-size: 0.75rem; background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); border-radius: 6px; padding: 3px 8px; font-weight: 600;">
+                    float • 4 Bytes (32 bits)
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
