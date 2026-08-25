@@ -66,6 +66,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>P</kbd></td>
           </tr>
           <tr>
+            <td class="shortcut-desc">Alternar Tema Claro / Escuro (Sol)</td>
+            <td class="shortcut-keys"><kbd>T</kbd></td>
+          </tr>
+          <tr>
             <td class="shortcut-desc">Exibir Ajuda de Atalhos</td>
             <td class="shortcut-keys"><kbd>?</kbd></td>
           </tr>
@@ -83,6 +87,41 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnCloseModal) {
     btnCloseModal.addEventListener('click', toggleHelpModal);
   }
+
+  // --------------------------------------------------------------------------
+  // Theme Toggle Support (Light vs Dark Mode for Sunlit Classrooms)
+  // --------------------------------------------------------------------------
+  const btnTheme = document.getElementById('btn-theme') || document.getElementById('btn-toggle-theme');
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.body.classList.add('light-theme');
+      if (btnTheme) btnTheme.innerHTML = '🌙 Escuro (T)';
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      document.body.classList.remove('light-theme');
+      if (btnTheme) btnTheme.innerHTML = '☀️ Claro (T)';
+    }
+    try {
+      localStorage.setItem('senac-slide-theme', theme);
+    } catch (e) {}
+  }
+
+  function toggleTheme() {
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('light-theme');
+    applyTheme(isLight ? 'dark' : 'light');
+  }
+
+  // Load initial theme from localStorage or attribute
+  let initialTheme = 'dark';
+  try {
+    initialTheme = localStorage.getItem('senac-slide-theme') || 
+      (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+  } catch (e) {
+    if (document.documentElement.getAttribute('data-theme') === 'light') initialTheme = 'light';
+  }
+  applyTheme(initialTheme);
 
   // Toggle Black Screen (Period Key)
   function toggleBlackScreen() {
@@ -457,6 +496,12 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'P':
         e.preventDefault();
         togglePrintMode();
+        break;
+
+      case 't':
+      case 'T':
+        e.preventDefault();
+        toggleTheme();
         break;
 
       case 'Escape':
