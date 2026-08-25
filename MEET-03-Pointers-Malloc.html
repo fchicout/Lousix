@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Meet 03: Typedef, Ponteiros e Alocação Dinâmica na Heap — Coding 2026.2</title>
+  <title>Meet 03: Typedef, Estruturas e Ponteiros — Coding 2026.2</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,118 +12,16 @@
 
   <!-- Shared Modular Stylesheet -->
   <link rel="stylesheet" href="styles.css">
-
-  <style>
-    :root {
-      --primary-teal: #0EA5E9;      /* Cyan Primary Accent */
-      --primary-teal-glow: rgba(14, 165, 233, 0.45);
-      --secondary-amber: #F59E0B;   /* Amber Highlight */
-      --secondary-emerald: #10B981; /* Emerald Accent */
-      --accent-purple: #8B5CF6;     /* Violet Accent */
-    }
-
-    .top-bar .institution-tag {
-      color: var(--primary-teal);
-    }
-    .top-bar .badge-delivery {
-      background: rgba(14, 165, 233, 0.15);
-      color: var(--primary-teal);
-      border: 1px solid rgba(14, 165, 233, 0.3);
-    }
-
-    .code-container {
-      background-color: #090d16;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 8px;
-      overflow: hidden;
-      margin: 0.8rem 0;
-    }
-    .code-header {
-      background: #111827;
-      padding: 6px 14px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    pre.code-block {
-      background-color: #090d16;
-      padding: 14px 18px;
-      overflow-x: auto;
-      font-family: var(--font-mono);
-      font-size: 0.88rem;
-      line-height: 1.5;
-      color: #e2e8f0;
-    }
-
-    .sprint-badge {
-      display: inline-block;
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 0.8rem;
-    }
-    .sprint-2 { background: rgba(6, 182, 212, 0.2); color: #22d3ee; border: 1px solid #06b6d4; }
-    .sprint-3 { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-    .sprint-4 { background: rgba(139, 92, 246, 0.2); color: #c084fc; border: 1px solid #8b5cf6; }
-
-    .arena-banner {
-      background: linear-gradient(135deg, rgba(14, 165, 233, 0.15), rgba(139, 92, 246, 0.15));
-      border: 1px solid var(--primary-teal);
-      border-radius: 8px;
-      padding: 12px 18px;
-      margin-top: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .arena-banner .url {
-      font-family: var(--font-mono);
-      font-weight: 700;
-      color: var(--secondary-amber);
-    }
-
-    .verdict-badge {
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 4px;
-      font-weight: 700;
-      font-size: 0.8rem;
-      margin-right: 6px;
-    }
-    .verdict-ac { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
-    .verdict-wa { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
-    .verdict-tle { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
-    .verdict-ce { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #ea580c; }
-
-    .memory-box-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin: 1rem 0;
-    }
-    .memory-box {
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-radius: 6px;
-      padding: 10px;
-      text-align: center;
-      font-family: var(--font-mono);
-    }
-    .memory-box .title { color: var(--secondary-amber); font-size: 0.85rem; font-weight: 700; }
-    .memory-box .addr { color: var(--text-muted); font-size: 0.75rem; margin-top: 4px; }
-  </style>
 </head>
 <body>
 
   <!-- Background Mesh Glow -->
   <div class="bg-mesh"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar-fill"></div>
+  </div>
 
   <!-- Presentation Main Container -->
   <div class="presentation-container">
@@ -133,9 +31,9 @@
       <div class="institution-tag">
         <span>Faculdade Senac Recife</span>
         <span style="color: var(--text-dim);">|</span>
-        <span>Coding: Linguagens e Técnicas</span>
+        <span>ADS — 2º Módulo</span>
       </div>
-      <div style="font-weight: 600; color: var(--text-main);">Meet 03 — Typedef, Ponteiros e Heap</div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 03 — Typedef, Estruturas, Memória &amp; Ponteiros</div>
       <div class="badge-delivery">Prof. Fábio Chicout</div>
     </header>
 
@@ -146,13 +44,13 @@
       <section class="slide active" id="slide-1">
         <div style="text-align: center; max-width: 950px; margin: 0 auto;">
           <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
-            Análise e Desenvolvimento de Sistemas — 2º Módulo
+            Coding: Linguagens e Técnicas — Semestre 2026.2
           </div>
           <h1 style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main);">
-            Meet 03: Typedef, Ponteiros e Alocação Dinâmica
+            Meet 03: Typedef, Estruturas e Ponteiros
           </h1>
           <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
-            Aliases de Domínio, Endereçamento de Memória RAM e Gerenciamento da Heap em C
+            Modelagem de Domínio, Endereçamento de Memória e Operadores &amp; e *
           </p>
 
           <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
@@ -162,72 +60,76 @@
                 <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">Prof. Fábio Chicout — Sala 1406</div>
               </div>
               <div style="text-align: right;">
-                <div style="font-size: 0.8rem; color: var(--text-muted);">Arena de Autojulgamento</div>
-                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">https://arena.fchicout.dev</div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Horário Regimental</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">Terça-feira: 08:00 às 12:00 (4 Horas)</div>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 2: 3-Sprint Flow Overview -->
+      <!-- SLIDE 2: Flow Overview -->
       <section class="slide" id="slide-2">
         <div class="slide-header">
-          <h2>Fluxo do Meet 03: 3 Blocos Práticos de Aprendizado</h2>
-          <div class="subtitle">Exposição focada (5-10 min) seguida de desafios na Arena DOMjudge</div>
-        </div>
-
-        <div class="grid-3">
-          <div class="card">
-            <span class="sprint-badge sprint-2">Bloco 1 (Prob. B)</span>
-            <h3><code>typedef</code> &amp; Tipos</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Simplificação de sintaxe e criação de aliases semânticos de domínio.</p>
-          </div>
-
-          <div class="card">
-            <span class="sprint-badge sprint-3">Bloco 2 (Prob. C)</span>
-            <h3>Ponteiros &amp; RAM</h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Operadores <code>&amp;</code>, <code>sizeof</code>, <code>*</code>, <code>-&gt;</code> e passagem por referência.</p>
-          </div>
-
-          <div class="card">
-            <span class="sprint-badge sprint-4">Bloco 3 (Prob. D)</span>
-            <h3>Heap &amp; <code>malloc</code></h3>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Alocação dinâmica, liberação com <code>free</code> e prevenção de memory leaks.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 3: DOMjudge Arena Guide -->
-      <section class="slide" id="slide-3">
-        <div class="slide-header">
-          <h2>Guia de Submissão na Arena DOMjudge</h2>
-          <div class="subtitle">Como enviar os desafios presenciais e interpretar os vereditos em tempo real</div>
+          <h2>Roteiro do Encontro: Modelagem &amp; Memória</h2>
+          <div class="subtitle">Limpeza de Sintaxe ➔ Modelo de Memória RAM ➔ Ponteiros e Desreferenciação</div>
         </div>
 
         <div class="grid-2">
           <div class="card highlight">
-            <h3>🌐 Acesso à Plataforma</h3>
+            <span class="sprint-badge sprint-2">Parte 1</span>
+            <h3>Abstração de Domínio com <code>typedef</code></h3>
             <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
-              Acesse a plataforma em: <strong style="color: var(--secondary-amber);">https://arena.fchicout.dev</strong>
+              Eliminando a verbosidade do C e criando tipos expressivos para o sistema.
             </p>
-            <ol style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
-              <li>Faça login com a sua credencial individual fornecida pelo professor.</li>
-              <li>Selecione o Contest ativo: <code>Meet 02.2</code>, <code>Meet 02.3</code> ou <code>Meet 02.4</code>.</li>
-              <li>Escolha o Problema correspondente (B, C ou D).</li>
-              <li>Selecione a linguagem: <strong>C (GCC / C99)</strong>.</li>
-              <li>Envie o arquivo <code>.c</code> e aguarde o julgamento automatizado.</li>
-            </ol>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>De <code>struct Aluno</code> para <code>Aluno</code>.</li>
+              <li>Aliases de tipos primitivos e semântica de código.</li>
+            </ul>
           </div>
 
           <div class="card">
-            <h3>📊 Dicionário de Vereditos da Arena</h3>
-            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.8; list-style: none;">
-              <li><span class="verdict-badge verdict-ac">CORRECT / AC</span> 🟢 <strong>Pontuação Total!</strong> Seu código passou em todos os casos de teste.</li>
-              <li><span class="verdict-badge verdict-wa">WRONG ANSWER</span> 🔴 <strong>Erro de Lógica:</strong> A saída gerada divergiu do esperado.</li>
-              <li><span class="verdict-badge verdict-tle">TIME LIMIT EXCEEDED</span> 🟡 <strong>Laço Infinito:</strong> O código ultrapassou 1.0s de execução.</li>
-              <li><span class="verdict-badge verdict-ce">COMPILER ERROR</span> 🍊 <strong>Erro de Sintaxe:</strong> O código não compilou com <code>gcc</code>.</li>
+            <span class="sprint-badge sprint-3">Parte 2</span>
+            <h3>Modelo de Memória &amp; Ponteiros</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Compreendendo como a CPU e a RAM manipulam dados e seus endereços.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Operador de Endereço <code>&amp;</code> e inspeção com <code>sizeof</code>.</li>
+              <li>Ponteiros, operador <code>*</code> e operador seta <code>-&gt;</code>.</li>
             </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Typedef Overview -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Micro-Palestra — Bloco 1</span>
+          <h2>O que é o <code>typedef</code> em C?</h2>
+          <div class="subtitle">Criando aliases legíveis para tipos existentes</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Conceito Fundamental</h3>
+            <p style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.6;">
+              O comando <code>typedef</code> permite atribuir um novo nome (alias) a um tipo de dado existente em C. Ele não cria um tipo novo na memória, mas sim um <strong>sinônimo mais expressivo e limpo</strong>.
+            </p>
+            <div class="code-container">
+              <pre class="code-block"><code>typedef unsigned long int ulong;
+ulong contador = 100000;</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Por que utilizar com <code>struct</code>?</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6;">
+              Sem <code>typedef</code>, em C você é obrigado a escrever a palavra <code>struct</code> toda vez que declarar uma variável ou parâmetro de função.
+            </p>
+            <p style="font-size: 0.85rem; color: var(--secondary-amber); font-weight: 600; margin-top: 0.8rem;">
+              O <code>typedef</code> eleva a estrutura a um tipo de primeira classe no código!
+            </p>
           </div>
         </div>
       </section>
@@ -288,12 +190,12 @@ void imprimir(Aluno a) {
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Micro-Palestra — Bloco 1</span>
           <h2>Outros Casos de Uso do <code>typedef</code> em Engenharia C</h2>
-          <div class="subtitle">Aliases de domínio, portabilidade e abstração de tipos escalares</div>
+          <div class="subtitle">Tipos de domínio expressivos e abstração de representação</div>
         </div>
 
         <div class="grid-2">
-          <div>
-            <h3>1. Aliases Semânticos de Domínio</h3>
+          <div class="card">
+            <h3>1. Aliases de Domínio (Domain Types)</h3>
             <div class="code-container">
               <pre class="code-block"><code>typedef unsigned int id_t;
 typedef float nota_t;
@@ -301,59 +203,26 @@ typedef double moeda_t;
 
 typedef struct {
     id_t id;
-    char nome[50];
-    nota_t nota;
-} Aluno;</code></pre>
+    nota_t nota_final;
+    moeda_t mensallidade;
+} FichaMatricula;</code></pre>
             </div>
-            <p style="font-size: 0.85rem; color: var(--text-muted);">Expressa a intenção de negócio diretamente no código.</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Se no futuro <code>id_t</code> mudar para 64 bits (<code>uint64_t</code>), basta alterar o <code>typedef</code> em um único lugar!</p>
           </div>
 
-          <div>
-            <h3>2. Portabilidade e Padrões da POSIX</h3>
+          <div class="card highlight">
+            <h3>2. Portabilidade e Tamanhos Fixos</h3>
             <div class="code-container">
-              <pre class="code-block"><code>// Padrões do <stdint.h> e C99
-typedef uint32_t inteiro_32bits;
+              <pre class="code-block"><code>typedef uint32_t inteiro_32bits;
 typedef size_t tamanho_buffer;</code></pre>
             </div>
-            <div class="card accent-amber" style="padding: 10px; margin-top: 10px; font-size: 0.8rem;">
-              <strong>⚠️ Boa Prática Hypatia:</strong> Evite usar <code>typedef</code> para ocultar ponteiros (ex: <code>typedef Aluno* AlunoPtr;</code>). Isso confunde quem lê o código sobre a verdadeira natureza da memória!
-            </div>
+            <p style="font-size: 0.85rem; color: var(--text-main);">Garante que o código funcione exatamente igual em sistemas de 32 bits, 64 bits ou microcontroladores embarcados.</p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: Challenge B -->
+      <!-- SLIDE 6: RAM Memory Model & Address-Of Operator -->
       <section class="slide" id="slide-6">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-2">Desafio Prático — Bloco 1 (Problema B)</span>
-          <h2>Desafio 2: "Domínio Tipado"</h2>
-          <div class="subtitle">Foco: Refatoração com Typedef e Aliases de Domínio</div>
-        </div>
-
-        <div class="card">
-          <h3 style="color: var(--secondary-emerald);">🎯 Objetivo do Exercício</h3>
-          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
-            Refatorar o sistema criando um modelo de domínio semântico limpo através de <code>typedef</code>.
-          </p>
-
-          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
-            <li>Defina os aliases de tipo: <code>typedef unsigned int id_t;</code> e <code>typedef float nota_t;</code>.</li>
-            <li>Defina a struct tipada <code>Estudante</code> utilizando os aliases criados.</li>
-            <li>Crie um vetor <code>Estudante turma[50]</code> sem usar a palavra <code>struct</code>.</li>
-            <li>Calcule a média da turma e exiba os alunos com nota acima da média.</li>
-          </ul>
-
-          <div class="arena-banner">
-            <div>
-              <strong>🚀 Enviar Resolução:</strong> Submeta seu código na Arena
-            </div>
-            <div class="url">https://arena.fchicout.dev ➔ Meet 02.2</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 7: RAM Memory Model & Address-Of Operator -->
-      <section class="slide" id="slide-7">
         <div class="slide-header">
           <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
           <h2>O Modelo de Memória RAM e o Operador <code>&amp;</code></h2>
@@ -450,8 +319,8 @@ printf("&p1.preco:  %p\n", (void*)&p1.preco);  // 0x7ffd93db1e78</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 8: Sizeof Operator & Memory Alignment -->
-      <section class="slide" id="slide-8">
+      <!-- SLIDE 7: Sizeof Operator & Memory Alignment -->
+      <section class="slide" id="slide-7">
         <div class="slide-header">
           <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
           <h2>O Operador <code>sizeof</code> &amp; Alinhamento de Memória</h2>
@@ -525,8 +394,8 @@ printf("sizeof(Produto): %lu\n", sizeof(Produto));</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 9: Pointers & Dereferencing -->
-      <section class="slide" id="slide-9">
+      <!-- SLIDE 8: Pointers & Dereferencing -->
+      <section class="slide" id="slide-8">
         <div class="slide-header">
           <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
           <h2>O Operador <code>*</code> (Ponteiros e Desreferenciação)</h2>
@@ -540,240 +409,76 @@ printf("sizeof(Produto): %lu\n", sizeof(Produto));</code></pre>
               <pre class="code-block"><code>int x = 10;
 int *ptr_x = &x; // Armazena o endereço de x
 
-Hardware h = {1, "Core-i7", 3.8f};
-Hardware *ptr_h = &h; // Ponteiro para Hardware</code></pre>
+Produto p1 = {101, "Teclado", 150.0f};
+Produto *ptr_p = &p1; // Ponteiro para Produto</code></pre>
             </div>
           </div>
 
           <div>
-            <h3>2. Desreferenciação (Operador <code>*</code>)</h3>
+            <h3>2. Desreferenciação (Acesso Indireto)</h3>
             <div class="code-container">
-              <pre class="code-block"><code>// Acessa o VALOR armazenado no endereço
-*ptr_x = 25; // Altera x para 25!
+              <pre class="code-block"><code>// O operador * acessa o valor no endereço
+*ptr_x = 99; // Altera o valor de x para 99!
 
-printf("Novo valor de x: %d\n", x); // 25</code></pre>
+printf("Novo valor de x: %d\n", x); // 99</code></pre>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 10: Arrow Operator & Reference Parameters -->
-      <section class="slide" id="slide-10">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
-          <h2>O Operador Seta (<code>-&gt;</code>) e Parâmetros por Referência</h2>
-          <div class="subtitle">Alterando o estado de structs em outros escopos</div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <h3>Sintaxe do Operador Seta</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>Hardware h = {101, "Xeon", 2.50f};
-Hardware *ptr = &h;
-
-// Forma verbosa com *:
-(*ptr).frequencia = 2.75f;
-
-// Forma elegante com ->:
-ptr->frequencia = 2.75f; // Idêntico!</code></pre>
-            </div>
-          </div>
-
-          <div>
-            <h3>Passagem por Referência (Solução!)</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>void aplicar_overclock(Hardware *h, float pct) {
-    h->frequencia += h->frequencia * (pct / 100.0f);
-}
-
-int main() {
-    Hardware h1 = {101, "Xeon", 2.50f};
-    aplicar_overclock(&h1, 10.0f); // Passa o endereço &
-    printf("%.2f GHz", h1.frequencia); // 2.75 GHz!
-}</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 11: Challenge C -->
-      <section class="slide" id="slide-11">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-3">Desafio Prático — Bloco 2 (Problema C)</span>
-          <h2>Desafio 3: "O Operador de Memória"</h2>
-          <div class="subtitle">Foco: Ponteiros, Operador Seta e Passagem por Referência</div>
-        </div>
-
-        <div class="card">
-          <h3 style="color: var(--secondary-amber);">🎯 Objetivo do Exercício</h3>
-          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
-            Escrever a função de reajuste para alterar o estado do hardware usando ponteiros e o operador seta.
-          </p>
-
-          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
-            <li>Escreva a função <code>void aplicar_overclock(Hardware *h, float percentual)</code>.</li>
-            <li>Dentro da função, use o operador seta (<code>-&gt;</code>) para reajustar a frequência.</li>
-            <li>Na <code>main()</code>, imprima o tamanho <code>sizeof(Hardware)</code>.</li>
-            <li>Passe <code>&amp;h</code> para a função e confirme a alteração da frequência na <code>main()</code>.</li>
-          </ul>
-
-          <div class="arena-banner">
-            <div>
-              <strong>🚀 Enviar Resolução:</strong> Submeta seu código na Arena
-            </div>
-            <div class="url">https://arena.fchicout.dev ➔ Meet 02.3</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 12: Stack vs Heap Memory Model -->
-      <section class="slide" id="slide-12">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 3</span>
-          <h2>Modelo de Memória: Stack vs Heap</h2>
-          <div class="subtitle">Por que variáveis da Stack morrem e a Heap sobrevive</div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <h3 style="color: #f87171;">📌 A Pilha (Stack)</h3>
-            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1rem;">
-              <li>Gerenciada automaticamente pelo compilador.</li>
-              <li>Tamanho fixo e limitado (alguns megabytes).</li>
-              <li><strong>Life-cycle:</strong> Variáveis morrem ao término da função (Stack frame é destruído!).</li>
-            </ul>
-          </div>
-
-          <div class="card accent-emerald">
-            <h3 style="color: var(--primary-teal);">🏊 A Heap (Memória Dinâmica)</h3>
-            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1rem;">
-              <li>Gerenciada manualmente pelo programador.</li>
-              <li>Espaço amplo em RAM.</li>
-              <li><strong>Life-cycle:</strong> Sobrevive além das funções até que você chame <code>free()</code>!</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 13: Malloc & NULL Check -->
-      <section class="slide" id="slide-13">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 3</span>
-          <h2>Alocação Dinâmica com <code>malloc</code> &amp; Teste de Nulo</h2>
-          <div class="subtitle">Requisitando blocos contíguos de memória ao Sistema Operacional</div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <h3>1. Alocando 1 Elemento</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>#include &lt;stdlib.h&gt;
-
-Servidor *s = (Servidor*) malloc(sizeof(Servidor));
-
-// REGRA DE OURO: Sempre testar NULL!
-if (s == NULL) {
-    printf("Erro: Memória esgotada!\n");
-    exit(1);
-}
-
-s->ram_gb = 64;</code></pre>
-            </div>
-          </div>
-
-          <div>
-            <h3>2. Alocando Vetores Dinâmicos</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>int N = 500; // Definido em runtime!
-
-Servidor *cluster = (Servidor*) malloc(N * sizeof(Servidor));
-
-if (cluster == NULL) { /* erro */ }
-
-// Acesso por índice normal!
-cluster[0].ram_gb = 128;</code></pre>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SLIDE 14: Free & Memory Leaks -->
-      <section class="slide" id="slide-14">
-        <div class="slide-header">
-          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 3</span>
-          <h2>Liberação de Memória (<code>free</code>) &amp; Prevenção de Leaks</h2>
-          <div class="subtitle">Higiene rígida de memória no padrão Hypatia</div>
-        </div>
-
-        <div class="grid-2">
-          <div>
-            <h3>Liberando a Memória Heap</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>// Sempre liberar quando não usar mais:
-free(s);
-s = NULL; // Evita Dangling Pointer!
-
-free(cluster);
-cluster = NULL;</code></pre>
-            </div>
-          </div>
-
-          <div>
-            <h3>O Perigo dos Memory Leaks</h3>
-            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
-              Se você perder a referência do ponteiro sem chamar <code>free()</code>, a RAM fica "presa" até o programa encerrar. Em servidores web 24/7, isso causa travamentos graves do SO!
+            <p style="font-size: 0.85rem; color: var(--secondary-emerald); margin-top: 6px;">
+              Alterar <code>*ptr_x</code> modifica diretamente o valor guardado na RAM!
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 15: Challenge D -->
-      <section class="slide" id="slide-15">
+      <!-- SLIDE 9: Pointer Modifiers & Arrow Operator -->
+      <section class="slide" id="slide-9">
         <div class="slide-header">
-          <span class="sprint-badge sprint-4">Desafio Prático — Bloco 3 (Problema D)</span>
-          <h2>Desafio 4: "O Cluster Elástico"</h2>
-          <div class="subtitle">Foco: Malloc, Vetores Dinâmicos na Heap e Free</div>
+          <span class="sprint-badge sprint-3">Micro-Palestra — Bloco 2</span>
+          <h2>Acessando Membros via Ponteiro: O Operador Seta <code>-&gt;</code></h2>
+          <div class="subtitle">Sintaxe limpa para manipular atributos de ponteiros de structs</div>
         </div>
 
-        <div class="card">
-          <h3 style="color: var(--accent-purple);">🎯 Objetivo do Exercício</h3>
-          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
-            Construir um sistema que aloca um vetor dinâmico de servidores com tamanho inserido pelo usuário no terminal.
-          </p>
+        <div class="grid-2">
+          <div>
+            <h3>Sintaxe Desajeitada (Sintaxe de Ponteiro)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>Produto p = {1, "Mouse", 80.0f};
+Produto *ptr = &p;
 
-          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
-            <li>Digite a quantidade de servidores $N$.</li>
-            <li>Aloque dinamicamente a memória usando <code>malloc(N * sizeof(Servidor))</code> e verifique se o retorno é <code>NULL</code>.</li>
-            <li>Popule o vetor dinâmico via loop e calcule a memória RAM média do cluster.</li>
-            <li>Imprima a RAM média na tela e libere obrigatoriamente a memória alocada chamando <code>free()</code>!</li>
-          </ul>
-
-          <div class="arena-banner">
-            <div>
-              <strong>🚀 Enviar Resolução:</strong> Submeta seu código na Arena
+// Obriga parênteses devido à precedência do operador ponto (.)
+(*ptr).preco = 95.0f;</code></pre>
             </div>
-            <div class="url">https://arena.fchicout.dev ➔ Meet 02.4</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Sintaxe Elegante (Operador Seta <code>-&gt;</code>)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>// O operador -> desreferencia e acessa o membro simultaneamente
+ptr->preco = 95.0f;
+printf("Nome: %s | Preço: %.2f\n", ptr->nome, ptr->preco);</code></pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--primary-teal);">
+              Sempre utilize <code>ptr-&gt;campo</code> ao manipular ponteiros para estruturas em C!
+            </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 16: Summary & Transition to Java -->
-      <section class="slide" id="slide-16">
+      <!-- SLIDE 10: Summary & Next Meet Transition -->
+      <section class="slide" id="slide-10">
         <div style="text-align: center; max-width: 850px; margin: 0 auto;">
           <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
-            Conclusão do Bloco de C (Engenharia de Memória)
+            Conclusão do Meet 03
           </div>
           <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
-            Parabéns! Você Dominou o Gerenciamento de Memória em C.
+            Excelente Trabalho em Typedef e Ponteiros!
           </h1>
           <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
-            No próximo encontro (<strong>Meet 04</strong>), iniciaremos a transição para a linguagem <strong>Java e a JVM</strong>!
+            No próximo encontro (<strong>Meet 04</strong>), dominaremos a **Alocação Dinâmica na Memória Heap** (`malloc`, `free`, `realloc`) e vetores dinâmicos!
           </p>
 
           <div class="card highlight" style="display: inline-block; padding: 1.2rem 2.5rem;">
             <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-teal);">
-              Vejo vocês na próxima aula! Bons estudos e bom código! 🚀
+              Bons estudos na Arena DOMjudge! Nos vemos no Meet 04! 🚀
             </div>
           </div>
         </div>
@@ -790,7 +495,7 @@ cluster = NULL;</code></pre>
       </div>
       
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 16</span>
+        <span class="slide-counter">1 / 10</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet 04: Alocação Dinâmica na Heap (Malloc, Free & Realloc) — Coding 2026.2</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Shared Modular Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Mesh Glow -->
+  <div class="bg-mesh"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar-fill"></div>
+  </div>
+
+  <!-- Presentation Main Container -->
+  <div class="presentation-container">
+
+    <!-- Top Navigation Header -->
+    <header class="top-bar">
+      <div class="institution-tag">
+        <span>Faculdade Senac Recife</span>
+        <span style="color: var(--text-dim);">|</span>
+        <span>ADS — 2º Módulo</span>
+      </div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 04 — Alocação Dinâmica na Heap (Malloc, Free &amp; Realloc)</div>
+      <div class="badge-delivery">Prof. Fábio Chicout</div>
+    </header>
+
+    <!-- Slide Viewport (Center Stage) -->
+    <main class="slide-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active" id="slide-1">
+        <div style="text-align: center; max-width: 950px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Coding: Linguagens e Técnicas — Semestre 2026.2
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main);">
+            Meet 04: Alocação Dinâmica na Memória Heap
+          </h1>
+          <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
+            <code>malloc</code>, <code>free</code>, <code>realloc</code>, Vetores e Matrizes Dinâmicas
+          </p>
+
+          <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Docente &amp; Local</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">Prof. Fábio Chicout — Sala 1406</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Horário Regimental</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">Terça-feira: 08:00 às 12:00 (4 Horas)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Flow Overview -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <h2>Roteiro do Encontro: Engenharia de Memória na Heap</h2>
+          <div class="subtitle">Stack vs Heap ➔ Malloc e Free ➔ Redimensionamento com Realloc ➔ Vetores e Matrizes Dinâmicas</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <span class="sprint-badge sprint-4">Parte 1</span>
+            <h3>Fundamentos da Memória Heap &amp; Malloc</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Solicitando blocos de memória dinâmicos do sistema operacional sob demanda.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Biblioteca <code>&lt;stdlib.h&gt;</code> e a função <code>malloc()</code>.</li>
+              <li>Prevenção de <em>Memory Leaks</em> com a função <code>free()</code>.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="sprint-badge sprint-4">Parte 2</span>
+            <h3>Estruturas Dinâmicas &amp; Hands-on</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Expandindo vetores com <code>realloc()</code> e alocando matrizes 2D na Heap.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Ponteiros para ponteiros (<code>int **mat</code>).</li>
+              <li>Prática Hands-on: Cluster de Servidores na Heap na Arena DOMjudge.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Heap Memory & Malloc -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 1</span>
+          <h2>A Memória Heap &amp; A Função <code>malloc()</code></h2>
+          <div class="subtitle">Alocação dinâmica de dados sob demanda em tempo de execução</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Stack vs. Heap</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+              A <strong>Stack (Pilha)</strong> armazena variáveis locais com tamanho estático e vida útil limitada ao escopo do bloco.
+            </p>
+            <p style="font-size: 0.88rem; color: var(--primary-teal); line-height: 1.5; margin-top: 6px;">
+              A <strong>Heap (Monte)</strong> é uma grande área de memória onde o programador pode requisitar blocos dinâmicos de qualquer tamanho!
+            </p>
+          </div>
+
+          <div>
+            <h3>2. Usando <code>malloc()</code></h3>
+            <div class="code-container">
+              <pre class="code-block"><code>#include &lt;stdlib.h&gt;
+
+// Requisita espaço para N inteiros na Heap
+int *v = (int*) malloc(n * sizeof(int));
+
+if (v == NULL) {
+    printf("Erro: Memória RAM insuficiente!\n");
+    exit(1);
+}</code></pre>
+            </div>
+            <p style="font-size: 0.85rem; color: var(--secondary-amber);">
+              Sempre verifique se o ponteiro retornado pelo <code>malloc</code> é diferente de <code>NULL</code>!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Freeing Memory -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 1</span>
+          <h2>Desalocação Manual de Memória: A Função <code>free()</code></h2>
+          <div class="subtitle">Evitando vazamentos de memória (Memory Leaks) em aplicações profissionais</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>1. A Regra de Ouro da Memória</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); line-height: 1.6;">
+              Em C, a memória Heap <strong>não é devolvida automaticamente</strong> ao término da função. Cada chamada a <code>malloc()</code> exige uma correspondente chamada a <code>free()</code>.
+            </p>
+            <div class="code-container">
+              <pre class="code-block"><code>free(v);     // Devolve a memória ao SO
+v = NULL;    // Evita ponteiro suspenso (Dangling Pointer)</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>⚠️ O Pesadelo do <em>Memory Leak</em></h3>
+            <p style="font-size: 0.88rem; color: var(--danger-red); font-weight: 600;">
+              Se o ponteiro for perdido sem a chamada de <code>free()</code>, a memória ficará inacessível e ocupada até o encerramento do processo!
+            </p>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 8px;">
+              Em servidores Web, jogos ou banco de dados que rodam semanas continuas, <em>Memory Leaks</em> consomem toda a RAM e causam o travamento do servidor.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Realloc Function -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 1</span>
+          <h2>Redimensionando Blocos com <code>realloc()</code></h2>
+          <div class="subtitle">Expandindo ou reduzindo vetores dinâmicos em tempo de execução</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Como Funciona o <code>realloc()</code></h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.5;">
+              A função <code>realloc(ptr, novo_tamanho)</code> tenta expandir o bloco de memória atual. Se não houver espaço contíguo, ela aloca um novo bloco maior em outra região da Heap, copia os dados antigos e desaloca o bloco original automaticamente!
+            </p>
+          </div>
+
+          <div>
+            <h3>Exemplo de Código</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>int *v = malloc(5 * sizeof(int));
+
+// Expandindo o vetor de 5 para 10 inteiros
+int *temp = realloc(v, 10 * sizeof(int));
+if (temp != NULL) {
+    v = temp;
+} else {
+    // Tratamento de erro
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Dynamic Vectors & Matrices -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-4">Micro-Palestra — Bloco 2</span>
+          <h2>Vetores e Matrizes Dinâmicas na Heap</h2>
+          <div class="subtitle">Alocação bidimensional usando ponteiro de ponteiros (int **)</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Vetor Dinâmico de Structs</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>typedef struct {
+    int id;
+    float ram_gb;
+} Servidor;
+
+Servidor *cluster = malloc(100 * sizeof(Servidor));
+cluster[0].id = 1;
+cluster[0].ram_gb = 64.0f;
+free(cluster);</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Matriz Dinâmica 2D (Ponteiro de Ponteiro)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>int **mat = malloc(linhas * sizeof(int*));
+for(int i = 0; i < linhas; i++) {
+    mat[i] = malloc(cols * sizeof(int));
+}
+
+// Desalocação em laço
+for(int i = 0; i < linhas; i++) free(mat[i]);
+free(mat);</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Hands-on Lab Exercise -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-4">Mão na Massa — Arena DOMjudge</span>
+          <h2>Laboratório Prático: Cluster de Servidores na Heap</h2>
+          <div class="subtitle">Alocação dinâmica, validação de NULL e liberação de memória em C</div>
+        </div>
+
+        <div class="card highlight" style="max-width: 900px; margin: 0 auto;">
+          <h3 style="color: var(--accent-purple);">🎯 Objetivo do Exercício</h3>
+          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
+            Construir um sistema em C que aloca um vetor dinâmico de servidores com tamanho inserido pelo usuário no terminal.
+          </p>
+
+          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
+            <li>Digite a quantidade de servidores $N$.</li>
+            <li>Aloque dinamicamente a memória usando <code>malloc(N * sizeof(Servidor))</code> e verifique se o retorno é <code>NULL</code>.</li>
+            <li>Popule o vetor dinâmico via loop e calcule a memória RAM média do cluster.</li>
+            <li>Imprima a RAM média na tela e libere obrigatoriamente a memória alocada chamando <code>free()</code>!</li>
+          </ul>
+
+          <div class="arena-banner" style="margin-top: 1.2rem; background: rgba(139, 92, 246, 0.15); border: 1px solid var(--accent-purple); border-radius: 12px; padding: 12px 18px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <strong>🚀 Enviar Resolução:</strong> Submeta seu código na Arena DOMjudge
+            </div>
+            <div class="url" style="font-family: var(--font-mono); font-weight: 700; color: var(--secondary-amber);">https://arena.fchicout.dev ➔ Meet 02.4</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Summary & Transition to Java -->
+      <section class="slide" id="slide-8">
+        <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+          <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Conclusão do Bloco de C (Engenharia de Memória)
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
+            Parabéns! Você Dominou o Gerenciamento de Memória em C.
+          </h1>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+            No próximo encontro (<strong>Meet 05</strong>), iniciaremos a transição para a linguagem <strong>Java e a JVM</strong>!
+          </p>
+
+          <div class="card highlight" style="display: inline-block; padding: 1.2rem 2.5rem;">
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-teal);">
+              Vejo vocês na próxima aula! Bons estudos e bom código! 🚀
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar & Controls -->
+    <footer class="bottom-bar">
+      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 1.2rem;">
+        <span class="slide-counter">1 / 8</span>
+        <button class="btn-ctrl" id="btn-next">Próximo →</button>
+        <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
+        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
+        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (F5 / F)">⛶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Print View Banner Overlay -->
+  <div class="print-controls-overlay" id="print-controls-overlay">
+    <span><strong>Modo de Impressão</strong> (Atalho: P) — 1 slide por página</span>
+    <button class="btn-ctrl" id="btn-do-print">🖨️ Imprimir / Salvar PDF</button>
+    <button class="btn-ctrl" id="btn-exit-print">✕ Sair (Esc / P)</button>
+  </div>
+
+  <!-- Shared Modular Presentation Engine JS -->
+  <script src="script.js"></script>
+</body>
+</html>
