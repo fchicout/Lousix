@@ -558,8 +558,8 @@ body.print-mode .slide {
   filter: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  background: #0f172a !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--bg-card-border) !important;
   box-shadow: none !important;
 }
 
@@ -582,8 +582,8 @@ body.print-mode .focused-target {
 }
 
 body.print-mode .card {
-  background: rgba(30, 41, 59, 0.9) !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--bg-card-border) !important;
 }
 
 @media print {
@@ -645,7 +645,7 @@ body.print-mode .card {
     filter: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: #0f172a !important;
+    background: var(--bg-card) !important;
     box-shadow: none !important;
     border: none !important;
   }
@@ -1010,6 +1010,80 @@ html.light-theme .slide.zoom-mode .focused-target *,
 body.light-theme .slide.zoom-mode .focused-target * {
   color: #0F172A !important;
 }
+
+/* ==========================================================================
+   Light Theme Print Mode & PDF Export System
+   ========================================================================== */
+[data-theme="light"] body.print-mode,
+html.light-theme body.print-mode,
+body.light-theme.print-mode {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] body.print-mode .slide,
+html.light-theme body.print-mode .slide,
+body.light-theme.print-mode .slide {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] body.print-mode .card,
+html.light-theme body.print-mode .card,
+body.light-theme.print-mode .card {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] body.print-mode *,
+html.light-theme body.print-mode *,
+body.light-theme.print-mode * {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] body.print-mode code,
+html.light-theme body.print-mode code,
+body.light-theme.print-mode code,
+[data-theme="light"] body.print-mode pre.code-block,
+html.light-theme body.print-mode pre.code-block,
+body.light-theme.print-mode pre.code-block {
+  background-color: #F8FAFC !important;
+  color: #0F172A !important;
+}
+
+@media print {
+  [data-theme="light"] body,
+  html.light-theme body,
+  body.light-theme {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+  }
+
+  [data-theme="light"] .slide,
+  html.light-theme .slide,
+  body.light-theme .slide {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: none !important;
+  }
+
+  [data-theme="light"] .card,
+  html.light-theme .card,
+  body.light-theme .card {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+
+  [data-theme="light"] *,
+  html.light-theme *,
+  body.light-theme * {
+    color: #0F172A !important;
+  }
+}
+
 
 
 
