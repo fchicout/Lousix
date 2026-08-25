@@ -250,8 +250,8 @@ html, body {
 .slide.zoom-mode .focused-target {
   z-index: 100 !important;
   border-color: var(--primary-teal) !important;
-  box-shadow: 0 0 50px var(--primary-teal-glow), 0 25px 60px rgba(0, 0, 0, 0.95) !important;
-  background: rgba(9, 13, 22, 0.98) !important;
+  box-shadow: 0 0 50px var(--primary-teal-glow), 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+  background: var(--bg-surface) !important;
   transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.4s ease,
               box-shadow 0.4s ease,
@@ -994,5 +994,22 @@ body.light-theme .struct-memory-wrapper {
   border-color: #0284C7 !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
 }
+
+/* Light Theme Prezi Zoom Focused Block Styling */
+[data-theme="light"] .slide.zoom-mode .focused-target,
+html.light-theme .slide.zoom-mode .focused-target,
+body.light-theme .slide.zoom-mode .focused-target {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 40px rgba(2, 132, 199, 0.25), 0 20px 40px rgba(15, 23, 42, 0.15) !important;
+}
+
+[data-theme="light"] .slide.zoom-mode .focused-target *,
+html.light-theme .slide.zoom-mode .focused-target *,
+body.light-theme .slide.zoom-mode .focused-target * {
+  color: #0F172A !important;
+}
+
 
 
