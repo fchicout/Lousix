@@ -1012,13 +1012,15 @@ body.light-theme .slide.zoom-mode .focused-target * {
 }
 
 /* ==========================================================================
-   Light Theme Print Mode & PDF Export System
+   Light Theme Print Mode & PDF Export System (Vibrant Color Palette)
    ========================================================================== */
 [data-theme="light"] body.print-mode,
 html.light-theme body.print-mode,
 body.light-theme.print-mode {
   background-color: #F1F5F9 !important;
   color: #0F172A !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
 }
 
 [data-theme="light"] body.print-mode .slide,
@@ -1027,6 +1029,7 @@ body.light-theme.print-mode .slide {
   background: #FFFFFF !important;
   border: 1px solid #CBD5E1 !important;
   color: #0F172A !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
 }
 
 [data-theme="light"] body.print-mode .card,
@@ -1037,23 +1040,27 @@ body.light-theme.print-mode .card {
   color: #0F172A !important;
 }
 
-[data-theme="light"] body.print-mode *,
-html.light-theme body.print-mode *,
-body.light-theme.print-mode * {
-  color: #0F172A !important;
+[data-theme="light"] body.print-mode .card.highlight,
+html.light-theme body.print-mode .card.highlight,
+body.light-theme.print-mode .card.highlight {
+  background: rgba(2, 132, 199, 0.06) !important;
+  border: 1px solid rgba(2, 132, 199, 0.3) !important;
 }
 
-[data-theme="light"] body.print-mode code,
-html.light-theme body.print-mode code,
-body.light-theme.print-mode code,
 [data-theme="light"] body.print-mode pre.code-block,
 html.light-theme body.print-mode pre.code-block,
 body.light-theme.print-mode pre.code-block {
   background-color: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
   color: #0F172A !important;
 }
 
 @media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
   [data-theme="light"] body,
   html.light-theme body,
   body.light-theme {
@@ -1077,10 +1084,11 @@ body.light-theme.print-mode pre.code-block {
     color: #0F172A !important;
   }
 
-  [data-theme="light"] *,
-  html.light-theme *,
-  body.light-theme * {
-    color: #0F172A !important;
+  [data-theme="light"] .card.highlight,
+  html.light-theme .card.highlight,
+  body.light-theme .card.highlight {
+    background: rgba(2, 132, 199, 0.06) !important;
+    border: 1px solid rgba(2, 132, 199, 0.3) !important;
   }
 }
 
