@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet 02: Introdução ao Machine Learning — AI 2026.2</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- KaTeX for Math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
+
+  <!-- Shared Modular Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Mesh Glow -->
+  <div class="bg-mesh"></div>
+
+  <!-- Top Progress Bar -->
+  <div class="progress-container">
+    <div class="progress-bar-fill"></div>
+  </div>
+
+  <!-- Presentation Main Container -->
+  <div class="presentation-container">
+
+    <!-- Top Navigation Header -->
+    <header class="top-bar">
+      <div class="institution-tag">
+        <span>Faculdade Senac Recife</span>
+        <span style="color: var(--text-dim);">|</span>
+        <span>Inteligência Artificial &amp; IA Generativa</span>
+      </div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 02 — Introdução ao Machine Learning</div>
+      <div class="badge-delivery">Prof. Fábio Chicout</div>
+    </header>
+
+    <!-- Slide Viewport (Center Stage) -->
+    <main class="slide-viewport">
+
+      <!-- SLIDE 1: Title Slide -->
+      <section class="slide active" id="slide-1">
+        <div style="text-align: center; max-width: 950px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Inteligência Artificial — Semestre 2026.2
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main);">
+            Meet 02: Introdução ao Machine Learning
+          </h1>
+          <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
+            Da Programação Explicita aos Modelos Orientados a Dados em Python
+          </p>
+
+          <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Docente &amp; Ambiente</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">Prof. Fábio Chicout — Laboratório de IA</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Carga Horária</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">Sessão Prática (4 Horas)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Roteiro da Aula -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <h2>Roteiro do Encontro: Engenharia de Aprendizado de Máquina</h2>
+          <div class="subtitle">A Inversão de Paradigma ➔ Taxonomia de ML ➔ Pipeline &amp; Scikit-Learn ➔ Hands-on Lab</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <span class="sprint-badge sprint-1">Parte 1</span>
+            <h3>Fundamentos &amp; Taxonomia</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Superando a programação baseada em regras condicionais manuais.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Programação Tradicional vs Machine Learning.</li>
+              <li>Aprendizado Supervisionado, Não-Supervisionado e por Reforço.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="sprint-badge sprint-2">Parte 2</span>
+            <h3>Pipeline, Scikit-Learn &amp; Métricas</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
+              Treinamento, generalização e avaliação de modelos em Python.
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Matriz $\mathbf{X}$ e Vetor $\mathbf{y}$, Divisão Treino/Teste (`train_test_split`).</li>
+              <li>API do Scikit-Learn (`fit`/`predict`), Overfitting vs Underfitting.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: Indução da Dor -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Protocolo Hypatia — Indução da Dor</span>
+          <h2>A Armadilha das Regras Manuais em Código Explícito</h2>
+          <div class="subtitle">Por que algoritmos procedurais baseados em if/else falham na escala do mundo real?</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Abordagem Tradicional (Regras Manuais)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>def aprovar_credito(renda, score, idade, divida):
+    if renda > 5000 and score > 700:
+        if divida < 1000:
+            return "APROVADO"
+        elif idade > 30 and renda > 8000:
+            return "APROVADO"
+    # Centenas de regras encadeadas...
+    return "NEGADO"</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>⚠️ O Colapso da Complexidade</h3>
+            <p style="font-size: 0.88rem; color: var(--danger-red); font-weight: 600;">
+              Quando o problema envolve 50 variáveis (ex: visão computacional, crédito ou análise de fraude), o número de regras cresce exponencialmente!
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem; margin-top: 0.6rem;">
+              <li>O código se torna frágil e inmanutenível.</li>
+              <li>Falha ao lidar com novos padrões não previstos pelo desenvolvedor.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Inversão de Paradigma -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Conceito Chave</span>
+          <h2>A Inversão de Paradigma em Machine Learning</h2>
+          <div class="subtitle">Substituindo o desenvolvimento de regras pela otimização matemática baseada em dados</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>1. Programação Tradicional</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.8rem;">
+              O desenvolvedor escreve manualmente o algoritmo que transforma entradas em saídas.
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid var(--bg-card-border); border-radius: 10px; padding: 12px; font-family: var(--font-mono); font-size: 0.85rem; text-align: center;">
+              Dados + Regras Manuais ➔ <strong>Respostas</strong>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>2. Machine Learning</h3>
+            <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.8rem;">
+              O computador analisa os dados e os resultados conhecidos para inferir as regras ideais.
+            </p>
+            <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--primary-teal); border-radius: 10px; padding: 12px; font-family: var(--font-mono); font-size: 0.85rem; text-align: center; color: var(--primary-teal);">
+              Dados + Respostas Conhecidas ➔ <strong>Modelo (Regras Aprendidas)</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Taxonomia de ML -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Taxonomia</span>
+          <h2>Os Três Ramos do Machine Learning</h2>
+          <div class="subtitle">Aprendizado Supervisionado, Não-Supervisionado e por Reforço</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card highlight">
+            <h3 style="color: var(--primary-teal);">1. Supervisionado</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+              Os dados possuem rótulos (*labels*) e respostas conhecidas ($y$).
+            </p>
+            <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
+              <li><strong>Regressão:</strong> Predição de valor contínuo (ex: preço de imóvel).</li>
+              <li><strong>Classificação:</strong> Predição de categoria (ex: Spam / Não-Spam).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--secondary-amber);">2. Não-Supervisionado</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+              Busca padrões ocultos em dados não rotulados.
+            </p>
+            <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
+              <li><strong>Agrupamento (Clustering):</strong> Segmentação de clientes.</li>
+              <li><strong>Redução de Dimensão:</strong> Compressão de atributos (PCA).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--accent-purple);">3. Por Reforço</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+              Agente aprende por tentativa e erro em um ambiente.
+            </p>
+            <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
+              <li><strong>Recompensa / Punição:</strong> Robótica, jogos (AlphaGo) e navegação autônoma.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Representação de Dados -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Engenharia de Dados</span>
+          <h2>Representação de Dados: Matriz $\mathbf{X}$ e Vetor $\mathbf{y}$</h2>
+          <div class="subtitle">Estruturando informações para algoritmos de aprendizado estatístico</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Matriz de Atributos $\mathbf{X}$ (Features)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+              Tabela de dimensão $N \times D$ (Linhas = Amostras, Colunas = Atributos/Variáveis).
+            </p>
+            <div class="code-container">
+              <pre class="code-block"><code>import pandas as pd
+
+# Matriz de Atributos X
+X = df[['area_m2', 'quartos', 'idade_imovel']]
+
+# Vetor Alvo y
+y = df['preco_venda']</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Vetor Alvo $\mathbf{y}$ (Target)</h3>
+            <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+              A variável dependente que o modelo busca prever com base nos atributos de $\mathbf{X}$.
+            </p>
+            <div style="margin-top: 1rem; font-size: 0.82rem; color: var(--secondary-amber);">
+              <strong>Importante:</strong> Atributos numéricos exigem padronização (`StandardScaler`) e categóricos exigem codificação (`One-Hot Encoding`).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: O Pipeline do ML -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Arquitetura de ML</span>
+          <h2>O Pipeline Fundamental de Machine Learning</h2>
+          <div class="subtitle">Fluxo de engenharia da coleta de dados à inferência em produção</div>
+        </div>
+
+        <div class="card highlight" style="padding: 1.5rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; text-align: center; gap: 0.5rem;">
+            <div style="flex: 1; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px;">
+              <div style="color: var(--primary-teal); font-weight: 700; font-size: 0.85rem;">1. Coleta &amp; Limpeza</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">Pandas &amp; NumPy</div>
+            </div>
+            <div>➔</div>
+            <div style="flex: 1; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px;">
+              <div style="color: var(--secondary-amber); font-weight: 700; font-size: 0.85rem;">2. Split Treino/Teste</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">`train_test_split`</div>
+            </div>
+            <div>➔</div>
+            <div style="flex: 1; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px;">
+              <div style="color: var(--secondary-emerald); font-weight: 700; font-size: 0.85rem;">3. Treinamento</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">`model.fit()`</div>
+            </div>
+            <div>➔</div>
+            <div style="flex: 1; background: rgba(15, 23, 42, 0.6); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px;">
+              <div style="color: var(--accent-purple); font-weight: 700; font-size: 0.85rem;">4. Avaliação</div>
+              <div style="font-size: 0.75rem; color: var(--text-muted); margin-top: 4px;">`model.predict()` &amp; Métricas</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Overfitting vs Underfitting -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Teoria de Aprendizado</span>
+          <h2>Generalização: Overfitting vs. Underfitting</h2>
+          <div class="subtitle">O equilíbrio fundamental entre Vício (Bias) e Variância (Variance)</div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <h3 style="color: var(--secondary-amber);">1. Underfitting (Subajuste)</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              O modelo é simples demais para aprender a estrutura dos dados (Alto Vício).
+            </p>
+            <div style="font-size: 0.78rem; color: var(--danger-red); margin-top: 6px; font-weight: 600;">
+              Desempenho ruim tanto no treino quanto no teste.
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3 style="color: var(--secondary-emerald);">2. Modelo Ideal</h3>
+            <p style="font-size: 0.82rem; color: var(--text-main);">
+              Capta o padrão geral subjacente sem memorizar o ruído estatístico.
+            </p>
+            <div style="font-size: 0.78rem; color: var(--primary-teal); margin-top: 6px; font-weight: 600;">
+              Alta capacidade de generalização em dados novos!
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--danger-red);">3. Overfitting (Sobreajuste)</h3>
+            <p style="font-size: 0.82rem; color: var(--text-muted);">
+              O modelo decora os dados de treino, incluindo o ruído (Alta Variância).
+            </p>
+            <div style="font-size: 0.78rem; color: var(--danger-red); margin-top: 6px; font-weight: 600;">
+              Excelente no treino, mas péssimo no teste!
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: API Scikit-Learn -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Prática em Python</span>
+          <h2>A Padronização da API do Scikit-Learn</h2>
+          <div class="subtitle">Como instanciar, treinar e realizar inferências em poucas linhas</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <div class="code-container">
+              <div class="code-header"><span>modelo_ml.py</span></div>
+              <pre class="code-block" style="font-size: 0.8rem;"><code>from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import mean_squared_error
+
+# 1. Divisão Treino e Teste (80/20)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# 2. Instanciação e Treinamento
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# 3. Predição e Avaliação
+y_pred = model.predict(X_test)
+print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>As Três Etapas Universais</h3>
+            <ul style="font-size: 0.88rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><code>train_test_split()</code>: Isola os dados de teste para simular o mundo real.</li>
+              <li><code>fit()</code>: Executa a otimização dos parâmetros internos do modelo.</li>
+              <li><code>predict()</code>: Gera palpites para novos exemplos nunca antes vistos.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Métricas de Avaliação -->
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Avaliação de Desempenho</span>
+          <h2>Métricas de Avaliação: Regressão vs. Classificação</h2>
+          <div class="subtitle">Como quantificar o acerto e o erro de um modelo treinado</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h3>Métricas de Regressão</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>MAE (Mean Absolute Error):</strong> Média do erro absoluto em unidades reais.</li>
+              <li><strong>RMSE (Root Mean Squared Error):</strong> Penaliza erros grandes com maior severidade.</li>
+              <li><strong>$R^2$ (R-Quadrado):</strong> Porcentagem da variância explicada ($0.0$ a $1.0$).</li>
+            </ul>
+          </div>
+
+          <div class="card highlight">
+            <h3>Métricas de Classificação</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>Acurácia:</strong> Taxa de acerto global.</li>
+              <li><strong>Matriz de Confusão:</strong> Verdadeiros Positivos vs Falsos Positivos.</li>
+              <li><strong>F1-Score:</strong> Média harmônica entre Precisão e Revocação (*Recall*).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Hands-on Lab -->
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Mão na Massa — Laboratório</span>
+          <h2>Laboratório Prático: Construindo seu Primeiro Modelo</h2>
+          <div class="subtitle">Treinamento e validação no ambiente Jupyter Notebook / VS Code</div>
+        </div>
+
+        <div class="card highlight" style="max-width: 900px; margin: 0 auto;">
+          <h3 style="color: var(--accent-purple);">🎯 Desafio de Engenharia de ML</h3>
+          <p style="font-size: 0.95rem; color: var(--text-main); margin-bottom: 1rem;">
+            Construir um pipeline completo em Python para predição de classe de um conjunto de dados real.
+          </p>
+
+          <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
+            <li>Carregue o dataset com Pandas e separe a matriz $\mathbf{X}$ do vetor $\mathbf{y}$.</li>
+            <li>Execute a divisão dos dados em 80% treino e 20% teste.</li>
+            <li>Treine um classificador Baseline e um regressor linear usando o `scikit-learn`.</li>
+            <li>Calcule e plote a Matriz de Confusão e analise se há sinais de *Overfitting*!</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: Summary & Conclusão -->
+      <section class="slide" id="slide-12">
+        <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+          <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Conclusão do Encontro
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
+            Você Dominou os Fundamentos de Machine Learning!
+          </h1>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+            No próximo encontro (<strong>Meet 03</strong>), aprofundaremos em **Algoritmos Supervisionados de Classificação e Regressão Avançada**!
+          </p>
+
+          <div class="card highlight" style="display: inline-block; padding: 1.2rem 2.5rem;">
+            <div style="font-size: 1.1rem; font-weight: 700; color: var(--primary-teal);">
+              Bons estudos e excelente código em Python! 🚀🐍
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar & Controls -->
+    <footer class="bottom-bar">
+      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
+      
+      <div class="progress-bar-container">
+        <div class="progress-bar-fill"></div>
+      </div>
+      
+      <div style="display: flex; align-items: center; gap: 1.2rem;">
+        <span class="slide-counter">1 / 12</span>
+        <button class="btn-ctrl" id="btn-next">Próximo →</button>
+        <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
+        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
+        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (F5 / F)">⛶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Print View Banner Overlay -->
+  <div class="print-controls-overlay" id="print-controls-overlay">
+    <span><strong>Modo de Impressão</strong> (Atalho: P) — 1 slide por página</span>
+    <button class="btn-ctrl" id="btn-do-print">🖨️ Imprimir / Salvar PDF</button>
+    <button class="btn-ctrl" id="btn-exit-print">✕ Sair (Esc / P)</button>
+  </div>
+
+  <!-- Shared Modular Presentation Engine JS -->
+  <script src="script.js"></script>
+</body>
+</html>
