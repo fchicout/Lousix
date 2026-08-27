@@ -33,7 +33,7 @@
         <span style="color: var(--text-dim);">|</span>
         <span>Inteligência Artificial &amp; IA Generativa</span>
       </div>
-      <div style="font-weight: 600; color: var(--text-main);">Meet 02 — Introdução ao Machine Learning</div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 02 — Introdução ao Machine Learning &amp; Avaliação de Desempenho</div>
       <div class="badge-delivery">Prof. Fábio Chicout</div>
     </header>
 
@@ -47,10 +47,10 @@
             Inteligência Artificial — Semestre 2026.2
           </div>
           <h1 style="font-family: var(--font-heading); font-size: 2.6rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main);">
-            Meet 02: Introdução ao Machine Learning
+            Meet 02: Introdução ao Machine Learning &amp; Avaliação de Desempenho
           </h1>
           <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
-            Da Programação Explícita aos Modelos Orientados a Dados em Python
+            Da Programação Explícita à Avaliação Métria e Fidelidade Explicativa em Python
           </p>
 
           <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
@@ -72,7 +72,7 @@
       <section class="slide" id="slide-2">
         <div class="slide-header">
           <h2>Roteiro do Encontro: Engenharia de Aprendizado de Máquina</h2>
-          <div class="subtitle">A Inversão de Paradigma ➔ Três Pilares de ML ➔ Pipeline &amp; Scikit-Learn ➔ Hands-on Lab</div>
+          <div class="subtitle">A Inversão de Paradigma ➔ Três Pilares ➔ Pipeline &amp; Scikit-Learn ➔ Avaliação Métria ➔ Hands-on Lab</div>
         </div>
 
         <div class="grid-2">
@@ -90,13 +90,13 @@
 
           <div class="card">
             <span class="sprint-badge sprint-2">Parte 2</span>
-            <h3>Pipeline, Scikit-Learn &amp; Métricas</h3>
+            <h3>Pipeline, Métricas &amp; Fidelidade (XAI)</h3>
             <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
-              Treinamento, generalização e avaliação de modelos em Python.
+              Treinamento, avaliação métrica e fidelidade de explicações.
             </p>
             <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
-              <li>Representação de Dados: Matriz <math display="inline"><mi mathvariant="bold">X</mi></math> e Vetor <math display="inline"><mi mathvariant="bold">y</mi></math>.</li>
-              <li>API do Scikit-Learn (`fit`/`predict`), Overfitting vs Underfitting.</li>
+              <li>Matriz <math display="inline"><mi mathvariant="bold">X</mi></math> e Vetor <math display="inline"><mi mathvariant="bold">y</mi></math>, API do Scikit-Learn.</li>
+              <li>Avaliação Intuitiva: Recall, FDR, F1-Score e Curva Deletion AUC (XAI).</li>
             </ul>
           </div>
         </div>
@@ -212,7 +212,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 6: Aprofundamento Pilar 1 - Supervisionado (Com Gráfico Gnuplot) -->
+      <!-- SLIDE 6: Aprofundamento Pilar 1 - Supervisionado -->
       <section class="slide" id="slide-6">
         <div class="slide-header">
           <span class="sprint-badge sprint-1">Pilar 1 — Detalhamento</span>
@@ -247,7 +247,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 7: Aprofundamento Pilar 2 - Não-Supervisionado (Com Gráfico Gnuplot) -->
+      <!-- SLIDE 7: Aprofundamento Pilar 2 - Não-Supervisionado -->
       <section class="slide" id="slide-7">
         <div class="slide-header">
           <span class="sprint-badge sprint-1">Pilar 2 — Detalhamento</span>
@@ -281,7 +281,7 @@
         </div>
       </section>
 
-      <!-- SLIDE 8: Aprofundamento Pilar 3 - Por Reforço (Com Gráfico Gnuplot) -->
+      <!-- SLIDE 8: Aprofundamento Pilar 3 - Por Reforço -->
       <section class="slide" id="slide-8">
         <div class="slide-header">
           <span class="sprint-badge sprint-1">Pilar 3 — Detalhamento</span>
@@ -474,7 +474,7 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 13: Métricas de Avaliação -->
+      <!-- SLIDE 13: Métricas de Avaliação Visão Geral -->
       <section class="slide" id="slide-13">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Avaliação de Desempenho</span>
@@ -503,8 +503,210 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 14: Hands-on Lab -->
+      <!-- SLIDE 14 (NOVO): Matriz de Confusão & Quatro Quadrantes -->
       <section class="slide" id="slide-14">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Aprofundamento em Avaliação</span>
+          <h2>A Matriz de Confusão &amp; Os Quatro Quadrantes</h2>
+          <div class="subtitle">A fonte primária de onde derivam todas as métricas de classificação</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Estrutura dos 4 Resultados</h3>
+            <div style="background: rgba(15, 23, 42, 0.85); border: 1px solid var(--bg-card-border); border-radius: 12px; overflow: hidden; margin-top: 0.5rem;">
+              <table style="width: 100%; border-collapse: collapse; font-size: 0.85rem;">
+                <thead>
+                  <tr style="background: rgba(30, 41, 59, 0.95); color: var(--primary-teal);">
+                    <th style="padding: 10px; border: 1px solid var(--bg-card-border);"></th>
+                    <th style="padding: 10px; border: 1px solid var(--bg-card-border);">Previsto Positivo</th>
+                    <th style="padding: 10px; border: 1px solid var(--bg-card-border);">Previsto Negativo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 10px; font-weight: 700; border: 1px solid var(--bg-card-border); color: var(--text-main);">Real Positivo</td>
+                    <td style="padding: 10px; border: 1px solid var(--bg-card-border); background: rgba(16, 185, 129, 0.15); color: #34d399;"><strong>TP</strong> (Acerto / Hit)</td>
+                    <td style="padding: 10px; border: 1px solid var(--bg-card-border); background: rgba(239, 68, 68, 0.15); color: #f87171;"><strong>FN</strong> (Omissão / Lacuna)</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 10px; font-weight: 700; border: 1px solid var(--bg-card-border); color: var(--text-main);">Real Negativo</td>
+                    <td style="padding: 10px; border: 1px solid var(--bg-card-border); background: rgba(245, 158, 11, 0.15); color: #fbbf24;"><strong>FP</strong> (Alarme Falso / Ruído)</td>
+                    <td style="padding: 10px; border: 1px solid var(--bg-card-border); background: rgba(56, 189, 248, 0.15); color: #38bdf8;"><strong>TN</strong> (Rejeição Correta)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Duas Perspectivas de Análise</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.1rem;">
+              <li><strong>Análise por Linhas (Realidade):</strong> Pergunta sobre a verdade do fato. <em>Recall</em> vive aqui: "De todos os casos reais, quantos capturamos?"</li>
+              <li><strong>Análise por Colunas (Predição):</strong> Pergunta sobre a confiabilidade do modelo. <em>FDR/Precisão</em> vivem aqui: "De todos os alertas emitidos, quantos estavam corretos?"</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 15 (NOVO): Taxa de Revocação (Recall) -->
+      <section class="slide" id="slide-15">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Métrica 1</span>
+          <h2>Taxa de Revocação (Recall): "Quanto Conseguimos Capturar?"</h2>
+          <div class="subtitle">Sensibilidade e cobertura da classe positiva em sistemas críticos</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Formulação &amp; Significado</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              O Recall mede a proporção de casos verdadeiramente positivos que foram identificados pelo modelo:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--primary-teal); padding: 12px; border-radius: 10px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <mtext>Recall</mtext><mo>=</mo>
+                <mfrac><mrow><mi>T</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>N</mi></mrow></mfrac>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Priorize quando:</strong> O custo de omitir um positivo for catastrófico (ex: diagnósticos médicos de câncer ou detecção de fraudes financeiras).</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/metrics_recall.svg" alt="Gráfico de Recall: Cenário A vs Cenário B" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Comparação da taxa de Recall em dois cenários operacionais</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 16 (NOVO): False Discovery Rate (FDR) -->
+      <section class="slide" id="slide-16">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Métrica 2</span>
+          <h2>False Discovery Rate (FDR): "Podemos Confiar no Alerta?"</h2>
+          <div class="subtitle">Taxa de descobertas falsas e controle de ruído em centrais de monitoramento</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Formulação &amp; Significado</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              O FDR mede a fração de alertas emitidos pelo modelo que se provaram alarmes falsos:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--secondary-amber); padding: 12px; border-radius: 10px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <mtext>FDR</mtext><mo>=</mo>
+                <mfrac><mrow><mi>F</mi><mi>P</mi></mrow><mrow><mi>T</mi><mi>P</mi><mo>+</mo><mi>F</mi><mi>P</mi></mrow></mfrac>
+                <mo>=</mo>
+                <mn>1</mn><mo>-</mo><mtext>Precisão</mtext>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Priorize quando:</strong> O custo operacional de verificar alarmes falsos for extremamente elevado (evita a fadiga de alertas em analistas SOC).</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/metrics_fdr.svg" alt="Gráfico de FDR: Confiabilidade dos Alertas" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Redução da Taxa de Descoberta Falsa (FDR) em alertas de segurança</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 17 (NOVO): F1-Score -->
+      <section class="slide" id="slide-17">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Métrica 3</span>
+          <h2>F1-Score: A Média Harmônica de Precisão e Recall</h2>
+          <div class="subtitle">Penalizando modelos desequilibrados e unilaterais em um único indicador</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Formulação &amp; Significado</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              O F1-Score combina Precisão e Recall em uma média harmônica, garantindo que ambas as métricas devam ser elevadas simultaneamente:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--accent-purple); padding: 12px; border-radius: 10px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <msub><mi>F</mi><mn>1</mn></msub><mo>=</mo>
+                <mn>2</mn><mo>&times;</mo>
+                <mfrac><mrow><mtext>Precisão</mtext><mo>&times;</mo><mtext>Recall</mtext></mrow><mrow><mtext>Precisão</mtext><mo>+</mo><mtext>Recall</mtext></mrow></mfrac>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Por que média harmônica?</strong> Impede que um modelo com 100% de Precisão e 10% de Recall obtenha uma pontuação enganosamente alta.</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/metrics_f1.svg" alt="Gráfico de F1-Score: Média Harmônica" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Comportamento do F1-Score diante de modelos desequilibrados</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 18 (NOVO): Matriz de Decisão -->
+      <section class="slide" id="slide-18">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">Matriz de Decisão</span>
+          <h2>Matriz de Decisão: Qual Erro Custa Mais no Seu Negócio?</h2>
+          <div class="subtitle">Escolhendo a métrica ideal com base no custo de falha da aplicação real</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <h3 style="color: var(--primary-teal);">1. Se omitir um problema for mais caro</h3>
+            <p style="font-size: 0.85rem; color: var(--text-main); margin-bottom: 0.6rem;">
+              (Ex: fraudes de cartão, diagnósticos graves, intrusão em redes)
+            </p>
+            <div style="background: rgba(14, 165, 233, 0.15); border: 1px solid var(--primary-teal); padding: 10px; border-radius: 8px; font-weight: 700; color: var(--primary-teal); font-size: 0.9rem;">
+              ➔ Priorize RECALL. Aceite um FDR ligeiramente maior como custo.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="color: var(--secondary-amber);">2. Se um alarme falso for mais caro</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem;">
+              (Ex: bloqueio de conta legítima, interrupção de serviço, fadiga de analistas)
+            </p>
+            <div style="background: rgba(245, 158, 11, 0.15); border: 1px solid var(--secondary-amber); padding: 10px; border-radius: 8px; font-weight: 700; color: var(--secondary-amber); font-size: 0.9rem;">
+              ➔ Priorize PRECISÃO / FDR. Mantenha o ruído sob controle estrito.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 19 (NOVO): Fidelidade Explicativa (Deletion AUC) -->
+      <section class="slide" id="slide-19">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-2">IA Explicável (XAI)</span>
+          <h2>Fidelidade Explicativa: A Curva Deletion AUC</h2>
+          <div class="subtitle">A explicação reflete o que o modelo realmente utilizou para decidir?</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Conceito da Curva Deletion AUC</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              Na Inteligência Artificial Explicável (XAI), testamos se os atributos rotulados como "importantes" realmente orientam a decisão. Removemos as features mais importantes primeiro: se o score da classe despencar rapidamente, a explicação é **fiel**!
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--secondary-emerald); padding: 10px; border-radius: 8px; margin-top: 10px; font-size: 0.82rem; color: var(--secondary-emerald);">
+              <strong>Regra de Interpretação:</strong> Quanto menor a área sob a curva (Deletion AUC), mais rápida foi a queda de confiança e mais fiel é a explicação.
+            </div>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/metrics_deletion_auc.svg" alt="Gráfico de Deletion AUC" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Curva de remoção progressiva de atributos e queda de confiança</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 20: Hands-on Lab -->
+      <section class="slide" id="slide-20">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Mão na Massa — Laboratório</span>
           <h2>Laboratório Prático: Construindo seu Primeiro Modelo</h2>
@@ -521,19 +723,19 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
             <li>Carregue o dataset com Pandas e separe a matriz <math display="inline"><mi mathvariant="bold">X</mi></math> do vetor <math display="inline"><mi mathvariant="bold">y</mi></math>.</li>
             <li>Execute a divisão dos dados em 80% treino e 20% teste.</li>
             <li>Treine um classificador Baseline e um regressor linear usando o `scikit-learn`.</li>
-            <li>Calcule e plote a Matriz de Confusão e analise se há sinais de *Overfitting*!</li>
+            <li>Calcule a Matriz de Confusão, Recall, FDR e F1-Score do seu modelo!</li>
           </ul>
         </div>
       </section>
 
-      <!-- SLIDE 15: Summary & Conclusão -->
-      <section class="slide" id="slide-15">
+      <!-- SLIDE 21: Summary & Conclusão -->
+      <section class="slide" id="slide-21">
         <div style="text-align: center; max-width: 850px; margin: 0 auto;">
           <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
             Conclusão do Encontro
           </div>
           <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
-            Você Dominou os Fundamentos de Machine Learning!
+            Você Dominou os Fundamentos de Machine Learning &amp; Métricas!
           </h1>
           <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
             No próximo encontro (<strong>Meet 03</strong>), aprofundaremos em **Algoritmos Supervisionados de Classificação e Regressão Avançada**!
@@ -558,7 +760,7 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
       </div>
       
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 15</span>
+        <span class="slide-counter">1 / 21</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>

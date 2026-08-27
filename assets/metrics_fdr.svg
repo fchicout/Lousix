@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="240" viewBox="0 0 460 240" style="background:#111827; border-radius:12px;">
+  <text x="230" y="28" fill="#F8FAFC" font-size="14" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700">Taxa de Descoberta Falsa (FDR = FP / (TP + FP))</text>
+  <line x1="40" y1="190" x2="420" y2="190" stroke="#334155" stroke-width="2"/>
+  <rect x="80" y="70" width="100" height="120" fill="#EF4444" opacity="0.9" rx="6"/>
+  <text x="130" y="60" fill="#F8FAFC" font-size="16" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700">50.0% (Alto Ruído)</text>
+  <text x="130" y="210" fill="#94A3B8" font-size="13" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600">Cenário A</text>
+  <text x="130" y="226" fill="#64748B" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">TP=6 | FP=6 (Ruídos)</text>
+  <rect x="260" y="130" width="100" height="60" fill="#10B981" opacity="0.9" rx="6"/>
+  <text x="310" y="120" fill="#F8FAFC" font-size="16" text-anchor="middle" font-family="Inter, sans-serif" font-weight="700">25.0% (Confiável)</text>
+  <text x="310" y="210" fill="#94A3B8" font-size="13" text-anchor="middle" font-family="Inter, sans-serif" font-weight="600">Cenário B</text>
+  <text x="310" y="226" fill="#64748B" font-size="11" text-anchor="middle" font-family="Inter, sans-serif">TP=6 | FP=2 (Mais Limpo)</text>
+</svg>
