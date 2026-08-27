@@ -10,11 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
-  <!-- KaTeX for Math rendering -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css">
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body);"></script>
-
   <!-- Shared Modular Stylesheet -->
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -55,7 +50,7 @@
             Meet 02: Introdução ao Machine Learning
           </h1>
           <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
-            Da Programação Explicita aos Modelos Orientados a Dados em Python
+            Da Programação Explícita aos Modelos Orientados a Dados em Python
           </p>
 
           <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
@@ -77,19 +72,19 @@
       <section class="slide" id="slide-2">
         <div class="slide-header">
           <h2>Roteiro do Encontro: Engenharia de Aprendizado de Máquina</h2>
-          <div class="subtitle">A Inversão de Paradigma ➔ Taxonomia de ML ➔ Pipeline &amp; Scikit-Learn ➔ Hands-on Lab</div>
+          <div class="subtitle">A Inversão de Paradigma ➔ Três Pilares de ML ➔ Pipeline &amp; Scikit-Learn ➔ Hands-on Lab</div>
         </div>
 
         <div class="grid-2">
           <div class="card highlight">
             <span class="sprint-badge sprint-1">Parte 1</span>
-            <h3>Fundamentos &amp; Taxonomia</h3>
+            <h3>Fundamentos &amp; Os Três Pilares</h3>
             <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.5rem;">
               Superando a programação baseada em regras condicionais manuais.
             </p>
             <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
               <li>Programação Tradicional vs Machine Learning.</li>
-              <li>Aprendizado Supervisionado, Não-Supervisionado e por Reforço.</li>
+              <li>Aprofundamento nos 3 Pilares com Gráficos Gnuplot (Supervisionado, Não-Supervisionado e Reforço).</li>
             </ul>
           </div>
 
@@ -100,7 +95,7 @@
               Treinamento, generalização e avaliação de modelos em Python.
             </p>
             <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
-              <li>Matriz $\mathbf{X}$ e Vetor $\mathbf{y}$, Divisão Treino/Teste (`train_test_split`).</li>
+              <li>Representação MathML: Matriz <math display="inline"><mi mathvariant="bold">X</mi></math> e Vetor <math display="inline"><mi mathvariant="bold">y</mi></math>.</li>
               <li>API do Scikit-Learn (`fit`/`predict`), Overfitting vs Underfitting.</li>
             </ul>
           </div>
@@ -143,12 +138,12 @@
         </div>
       </section>
 
-      <!-- SLIDE 4: Inversão de Paradigma -->
+      <!-- SLIDE 4: Inversão de Paradigma (com MathML) -->
       <section class="slide" id="slide-4">
         <div class="slide-header">
           <span class="sprint-badge sprint-1">Conceito Chave</span>
           <h2>A Inversão de Paradigma em Machine Learning</h2>
-          <div class="subtitle">Substituindo o desenvolvimento de regras pela otimização matemática baseada em dados</div>
+          <div class="subtitle">Substituindo o desenvolvimento de regras pela otimização matemática de <math display="inline"><mi>Y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi>X</mi><mo>)</mo></math></div>
         </div>
 
         <div class="grid-2">
@@ -165,10 +160,10 @@
           <div class="card highlight">
             <h3>2. Machine Learning</h3>
             <p style="font-size: 0.9rem; color: var(--text-main); margin-bottom: 0.8rem;">
-              O computador analisa os dados e os resultados conhecidos para inferir as regras ideais.
+              O computador analisa os dados e os resultados conhecidos para otimizar a função <math display="inline"><mi>f</mi><mo>(</mo><mi>X</mi><mo>)</mo></math>.
             </p>
             <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid var(--primary-teal); border-radius: 10px; padding: 12px; font-family: var(--font-mono); font-size: 0.85rem; text-align: center; color: var(--primary-teal);">
-              Dados + Respostas Conhecidas ➔ <strong>Modelo (Regras Aprendidas)</strong>
+              Dados + Respostas Conhecidas ➔ <strong>Modelo <math display="inline"><mi>f</mi><mo>(</mo><mi>X</mi><mo>)</mo></math> Aprendido</strong>
             </div>
           </div>
         </div>
@@ -177,59 +172,168 @@
       <!-- SLIDE 5: Taxonomia de ML -->
       <section class="slide" id="slide-5">
         <div class="slide-header">
-          <span class="sprint-badge sprint-1">Taxonomia</span>
-          <h2>Os Três Ramos do Machine Learning</h2>
-          <div class="subtitle">Aprendizado Supervisionado, Não-Supervisionado e por Reforço</div>
+          <span class="sprint-badge sprint-1">Taxonomia Geral</span>
+          <h2>Os Três Ramos Fundamentais de Machine Learning</h2>
+          <div class="subtitle">Visão geral da classificação do aprendizado automático</div>
         </div>
 
         <div class="grid-3">
           <div class="card highlight">
             <h3 style="color: var(--primary-teal);">1. Supervisionado</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-              Os dados possuem rótulos (*labels*) e respostas conhecidas ($y$).
+              Os dados possuem pares rotulados <math display="inline"><mo>(</mo><mi mathvariant="bold">X</mi><mo>,</mo><mi mathvariant="bold">y</mi><mo>)</mo></math>.
             </p>
             <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
-              <li><strong>Regressão:</strong> Predição de valor contínuo (ex: preço de imóvel).</li>
-              <li><strong>Classificação:</strong> Predição de categoria (ex: Spam / Não-Spam).</li>
+              <li><strong>Regressão:</strong> Predição de valor contínuo <math display="inline"><mi>y</mi><mo>&isin;</mo><mathbb>R</mathbb></math>.</li>
+              <li><strong>Classificação:</strong> Predição de classe <math display="inline"><mi>y</mi><mo>&isin;</mo><mo>{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo>}</mo></math>.</li>
             </ul>
           </div>
 
           <div class="card">
             <h3 style="color: var(--secondary-amber);">2. Não-Supervisionado</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-              Busca padrões ocultos em dados não rotulados.
+              Busca estruturas e padrões ocultos apenas em <math display="inline"><mi mathvariant="bold">X</mi></math> sem rótulos.
             </p>
             <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
-              <li><strong>Agrupamento (Clustering):</strong> Segmentação de clientes.</li>
-              <li><strong>Redução de Dimensão:</strong> Compressão de atributos (PCA).</li>
+              <li><strong>Agrupamento (Clustering):</strong> Grupos <math display="inline"><mi>K</mi></math>-Means.</li>
+              <li><strong>Redução de Dimensão:</strong> Compressão PCA.</li>
             </ul>
           </div>
 
           <div class="card">
             <h3 style="color: var(--accent-purple);">3. Por Reforço</h3>
             <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 0.5rem;">
-              Agente aprende por tentativa e erro em um ambiente.
+              Agente interage com o ambiente por tentativa e erro.
             </p>
             <ul style="font-size: 0.78rem; color: var(--text-main); line-height: 1.5; margin-left: 1rem;">
-              <li><strong>Recompensa / Punição:</strong> Robótica, jogos (AlphaGo) e navegação autônoma.</li>
+              <li><strong>Sinal de Recompensa:</strong> Maximização de <math display="inline"><mi>R</mi></math> acumulado.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: Representação de Dados -->
+      <!-- SLIDE 6: Aprofundamento Pilar 1 - Supervisionado (Com Gráfico Gnuplot) -->
       <section class="slide" id="slide-6">
         <div class="slide-header">
+          <span class="sprint-badge sprint-1">Pilar 1 — Detalhamento</span>
+          <h2>Aprendizado Supervisionado: Mapeando <math display="inline"><mi>y</mi><mo>=</mo><mi>f</mi><mo>(</mo><mi mathvariant="bold">X</mi><mo>)</mo></math></h2>
+          <div class="subtitle">Ajuste de hiperplanos, minimização da função de perda e regressão vs classificação</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Conceito &amp; Equação MathML</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              Dada uma coleção de exemplos de treino <math display="inline"><msubsup><mrow><mo>{</mo><mo>(</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo><mo>}</mo></mrow><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></msubsup></math>, o algoritmo busca os parâmetros <math display="inline"><mi>&theta;</mi></math> que minimizam o erro preditivo:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <munder><mo>min</mo><mi>&theta;</mi></munder>
+                <mfrac><mn>1</mn><mi>N</mi></mfrac>
+                <munderover><mo>&sum;</mo><mrow><mi>i</mi><mo>=</mo><mn>1</mn></mrow><mi>N</mi></munderover>
+                <mi>L</mi><mo>(</mo><mi>f</mi><mo>(</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>;</mo><mi>&theta;</mi><mo>)</mo><mo>,</mo><msub><mi>y</mi><mi>i</mi></msub><mo>)</mo>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Regressão Linear:</strong> <math display="inline"><mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo><mi>w</mi><mi>x</mi><mo>+</mo><mi>b</mi></math> ajusta uma reta contínua aos dados.</li>
+              <li><strong>Classificação:</strong> Limite de decisão dividindo classes.</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/supervised_learning.svg" alt="Gráfico Gnuplot: Aprendizado Supervisionado" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Gráfico de Ajuste de Modelo Supervisionado gerado via Gnuplot</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Aprofundamento Pilar 2 - Não-Supervisionado (Com Gráfico Gnuplot) -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Pilar 2 — Detalhamento</span>
+          <h2>Aprendizado Não-Supervisionado: Agrupamento &amp; Estrutura</h2>
+          <div class="subtitle">Descobrindo agrupamentos e centroides sem respostas prévias</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Conceito &amp; Agrupamento K-Means</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              Sem o vetor alvo <math display="inline"><mi mathvariant="bold">y</mi></math>, o algoritmo particiona a matriz de entrada <math display="inline"><mi mathvariant="bold">X</mi></math> em <math display="inline"><mi>K</mi></math> grupos minimizando a distância euclidiana para o centroide <math display="inline"><msub><mi>&mu;</mi><mi>k</mi></msub></math>:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <mi>J</mi><mo>=</mo>
+                <munderover><mo>&sum;</mo><mrow><mi>k</mi><mo>=</mo><mn>1</mn></mrow><mi>K</mi></munderover>
+                <munder><mo>&sum;</mo><mrow><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>&isin;</mo><msub><mi>C</mi><mi>k</mi></msub></mrow></munder>
+                <msup><mrow><mo>||</mo><msub><mi mathvariant="bold">x</mi><mi>i</mi></msub><mo>-</mo><msub><mi>&mu;</mi><mi>k</mi></msub><mo>||</mo></mrow><mn>2</mn></msup>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Aplicações:</strong> Segmentação automática de perfis de clientes e sistemas de recomendação.</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/unsupervised_learning.svg" alt="Gráfico Gnuplot: Agrupamento K-Means" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Gráfico de Clusters e Centroides K-Means gerado via Gnuplot</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Aprofundamento Pilar 3 - Por Reforço (Com Gráfico Gnuplot) -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="sprint-badge sprint-1">Pilar 3 — Detalhamento</span>
+          <h2>Aprendizado por Reforço: Agente, Ambiente &amp; Recompensa</h2>
+          <div class="subtitle">Otimização de ações no tempo via Processo de Decisão de Markov (MDP)</div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <h3>Conceito &amp; Equação de Bellman</h3>
+            <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6;">
+              O agente toma uma ação <math display="inline"><msub><mi>a</mi><mi>t</mi></msub></math> no estado <math display="inline"><msub><mi>s</mi><mi>t</mi></msub></math>, transiciona para <math display="inline"><msub><mi>s</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></math> e recebe uma recompensa <math display="inline"><msub><mi>R</mi><mrow><mi>t</mi><mo>+</mo><mn>1</mn></mrow></msub></math>. A função valor <math display="inline"><mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo></math> atualiza o aprendizado:
+            </p>
+            <div style="background: rgba(15, 23, 42, 0.7); border: 1px solid var(--bg-card-border); padding: 10px; border-radius: 8px; margin: 10px 0; text-align: center;">
+              <math display="block">
+                <mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo>
+                <mo>&larr;</mo>
+                <mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo><mo>+</mo><mi>&alpha;</mi>
+                <mo>[</mo>
+                <mi>R</mi><mo>+</mo><mi>&gamma;</mi>
+                <munder><mo>max</mo><msup><mi>a</mi><mo>&apos;</mo></msup></munder>
+                <mi>Q</mi><mo>(</mo><msup><mi>s</mi><mo>&apos;</mo></msup><mo>,</mo><msup><mi>a</mi><mo>&apos;</mo></msup><mo>)</mo>
+                <mo>-</mo>
+                <mi>Q</mi><mo>(</mo><mi>s</mi><mo>,</mo><mi>a</mi><mo>)</mo>
+                <mo>]</mo>
+              </math>
+            </div>
+            <ul style="font-size: 0.8rem; color: var(--text-main); line-height: 1.5; margin-left: 1.1rem;">
+              <li><strong>Objetivo:</strong> Convergir para a política ótima <math display="inline"><msup><mi>&pi;</mi><mo>*</mo></msup></math> que maximiza o retorno a longo prazo.</li>
+            </ul>
+          </div>
+
+          <div style="text-align: center;">
+            <img src="assets/reinforcement_learning.svg" alt="Gráfico Gnuplot: Curva de Recompensa em Aprendizado por Reforço" style="max-width: 100%; border-radius: 12px; border: 1px solid var(--bg-card-border); box-shadow: 0 8px 24px rgba(0,0,0,0.4);">
+            <div style="font-size: 0.75rem; color: var(--text-dim); margin-top: 6px;">Curva de Convergência da Recompensa gerada via Gnuplot</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Representação de Dados (com MathML) -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
           <span class="sprint-badge sprint-2">Engenharia de Dados</span>
-          <h2>Representação de Dados: Matriz $\mathbf{X}$ e Vetor $\mathbf{y}$</h2>
+          <h2>Representação de Dados: Matriz <math display="inline"><mi mathvariant="bold">X</mi></math> e Vetor <math display="inline"><mi mathvariant="bold">y</mi></math></h2>
           <div class="subtitle">Estruturando informações para algoritmos de aprendizado estatístico</div>
         </div>
 
         <div class="grid-2">
           <div>
-            <h3>Matriz de Atributos $\mathbf{X}$ (Features)</h3>
+            <h3>Matriz de Atributos <math display="inline"><mi mathvariant="bold">X</mi></math> (Features)</h3>
             <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.6rem;">
-              Tabela de dimensão $N \times D$ (Linhas = Amostras, Colunas = Atributos/Variáveis).
+              Tabela de dimensão <math display="inline"><mi>N</mi><mo>&times;</mo><mi>D</mi></math> (Linhas = <math display="inline"><mi>N</mi></math> Amostras, Colunas = <math display="inline"><mi>D</mi></math> Variáveis).
             </p>
             <div class="code-container">
               <pre class="code-block"><code>import pandas as pd
@@ -243,9 +347,9 @@ y = df['preco_venda']</code></pre>
           </div>
 
           <div class="card highlight">
-            <h3>Vetor Alvo $\mathbf{y}$ (Target)</h3>
+            <h3>Vetor Alvo <math display="inline"><mi mathvariant="bold">y</mi></math> (Target)</h3>
             <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
-              A variável dependente que o modelo busca prever com base nos atributos de $\mathbf{X}$.
+              A variável dependente que o modelo busca prever com base nos atributos de <math display="inline"><mi mathvariant="bold">X</mi></math>.
             </p>
             <div style="margin-top: 1rem; font-size: 0.82rem; color: var(--secondary-amber);">
               <strong>Importante:</strong> Atributos numéricos exigem padronização (`StandardScaler`) e categóricos exigem codificação (`One-Hot Encoding`).
@@ -254,8 +358,8 @@ y = df['preco_venda']</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 7: O Pipeline do ML -->
-      <section class="slide" id="slide-7">
+      <!-- SLIDE 10: O Pipeline do ML -->
+      <section class="slide" id="slide-10">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Arquitetura de ML</span>
           <h2>O Pipeline Fundamental de Machine Learning</h2>
@@ -287,8 +391,8 @@ y = df['preco_venda']</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 8: Overfitting vs Underfitting -->
-      <section class="slide" id="slide-8">
+      <!-- SLIDE 11: Overfitting vs Underfitting -->
+      <section class="slide" id="slide-11">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Teoria de Aprendizado</span>
           <h2>Generalização: Overfitting vs. Underfitting</h2>
@@ -328,8 +432,8 @@ y = df['preco_venda']</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 9: API Scikit-Learn -->
-      <section class="slide" id="slide-9">
+      <!-- SLIDE 12: API Scikit-Learn -->
+      <section class="slide" id="slide-12">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Prática em Python</span>
           <h2>A Padronização da API do Scikit-Learn</h2>
@@ -370,8 +474,8 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 10: Métricas de Avaliação -->
-      <section class="slide" id="slide-10">
+      <!-- SLIDE 13: Métricas de Avaliação (com MathML) -->
+      <section class="slide" id="slide-13">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Avaliação de Desempenho</span>
           <h2>Métricas de Avaliação: Regressão vs. Classificação</h2>
@@ -382,9 +486,9 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
           <div class="card">
             <h3>Métricas de Regressão</h3>
             <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
-              <li><strong>MAE (Mean Absolute Error):</strong> Média do erro absoluto em unidades reais.</li>
-              <li><strong>RMSE (Root Mean Squared Error):</strong> Penaliza erros grandes com maior severidade.</li>
-              <li><strong>$R^2$ (R-Quadrado):</strong> Porcentagem da variância explicada ($0.0$ a $1.0$).</li>
+              <li><strong>MAE (Mean Absolute Error):</strong> Erro médio absoluto em unidades reais.</li>
+              <li><strong>RMSE (Root Mean Squared Error):</strong> Raiz do erro quadrático médio.</li>
+              <li><strong><math display="inline"><msup><mi>R</mi><mn>2</mn></msup></math> (R-Quadrado):</strong> Porcentagem da variância explicada (<math display="inline"><mn>0.0</mn></math> a <math display="inline"><mn>1.0</mn></math>).</li>
             </ul>
           </div>
 
@@ -393,14 +497,14 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
               <li><strong>Acurácia:</strong> Taxa de acerto global.</li>
               <li><strong>Matriz de Confusão:</strong> Verdadeiros Positivos vs Falsos Positivos.</li>
-              <li><strong>F1-Score:</strong> Média harmônica entre Precisão e Revocação (*Recall*).</li>
+              <li><strong><math display="inline"><msub><mi>F</mi><mn>1</mn></msub><mtext>-Score</mtext></math>:</strong> Média harmônica entre Precisão e Revocação (*Recall*).</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 11: Hands-on Lab -->
-      <section class="slide" id="slide-11">
+      <!-- SLIDE 14: Hands-on Lab -->
+      <section class="slide" id="slide-14">
         <div class="slide-header">
           <span class="sprint-badge sprint-2">Mão na Massa — Laboratório</span>
           <h2>Laboratório Prático: Construindo seu Primeiro Modelo</h2>
@@ -414,7 +518,7 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
           </p>
 
           <ul style="font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; margin-left: 1.2rem;">
-            <li>Carregue o dataset com Pandas e separe a matriz $\mathbf{X}$ do vetor $\mathbf{y}$.</li>
+            <li>Carregue o dataset com Pandas e separe a matriz <math display="inline"><mi mathvariant="bold">X</mi></math> do vetor <math display="inline"><mi mathvariant="bold">y</mi></math>.</li>
             <li>Execute a divisão dos dados em 80% treino e 20% teste.</li>
             <li>Treine um classificador Baseline e um regressor linear usando o `scikit-learn`.</li>
             <li>Calcule e plote a Matriz de Confusão e analise se há sinais de *Overfitting*!</li>
@@ -422,8 +526,8 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 12: Summary & Conclusão -->
-      <section class="slide" id="slide-12">
+      <!-- SLIDE 15: Summary & Conclusão -->
+      <section class="slide" id="slide-15">
         <div style="text-align: center; max-width: 850px; margin: 0 auto;">
           <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
             Conclusão do Encontro
@@ -454,7 +558,7 @@ print("RMSE:", mean_squared_error(y_test, y_pred, squared=False))</code></pre>
       </div>
       
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 12</span>
+        <span class="slide-counter">1 / 15</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
