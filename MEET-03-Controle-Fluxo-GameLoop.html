@@ -1299,18 +1299,13 @@ body.light-theme.print-mode pre.code-block {
         </div>
       </section>
 
-      <!-- ========================================================================= -->
-      <!-- MICROLECTURE 1: FUNDAMENTOS & DECISÃO                                     -->
-      <!-- ========================================================================= -->
-
-      <!-- SLIDE 3: Microlecture 1 Overview -->
+      <!-- MICROLECTURE 1 -->
       <section class="slide" id="slide-3">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Microlecture 1 — Visão Geral</span>
           <h2>Microlecture 1: Fundamentos de I/O, Variáveis & Decisão em C#</h2>
           <div class="subtitle">Evolução do Input/Output à Tomada de Decisão Funcional Moderna</div>
         </div>
-
         <div class="grid-2">
           <div class="card highlight">
             <h3>Trilha de Aprendizado (5 Blocos)</h3>
@@ -1322,16 +1317,11 @@ body.light-theme.print-mode pre.code-block {
               <li><strong>Switch Expressions:</strong> Pattern matching moderno em C# 8+.</li>
             </ol>
           </div>
-
           <div class="card">
             <h3>Estrutura Didática</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-              Tópicos estruturados com **Tabelas Resumo de Especificações** e **Exemplos Práticos de Código**:
+              Tópicos estruturados com **Tabelas Resumo de Especificações** e **Exemplos Práticos de Código**.
             </p>
-            <ul style="font-size: 0.85rem; color: var(--primary-teal); line-height: 1.6; margin-left: 1.2rem;">
-              <li><strong>Tabelas Comparativas:</strong> Tamanho, Faixa de Valores e Uso em Jogos.</li>
-              <li><strong>Engenharia de Código:</strong> Práticas defensivas e imutabilidade.</li>
-            </ul>
           </div>
         </div>
       </section>
@@ -1343,7 +1333,6 @@ body.light-theme.print-mode pre.code-block {
           <h2>Console Input & Output em C#: Sintaxe & Conceitos</h2>
           <div class="subtitle">Entrada e saída de dados via terminal no ecossistema .NET</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Saída de Dados (Console Output)</h3>
@@ -1353,7 +1342,6 @@ body.light-theme.print-mode pre.code-block {
               <li><strong>Interpolação de Strings (<code>$"..."</code>):</strong> Insere variáveis diretamente na string sem concatenações frágeis com <code>+</code>.</li>
             </ul>
           </div>
-
           <div>
             <h3>Entrada de Dados (Console Input)</h3>
             <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
@@ -1371,24 +1359,20 @@ body.light-theme.print-mode pre.code-block {
           <h2>Console Input & Output: Código de Exemplo</h2>
           <div class="subtitle">Captura e exibição interativa de dados de um personagem</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
               <div class="code-header"><span>Program.cs</span></div>
-              <pre class="code-block"><code>// Exemplo de I/O em Jogos C#
-Console.Write("Digite o nome do Herói: ");
+              <pre class="code-block"><code>Console.Write("Digite o nome do Herói: ");
 string? nome = Console.ReadLine();
 
 Console.Write("Digite o nome do Clã: ");
 string? cla = Console.ReadLine();
 
-// Saída formatada com Interpolação de String ($)
 Console.WriteLine($"\n[PERSONAGEM CRIADO]");
 Console.WriteLine($"Herói: {nome} | Clã: {cla}");</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Destaques de Engenharia</h3>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
@@ -1406,7 +1390,6 @@ Console.WriteLine($"Herói: {nome} | Clã: {cla}");</code></pre>
           <h2>Tipos Primitivos de Valor em C# (Value Types)</h2>
           <div class="subtitle">Tabela comparativa de tipos numéricos, lógicos e caracteres</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -1458,7 +1441,6 @@ Console.WriteLine($"Herói: {nome} | Clã: {cla}");</code></pre>
           <h2>Tipos de Referência, Inferência `var` & Conversão Defensiva</h2>
           <div class="subtitle">Tabela explicativa de strings, inferência implícita e `TryParse`</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -1504,7 +1486,6 @@ Console.WriteLine($"Herói: {nome} | Clã: {cla}");</code></pre>
           <h2>Variáveis & Conversão Defensiva com `TryParse`</h2>
           <div class="subtitle">Evitando crashes por NFE (FormatException) durante a leitura do console</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -1517,7 +1498,6 @@ char icone = @;
 Console.Write("Digite o HP inicial: ");
 string? input = Console.ReadLine();
 
-// Conversão defensiva com TryParse
 if (int.TryParse(input, out int hpAtual)) {
     Console.WriteLine($"[STATUS] HP: {hpAtual}/{hpMax} | Ícone: {icone}");
 } else {
@@ -1525,7 +1505,6 @@ if (int.TryParse(input, out int hpAtual)) {
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Por que `int.TryParse`?</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -1542,7 +1521,6 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>Tomada de Decisão com `if / else` & Operadores</h2>
           <div class="subtitle">Controle de ramificação condicional e álgebra booleana</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Estrutura Condicional Básica</h3>
@@ -1556,12 +1534,11 @@ if (int.TryParse(input, out int hpAtual)) {
 }</code></pre>
             </div>
           </div>
-
           <div>
             <h3>Operadores Lógicos & Relacionais</h3>
             <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
-              <li><strong>Relacionais:</strong> <code>==</code> (igual), <code>!=</code> (diferente), <code>></code>, <code><</code>, <code>>=</code>, <code><=</code>.</li>
-              <li><strong>Lógicos:</strong> <code>&&</code> (AND - ambos verdadeiros), <code>||</code> (OR - ao menos um), <code>!</code> (NOT - inversão).</li>
+              <li><strong>Relacionais:</strong> <code>==</code>, <code>!=</code>, <code>></code>, <code><</code>, <code>>=</code>, <code><=</code>.</li>
+              <li><strong>Lógicos:</strong> <code>&&</code> (AND), <code>||</code> (OR), <code>!</code> (NOT).</li>
             </ul>
           </div>
         </div>
@@ -1574,7 +1551,6 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>O Antipattern do Código Espaguete (`Nested Ifs Antipattern`)</h2>
           <div class="subtitle">O colapso da legibilidade com blocos `if/else` profundamente aninhados</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>❌ Antipattern (Nested Ifs)</h3>
@@ -1589,11 +1565,7 @@ if (int.TryParse(input, out int hpAtual)) {
     }
 }</code></pre>
             </div>
-            <p style="font-size: 0.8rem; color: var(--danger-red);">
-              Pirâmide do destino: difícil leitura, alta complexidade ciclomática e propensão a bugs!
-            </p>
           </div>
-
           <div class="card highlight">
             <h3>Solução de Engenharia</h3>
             <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
@@ -1610,7 +1582,6 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>Guard Clauses & Padrão Early Return</h2>
           <div class="subtitle">Mantendo o fluxo principal plano e legível sem blocos `else` redundantes</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Conceito da Guard Clause</h3>
@@ -1618,7 +1589,6 @@ if (int.TryParse(input, out int hpAtual)) {
               Uma <em>Guard Clause</em> é uma checagem condicional no início do método que avalia condições inválidas ou de erro. Se a condição for verdadeira, o método executa um <code>return</code> precoce.
             </p>
           </div>
-
           <div class="card highlight">
             <h3>Regras do Clean Code</h3>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
@@ -1637,26 +1607,22 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>Guard Clauses Aplicadas em Lógica de Ataque</h2>
           <div class="subtitle">Código limpo, plano e altamente sustentável</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
               <div class="code-header"><span>CombatSystem.cs</span></div>
               <pre class="code-block"><code>public void ExecutarAtaque(Player p, Target t) {
-    // 1. Guardas de Validação (Early Returns)
     if (!p.IsAlive) return;
     if (p.Mana < 10) return;
     if (p.IsStunned) return;
     if (t == null) return;
 
-    // 2. Caminho Principal Limpo (Happy Path)
     p.Mana -= 10;
     t.ReceberDano(25);
     Console.WriteLine("[COMBATE] Ataque realizado!");
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Vantagens na Engenharia</h3>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
@@ -1674,7 +1640,6 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>Switch Expressions & Pattern Matching (C# 8+)</h2>
           <div class="subtitle">Sintaxe funcional para avaliação e transformação direta de valores</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Sintaxe de uma Switch Expression</h3>
@@ -1682,17 +1647,15 @@ if (int.TryParse(input, out int hpAtual)) {
               <pre class="code-block"><code>TResultado resultado = variavel switch {
     Valor1 => Resultado1,
     Valor2 => Resultado2,
-    _      => ResultadoPadrao // Discarte (_)
+    _      => ResultadoPadrao
 };</code></pre>
             </div>
           </div>
-
           <div>
             <h3>Vantagens em Relação ao `switch` Tradicional</h3>
             <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
               <li>Sem necessidade de instruções <code>case</code>, <code>break</code> ou <code>return</code> repetitivas.</li>
               <li>A expressão atribui o resultado diretamente à variável.</li>
-              <li>Compilador exige cobrir todos os cenários possíveis ou incluir o descarte <code>_</code>.</li>
             </ul>
           </div>
         </div>
@@ -1705,14 +1668,12 @@ if (int.TryParse(input, out int hpAtual)) {
           <h2>Switch Expression com Pattern Matching de Relacionais</h2>
           <div class="subtitle">Classificação funcional de raridade e bônus de itens</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
               <div class="code-header"><span>ItemSystem.cs</span></div>
               <pre class="code-block"><code>int score = 85;
 
-// Pattern Matching Relacional no Switch Expression
 string raridade = score switch {
     >= 95 => "Lendário",
     >= 80 => "Épico",
@@ -1730,7 +1691,6 @@ int bonus = raridade switch {
 Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Expressividade Máxima</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -1740,18 +1700,13 @@ Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
         </div>
       </section>
 
-      <!-- ========================================================================= -->
-      <!-- MICROLECTURE 2: LAÇOS DE REPETIÇÃO & ITERAÇÃO                             -->
-      <!-- ========================================================================= -->
-
-      <!-- SLIDE 15: Microlecture 2 Overview -->
+      <!-- MICROLECTURE 2 -->
       <section class="slide" id="slide-15">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Microlecture 2 — Visão Geral</span>
           <h2>Microlecture 2: Laços de Repetição & Iteração em Jogos</h2>
           <div class="subtitle">Mecanismo de repetição, varreduras de listas e controle de fluxo</div>
         </div>
-
         <div class="grid-2">
           <div class="card highlight">
             <h3>Trilha de Aprendizado (5 Blocos)</h3>
@@ -1763,7 +1718,6 @@ Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
               <li><strong>Controle com `break` & `continue`:</strong> Interrupção e salto seletivo.</li>
             </ol>
           </div>
-
           <div class="card">
             <h3>Padrão Didático</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
@@ -1780,7 +1734,6 @@ Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
           <h2>Laços `while` & `do-while`: Sintaxe & Tabela Comparativa</h2>
           <div class="subtitle">Diferenças fundamentais entre pré-condição e pós-condição</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -1814,7 +1767,6 @@ Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
           <h2>Laços `while` & `do-while` em Ação</h2>
           <div class="subtitle">Contagem de respawn e leitura garantida de menu</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Exemplo 1: `while` (Respawn)</h3>
@@ -1827,7 +1779,6 @@ while (tempoRespawn > 0) {
 Console.WriteLine("HERÓI RENASCEU!");</code></pre>
             </div>
           </div>
-
           <div>
             <h3>Exemplo 2: `do-while` (Menu)</h3>
             <div class="code-container">
@@ -1849,7 +1800,6 @@ Console.WriteLine($"Opção selecionada: {opcao}");</code></pre>
           <h2>O Antipattern do Loop Infinito (`Infinite Loop Antipattern`)</h2>
           <div class="subtitle">Erros de mutação que causam congelamento da aplicação</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>❌ Antipattern (Falta de Mutação)</h3>
@@ -1858,11 +1808,9 @@ Console.WriteLine($"Opção selecionada: {opcao}");</code></pre>
 while (hpInimigo > 0) {
     Console.WriteLine("Atacando inimigo...");
     // ERRO: esqueceu de decrementar hpInimigo!
-    // A CPU entra em laço infinito 100%!
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Prevenção de Engenharia</h3>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
@@ -1880,7 +1828,6 @@ while (hpInimigo > 0) {
           <h2>O Laço `for` Indexado & Iteração de Vetores</h2>
           <div class="subtitle">Controle de contagem de passos, iteração de arrays e matrizes</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Anatomia do Laço `for`</h3>
@@ -1890,13 +1837,11 @@ while (hpInimigo > 0) {
 }</code></pre>
             </div>
           </div>
-
           <div>
             <h3>Regras de Uso</h3>
             <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
               <li>Ideal quando o **número de iterações é conhecido previamente**.</li>
               <li>Permite acesso direto por índice (ex: <code>array[i]</code>).</li>
-              <li>Permite aninhamento para varredura de matrizes 2D `(linha, coluna)`.</li>
             </ul>
           </div>
         </div>
@@ -1909,7 +1854,6 @@ while (hpInimigo > 0) {
           <h2>Laço `for` Indexado: Dano por Segundo (DOT) & Matrizes</h2>
           <div class="subtitle">Simulação de turnos de veneno e iteração de array</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -1924,7 +1868,6 @@ for (int t = 1; t <= duracaoSegundos; t++) {
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Controle Preciso de Passo</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -1941,7 +1884,6 @@ for (int t = 1; t <= duracaoSegundos; t++) {
           <h2>O Laço `foreach` & Varredura de Coleções</h2>
           <div class="subtitle">Iteração limpa, segura e legível sobre arrays e listas</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Sintaxe do `foreach`</h3>
@@ -1951,13 +1893,11 @@ for (int t = 1; t <= duracaoSegundos; t++) {
 }</code></pre>
             </div>
           </div>
-
           <div>
             <h3>Características & Imutabilidade</h3>
             <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
               <li>Elimina a necessidade de gerenciar índices ou tamanho do vetor (`.Length`).</li>
               <li>A variável de iteração `elemento` é **somente leitura (read-only)**.</li>
-              <li>Evita erros de índice fora dos limites (*IndexOutOfRangeException*).</li>
             </ul>
           </div>
         </div>
@@ -1970,7 +1910,6 @@ for (int t = 1; t <= duracaoSegundos; t++) {
           <h2>Varredura de Inventário com `foreach`</h2>
           <div class="subtitle">Contagem e busca de poções no inventário do jogador</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -1987,7 +1926,6 @@ foreach (string item in inventario) {
 Console.WriteLine($"[INVENTÁRIO] Poções de Cura encontradas: {totalPocoes}");</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Legibilidade Declarativa</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -2004,7 +1942,6 @@ Console.WriteLine($"[INVENTÁRIO] Poções de Cura encontradas: {totalPocoes}");
           <h2>Controle de Loop: `break` vs `continue`</h2>
           <div class="subtitle">Tabela comparativa de interrupção e salto em laços</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -2031,52 +1968,81 @@ Console.WriteLine($"[INVENTÁRIO] Poções de Cura encontradas: {totalPocoes}");
         </table>
       </section>
 
-      <!-- SLIDE 24: Topico 2.5B - Exemplo break & continue -->
+      <!-- SLIDE 24: Topico 2.5B - Exemplo break (Interrupção de Projétil) -->
       <section class="slide" id="slide-24">
         <div class="slide-header">
-          <span class="sprint-badge badge-demo">Tópico 2.5B — Exemplo Prático</span>
-          <h2>Uso Prático de `break` & `continue` em Combate</h2>
-          <div class="subtitle">Impacto de projétil e filtro de inimigos vivos</div>
+          <span class="sprint-badge badge-demo">Tópico 2.5B — Exemplo Prático com `break`</span>
+          <h2>Interrupção de Projétil em Colisão com `break`</h2>
+          <div class="subtitle">Abortando a trajetória do tiro no instante de colisão com a parede</div>
         </div>
-
         <div class="grid-2">
           <div>
-            <h3>Exemplo 1: `break` (Colisão)</h3>
             <div class="code-container">
-              <pre class="code-block"><code>for (int dist = 1; dist <= 10; dist++) {
-    if (dist == 4) { // Colisão com parede no metro 4
-        Console.WriteLine($"[IMPACTO] Projétil parou no metro {dist}!");
-        break; // Encerra o laço!
+              <div class="code-header"><span>ProjectilePhysics.cs</span></div>
+              <pre class="code-block"><code>int alcanceMaximo = 10;
+int posicaoParede = 4;
+
+for (int dist = 1; dist <= alcanceMaximo; dist++) {
+    if (dist == posicaoParede) {
+        Console.WriteLine($"[IMPACTO] Projétil atingiu a parede no metro {dist}!");
+        break; // Aborta o laço de trajetória imediatamente!
     }
-}</code></pre>
+    Console.WriteLine($"Projétil voando... Metro {dist}");
+}
+Console.WriteLine("[FÍSICA] Processamento de trajetória finalizado.");</code></pre>
             </div>
           </div>
-
-          <div>
-            <h3>Exemplo 2: `continue` (Filtro)</h3>
-            <div class="code-container">
-              <pre class="code-block"><code>int[] inimigosHP = { 30, 0, 50, -10, 20 };
-foreach (int hp in inimigosHP) {
-    if (hp <= 0) continue; // Pula inimigos mortos
-    Console.WriteLine($"[DANO ÁREA] Causou 10 de dano! HP: {hp - 10}");
-}</code></pre>
-            </div>
+          <div class="card highlight">
+            <h3>Engenharia do `break`</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Evita processamentos desnecessários nos metros $5..10$ após a colisão.</li>
+              <li>Libera a CPU para processar o efeito de explosão/impacto.</li>
+            </ul>
           </div>
         </div>
       </section>
 
-      <!-- ========================================================================= -->
-      <!-- MICROLECTURE 3: ARQUITETURA DE GAME LOOP EM CONSOLE                      -->
-      <!-- ========================================================================= -->
-
-      <!-- SLIDE 25: Microlecture 3 Overview -->
+      <!-- SLIDE 25: Topico 2.5C - Exemplo continue (Filtro de Entidades Vivas) -->
       <section class="slide" id="slide-25">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">Tópico 2.5C — Exemplo Prático com `continue`</span>
+          <h2>Filtro de Entidades Vivas no Dano em Área com `continue`</h2>
+          <div class="subtitle">Saltando alvos mortos sem indentar a lógica de dano</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-container">
+              <div class="code-header"><span>AreaDamage.cs</span></div>
+              <pre class="code-block"><code>int[] inimigosHP = { 30, 0, 50, -10, 20 };
+int danoArea = 15;
+
+foreach (int hp in inimigosHP) {
+    if (hp <= 0) {
+        continue; // Salta inimigos já mortos!
+    }
+
+    int novoHP = hp - danoArea;
+    Console.WriteLine($"[DANO ÁREA] Inimigo atingido! HP: {hp} -> {novoHP}");
+}</code></pre>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Engenharia do `continue`</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Funciona como uma *Guard Clause* dentro da iteração do laço.</li>
+              <li>Elimina blocos `if/else` aninhados dentro do laço de varredura.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MICROLECTURE 3 -->
+      <section class="slide" id="slide-26">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Microlecture 3 — Visão Geral</span>
           <h2>Microlecture 3: Arquitetura de Game Loop em Console C#</h2>
           <div class="subtitle">O ciclo vital de um jogo e Clean Architecture com SRP</div>
         </div>
-
         <div class="grid-2">
           <div class="card highlight">
             <h3>Trilha de Aprendizado (5 Blocos)</h3>
@@ -2088,7 +2054,6 @@ foreach (int hp in inimigosHP) {
               <li><strong>Mini Engine Console:</strong> Integração completa com FSM de estados.</li>
             </ol>
           </div>
-
           <div class="card">
             <h3>Objetivo Prático</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
@@ -2098,14 +2063,13 @@ foreach (int hp in inimigosHP) {
         </div>
       </section>
 
-      <!-- SLIDE 26: Topico 3.1A - Sintaxe Game Loop Tríplice -->
-      <section class="slide" id="slide-26">
+      <!-- SLIDE 27: Topico 3.1A - Sintaxe Game Loop Tríplice -->
+      <section class="slide" id="slide-27">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 3.1A — Arquitetura</span>
           <h2>O Game Loop Tríplice & Princípio SRP</h2>
           <div class="subtitle">Divisão rigorosa entre Entrada, Atualização de Lógica e Desenho</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -2138,14 +2102,13 @@ foreach (int hp in inimigosHP) {
         </table>
       </section>
 
-      <!-- SLIDE 27: Topico 3.1B - Exemplo Game Loop Tríplice -->
-      <section class="slide" id="slide-27">
+      <!-- SLIDE 28: Topico 3.1B - Exemplo Game Loop Tríplice -->
+      <section class="slide" id="slide-28">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 3.1B — Exemplo Prático</span>
           <h2>Estrutura Limpa do Game Loop em C#</h2>
           <div class="subtitle">Código modularizado segundo o Princípio da Responsabilidade Única (SRP)</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -2163,7 +2126,6 @@ void UpdateState()  { /* Física */ }
 void RenderConsole(){ /* Impressão */ }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Vantagens Arquiteturais</h3>
             <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
@@ -2174,20 +2136,18 @@ void RenderConsole(){ /* Impressão */ }</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 28: Topico 3.2 - Antipattern Monolítico -->
-      <section class="slide" id="slide-28">
+      <!-- SLIDE 29: Topico 3.2 - Antipattern Monolítico -->
+      <section class="slide" id="slide-29">
         <div class="slide-header">
           <span class="sprint-badge badge-antipattern">⚠️ Antipattern de Arquitetura</span>
           <h2>O Antipattern do Game Loop Monolítico (`Monolithic Game Loop`)</h2>
           <div class="subtitle">Misturando I/O, Física e Renderização em um único método espaguete</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>❌ Antipattern Monolítico</h3>
             <div class="code-container">
               <pre class="code-block"><code>while (true) {
-    // Entrada, Lógica e Desenho Misturados!
     string input = Console.ReadLine();
     if (input == "W") posY--;
     Console.Clear();
@@ -2195,11 +2155,7 @@ void RenderConsole(){ /* Impressão */ }</code></pre>
     if (posY == 0) Console.WriteLine("Ganhou!");
 }</code></pre>
             </div>
-            <p style="font-size: 0.8rem; color: var(--danger-red);">
-              Impossível de reutilizar, testar unitariamente ou estender para novos recursos!
-            </p>
           </div>
-
           <div class="card highlight">
             <h3>Solução de Engenharia</h3>
             <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
@@ -2209,14 +2165,13 @@ void RenderConsole(){ /* Impressão */ }</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 29: Topico 3.3A - Polling de Entrada -->
-      <section class="slide" id="slide-29">
+      <!-- SLIDE 30: Topico 3.3A - Polling de Entrada -->
+      <section class="slide" id="slide-30">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 3.3A — Sintaxe</span>
           <h2>Polling de Entrada & Leitura Não-Bloqueante</h2>
           <div class="subtitle">Captura assíncrona de teclas sem congelar a execução do jogo</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Leitura Não-Bloqueante em C#</h3>
@@ -2225,7 +2180,6 @@ void RenderConsole(){ /* Impressão */ }</code></pre>
               <li><code>Console.ReadKey(true)</code>: Lê a tecla pressionada sem imprimi-la no terminal (parâmetro `true` oculta o caractere).</li>
             </ul>
           </div>
-
           <div class="card highlight">
             <h3>Padrão de Polling Defensivo</h3>
             <div class="code-container">
@@ -2238,14 +2192,13 @@ void RenderConsole(){ /* Impressão */ }</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 30: Topico 3.3B - Exemplo Polling Entrada -->
-      <section class="slide" id="slide-30">
+      <!-- SLIDE 31: Topico 3.3B - Exemplo Polling Entrada -->
+      <section class="slide" id="slide-31">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 3.3B — Exemplo Prático</span>
           <h2>Processador de Comandos WASD em Console</h2>
           <div class="subtitle">Atualização de deslocamento do jogador via teclado</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -2263,7 +2216,6 @@ if (Console.KeyAvailable) {
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Fluidez Interativa</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -2273,14 +2225,13 @@ if (Console.KeyAvailable) {
         </div>
       </section>
 
-      <!-- SLIDE 31: Topico 3.4A - Sintaxe Renderização ASCII -->
-      <section class="slide" id="slide-31">
+      <!-- SLIDE 32: Topico 3.4A - Sintaxe Renderização ASCII -->
+      <section class="slide" id="slide-32">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 3.4A — Sintaxe</span>
           <h2>Renderização de Tela em Console (ASCII Graphics)</h2>
           <div class="subtitle">Desenhando barras de HP e matrizes de mapa 2D no terminal</div>
         </div>
-
         <div class="grid-2">
           <div>
             <h3>Técnicas de Renderização em Terminal</h3>
@@ -2289,7 +2240,6 @@ if (Console.KeyAvailable) {
               <li><strong>Cursor Positioning:</strong> <code>Console.SetCursorPosition(x, y)</code> evita o *flicker* (piscar da tela) ao redesenhar sem limpar todo o console.</li>
             </ul>
           </div>
-
           <div class="card highlight">
             <h3>Fórmula da Barra de HP</h3>
             <div class="code-container">
@@ -2299,14 +2249,13 @@ if (Console.KeyAvailable) {
         </div>
       </section>
 
-      <!-- SLIDE 32: Topico 3.4B - Exemplo Renderização ASCII -->
-      <section class="slide" id="slide-32">
+      <!-- SLIDE 33: Topico 3.4B - Exemplo Renderização ASCII -->
+      <section class="slide" id="slide-33">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 3.4B — Exemplo Prático</span>
-          <h2>Renderizador de Grid ASCII $5 	imes 5$ com Jogador `@`</h2>
+          <h2>Renderizador de Grid ASCII $5 \times 5$ com Jogador `@`</h2>
           <div class="subtitle">Desenho de matriz 2D em console</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -2324,7 +2273,6 @@ for (int y = 0; y < 5; y++) {
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Visualização no Terminal</h3>
             <div style="font-family: var(--font-mono); color: var(--secondary-amber); background: #090d16; padding: 10px; border-radius: 6px; font-size: 1rem; line-height: 1.4;">
@@ -2338,14 +2286,13 @@ for (int y = 0; y < 5; y++) {
         </div>
       </section>
 
-      <!-- SLIDE 33: Topico 3.5A - Sintaxe FSM de Estados -->
-      <section class="slide" id="slide-33">
+      <!-- SLIDE 34: Topico 3.5A - Sintaxe FSM de Estados -->
+      <section class="slide" id="slide-34">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 3.5A — Arquitetura</span>
           <h2>Gerenciador de Estados do Jogo (FSM Básica)</h2>
           <div class="subtitle">Máquina de Estados Finitos para transição entre Telas do Jogo</div>
         </div>
-
         <table class="type-table">
           <thead>
             <tr>
@@ -2360,32 +2307,31 @@ for (int y = 0; y < 5; y++) {
               <td><code>GameState.Menu</code></td>
               <td>Inicialização do jogo</td>
               <td>Desenha tela inicial e aguarda tecla de início.</td>
-              <td>Tecla `ENTER` $ightarrow$ Transita para `Playing`.</td>
+              <td>Tecla `ENTER` $\rightarrow$ Transita para `Playing`.</td>
             </tr>
             <tr>
               <td><code>GameState.Playing</code></td>
               <td>Início da partida</td>
               <td>Executa ciclo completo (Input ➔ Update ➔ Render).</td>
-              <td>`HP <= 0` $ightarrow$ `GameOver`; `Keys == Max` $ightarrow$ `Victory`.</td>
+              <td>`HP <= 0` $\rightarrow$ `GameOver`; `Keys == Max` $\rightarrow$ `Victory`.</td>
             </tr>
             <tr>
               <td><code>GameState.GameOver</code></td>
               <td>Derrota no jogo</td>
               <td>Exibe tela de Game Over e placar final.</td>
-              <td>Tecla `R` $ightarrow$ Reinicia para `Menu`.</td>
+              <td>Tecla `R` $\rightarrow$ Reinicia para `Menu`.</td>
             </tr>
           </tbody>
         </table>
       </section>
 
-      <!-- SLIDE 34: Topico 3.5B - Exemplo Mini Engine Console -->
-      <section class="slide" id="slide-34">
+      <!-- SLIDE 35: Topico 3.5B - Exemplo Mini Engine Console -->
+      <section class="slide" id="slide-35">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 3.5B — Exemplo Prático</span>
           <h2>Mini-Engine ASCII Completa em C#</h2>
           <div class="subtitle">Integração de jogador `@`, moeda `$`, parede `#` e colisão</div>
         </div>
-
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -2394,7 +2340,6 @@ for (int y = 0; y < 5; y++) {
 int coinX = 3, coinY = 3; // Moeda $
 int score = 0;
 
-// Update de Colisão
 if (px == coinX && py == coinY) {
     score += 100;
     coinX = -1; // Remove moeda do mapa
@@ -2402,7 +2347,6 @@ if (px == coinX && py == coinY) {
 }</code></pre>
             </div>
           </div>
-
           <div class="card highlight">
             <h3>Arquitetura Limpa Concluída</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -2412,8 +2356,8 @@ if (px == coinX && py == coinY) {
         </div>
       </section>
 
-      <!-- SLIDE 35: Resumo Final & Chamada à Prática -->
-      <section class="slide" id="slide-35">
+      <!-- SLIDE 36: Resumo Final & Chamada à Prática -->
+      <section class="slide" id="slide-36">
         <div style="text-align: center; max-width: 850px; margin: 0 auto;">
           <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
             Maratona de Exercícios Iniciada
@@ -2442,7 +2386,7 @@ if (px == coinX && py == coinY) {
       </div>
       
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 35</span>
+        <span class="slide-counter">1 / 36</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
