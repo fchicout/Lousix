@@ -523,6 +523,34 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Automatic Code Syntax Highlighting Engine
+  function highlightCodeBlocks() {
+    const codeBlocks = document.querySelectorAll('pre code, .code-block code');
+    codeBlocks.forEach((block) => {
+      if (block.dataset.highlighted) return;
+      let text = block.innerText;
+      
+      let html = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      html = html
+        .replace(/(\/\*[\s\S]*?\*\/|\/\/.+$)/gm, '___COMM___$1___ENDCOMM___')
+        .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/g, '<span class="tok-string">$1</span>')
+        .replace(/\b(const|let|var|function|return|if|else|for|while|switch|case|break|continue|new|class|import|export|from|async|await|try|catch|throw|typeof|void|public|private|protected|static|override|using|namespace|int|float|double|bool|string)\b/g, '<span class="tok-keyword">$1</span>')
+        .replace(/\b(true|false|null|undefined|NaN|this)\b/g, '<span class="tok-boolean">$1</span>')
+        .replace(/\b([0-9]+(?:\.[0-9]+)?)\b/g, '<span class="tok-number">$1</span>')
+        .replace(/\b([a-zA-Z_]\w*)(?=\()/g, '<span class="tok-function">$1</span>')
+        .replace(/___COMM___([\s\S]*?)___ENDCOMM___/g, '<span class="tok-comment">$1</span>');
+
+      block.innerHTML = html;
+      block.dataset.highlighted = 'true';
+    });
+  }
+
+  highlightCodeBlocks();
+
   // Initialize First Slide
   updateSlide(0, 0);
 });

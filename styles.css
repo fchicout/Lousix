@@ -264,6 +264,7 @@ html, body {
   grid-template-columns: 1fr 1fr;
   gap: 1.5rem;
   width: 100%;
+  align-items: center;
 }
 
 .grid-3 {
@@ -271,6 +272,7 @@ html, body {
   grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
   width: 100%;
+  align-items: center;
 }
 
 .grid-4 {
@@ -278,9 +280,15 @@ html, body {
   grid-template-columns: repeat(4, 1fr);
   gap: 1rem;
   width: 100%;
+  align-items: center;
 }
 
-/* Auto-height each block to fit the text content it holds */
+/* Auto-height each block to fit text content & center vertically */
+.card {
+  height: auto !important;
+  align-self: center;
+}
+
 .card,
 .flow-step,
 .matrix-table,
@@ -293,6 +301,38 @@ html, body {
   min-height: min-content;
   box-sizing: border-box;
 }
+
+/* Automatic Code Syntax Highlighting Tokens (Dark & Light Theme) */
+.tok-comment { color: #64748B; font-style: italic; }
+.tok-string { color: #10B981; }
+.tok-keyword { color: #F59E0B; font-weight: 700; }
+.tok-boolean { color: #8B5CF6; font-weight: 700; }
+.tok-number { color: #EF4444; }
+.tok-function { color: #0EA5E9; font-weight: 600; }
+
+[data-theme="light"] .tok-comment,
+html.light-theme .tok-comment,
+body.light-theme .tok-comment { color: #64748B; font-style: italic; }
+
+[data-theme="light"] .tok-string,
+html.light-theme .tok-string,
+body.light-theme .tok-string { color: #059669; }
+
+[data-theme="light"] .tok-keyword,
+html.light-theme .tok-keyword,
+body.light-theme .tok-keyword { color: #D97706; font-weight: 700; }
+
+[data-theme="light"] .tok-boolean,
+html.light-theme .tok-boolean,
+body.light-theme .tok-boolean { color: #7C3AED; font-weight: 700; }
+
+[data-theme="light"] .tok-number,
+html.light-theme .tok-number,
+body.light-theme .tok-number { color: #DC2626; }
+
+[data-theme="light"] .tok-function,
+html.light-theme .tok-function,
+body.light-theme .tok-function { color: #0284C7; font-weight: 600; }
 
 /* Cards & UI Components (coding-techniques Master Styles) */
 .card {
