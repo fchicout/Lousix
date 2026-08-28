@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet 03: Desconstrução de Arcade Classics & Pilares da Engine 2D — Tópicos Específicos I</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+/* SENAC Presentation Library - Master Design System */
+:root {
+  --bg-dark: #090D16;
+  --bg-surface: #111827;
+  --bg-card: rgba(30, 41, 59, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-hover: rgba(30, 41, 59, 0.95);
+  
+  --primary-teal: #0EA5E9;
+  --primary-teal-glow: rgba(14, 165, 233, 0.45);
+  --secondary-amber: #F59E0B;
+  --secondary-emerald: #10B981;
+  --accent-purple: #8B5CF6;
+  --danger-red: #EF4444;
+  
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+  
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+  
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+  
+  --transition-fast: 0.25s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100vw; height: 100vh; overflow: hidden;
+  background-color: var(--bg-dark); color: var(--text-main);
+  font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+}
+
+.bg-mesh {
+  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
+}
+
+.progress-container {
+  width: 100%; height: 4px; background: rgba(255, 255, 255, 0.05);
+  position: fixed; top: 0; left: 0; z-index: 100;
+}
+.progress-bar-fill {
+  height: 100%; background: linear-gradient(90deg, #0284c7, var(--primary-teal), var(--secondary-amber));
+  width: 0%; transition: width 0.4s ease;
+}
+
+.presentation-container {
+  position: relative; width: 100vw; height: 100vh;
+  display: flex; flex-direction: column; justify-content: space-between; z-index: 1;
+}
+
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--bg-card-border); font-size: 0.85rem; font-weight: 500;
+}
+.institution-tag { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--primary-teal); }
+.badge-delivery {
+  background: rgba(14, 165, 233, 0.15); color: var(--primary-teal);
+  border: 1px solid rgba(14, 165, 233, 0.3); padding: 4px 10px; border-radius: 6px; font-weight: 600;
+}
+
+.slide-viewport {
+  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+  padding: 2rem; overflow: hidden;
+}
+
+.slide {
+  position: absolute; width: 100%; max-width: 1200px; opacity: 0; visibility: hidden;
+  transform: translateY(20px) scale(0.98); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex; flex-direction: column; gap: 1.5rem;
+}
+.slide.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+
+.slide-header h2 { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--text-main); }
+.slide-header .subtitle { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+
+.card {
+  background: var(--bg-card); border: 1px solid var(--bg-card-border);
+  border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(8px);
+}
+.card.highlight { border-color: var(--primary-teal); background: rgba(14, 165, 233, 0.08); }
+
+.code-container {
+  background-color: #090d16; border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px; overflow: hidden; margin: 0.8rem 0;
+}
+.code-header {
+  background: #111827; padding: 6px 14px; display: flex; justify-content: space-between;
+  align-items: center; font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+pre.code-block {
+  background-color: #090d16; padding: 14px 18px; overflow-x: auto;
+  font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; color: #e2e8f0;
+}
+
+.sprint-badge {
+  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem;
+  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem;
+}
+.badge-lec { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid #0ea5e9; }
+.badge-demo { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+.badge-practice { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+.badge-antipattern { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+
+.type-table {
+  width: 100%; border-collapse: collapse; margin-top: 0.6rem;
+  background: rgba(15, 23, 42, 0.85); border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.type-table th, .type-table td {
+  padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.88rem;
+}
+.type-table th {
+  background: rgba(30, 41, 59, 0.95); color: var(--primary-teal); font-weight: 700;
+  text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.05em;
+}
+.type-table td code { font-family: var(--font-mono); color: var(--secondary-amber); font-weight: 700; }
+
+.bottom-bar {
+  display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;
+  background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px); border-top: 1px solid var(--bg-card-border);
+}
+.btn-ctrl {
+  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-main); padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
+  transition: all 0.2s ease;
+}
+.btn-ctrl:hover { background: var(--primary-teal); color: #000; border-color: var(--primary-teal); }
+.slide-counter { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+  <div class="progress-container"><div class="progress-bar-fill"></div></div>
+
+  <div class="presentation-container">
+
+    <header class="top-bar">
+      <div class="institution-tag">
+        <span>Faculdade Senac Recife</span>
+        <span style="color: var(--text-dim);">|</span>
+        <span>Tópicos Específicos I (TJD-4P)</span>
+      </div>
+      <div style="font-weight: 600; color: var(--text-main);">Meet 03 — Arcade Classics & Pilares da Engine 2D</div>
+      <div class="badge-delivery">Prof. Fábio Chicout</div>
+    </header>
+
+    <main class="slide-viewport">
+
+      <!-- SLIDE 1: Capa -->
+      <section class="slide active" id="slide-1">
+        <div style="text-align: center; max-width: 950px; margin: 0 auto;">
+          <div style="color: var(--primary-teal); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Tecnologia em Jogos Digitais — 4º Período (2026.2)
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; line-height: 1.2; margin-bottom: 1rem; color: var(--text-main);">
+            Meet 03: Desconstrução de Arcade Classics &amp; Pilares da Engine 2D
+          </h1>
+          <p style="font-size: 1.15rem; color: var(--secondary-amber); font-weight: 600; margin-bottom: 2rem;">
+            Do Game Design aos Objetivos de Código • Game Loop, Render &amp; HTML5 Gamepad API (GameSir Cyclone 2)
+          </p>
+
+          <div class="card highlight" style="display: inline-block; width: 100%; text-align: left; padding: 1.2rem 1.8rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+              <div>
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Docente &amp; Sala</div>
+                <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-main);">Prof. Fábio Chicout — Sala 16 INOV</div>
+              </div>
+              <div style="text-align: right;">
+                <div style="font-size: 0.8rem; color: var(--text-muted);">Horário Presencial</div>
+                <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">Sexta-feira, 10:10 às 12:00</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Estrutura da Aula em 2 Momentos -->
+      <section class="slide" id="slide-2">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Roteiro do Encontro</span>
+          <h2>A Estrutura do Meet 03 em 2 Momentos Estratégicos</h2>
+          <div class="subtitle">Desconstrução pedagógica baseada no curso "Recriando Clássicos do Arcade"</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card highlight">
+            <span class="sprint-badge badge-practice">Momento 1 (10:10 - 11:00)</span>
+            <h3>🎯 Desconstrução de Game Design</h3>
+            <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 0.6rem;">
+              Análise crítica dos clássicos (Pong, Breakout, Snake, Space Invaders, Pac-Man, Asteroids):
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li>Mapeamento da intenção de design para <strong>Objetivos de Programação</strong>.</li>
+              <li>Estruturas de dados e algoritmos requeridos por mecânica.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <span class="sprint-badge badge-demo">Momento 2 (11:00 - 12:00)</span>
+            <h3>⚙️ Os Pilares da Engine 2D &amp; Joysticks</h3>
+            <p style="font-size: 0.88rem; color: var(--text-main); margin-bottom: 0.6rem;">
+              Construção dos subsistemas fundamentais de qualquer motor 2D:
+            </p>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><strong>Game Loop &amp; Render:</strong> Setup, Delta Time e HTML5 Canvas API.</li>
+              <li><strong>Subsistema de Entradas:</strong> Teclado, Mouse e <strong>HTML5 Gamepad API</strong> (Demo com controle <strong>GameSir Cyclone 2</strong> sob Linux).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- MOMENTO 1 -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Momento 1 — Visão Geral</span>
+          <h2>Desconstrução de Arcade Classics: Do Design ao Código</h2>
+          <div class="subtitle">Traduzindo dinâmicas de jogo da era de ouro do arcade em requisitos de software</div>
+        </div>
+        <div class="grid-2">
+          <div class="card highlight">
+            <h3>Os 4 Pilares de Anatomia do Arcade</h3>
+            <ol style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Core Loop (Mecânica Chave):</strong> O ato contínuo do jogador.</li>
+              <li><strong>Espaço &amp; Geometria:</strong> Grids discretos vs Espaço contínuo.</li>
+              <li><strong>Condição de Estado:</strong> Vitória, Derrota e Escala de Pontuação.</li>
+              <li><strong>Game Feel &amp; Feedback:</strong> Resposta tátil e visual instantânea.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Objetivo Pedagógico</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              Toda decisão de Game Design exige uma estrutura de dados e um algoritmo correspondente no motor.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Tabela de Mapeamento Game Design -> Codigo -->
+      <section class="slide" id="slide-4">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tópico 1.1 — Especificações</span>
+          <h2>Mapeamento: Intenção de Design ➔ Objetivo de Programação</h2>
+          <div class="subtitle">Matriz de desconstrução técnica dos clássicos do arcade</div>
+        </div>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Jogo Arcade</th>
+              <th>Elemento / Intenção de Game Design</th>
+              <th>Estrutura de Dados Requerida</th>
+              <th>Algoritmo / Objetivo de Programação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>Pong</code></td>
+              <td>Rebatimento dinâmico por ponto de impacto.</td>
+              <td>Vetores 2D (<code>Posição</code>, <code>Velocidade</code>)</td>
+              <td>Reflexão vetorial (<math display="inline"><mrow><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&apos;</mo><mo>=</mo><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&minus;</mo><mn>2</mn><mo>(</mo><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&middot;</mo><mover><mi>n</mi><mo>&circ;</mo></mover><mo>)</mo><mover><mi>n</mi><mo>&circ;</mo></mover></mrow></math>) &amp; AABB.</td>
+            </tr>
+            <tr>
+              <td><code>Breakout</code></td>
+              <td>Matriz de tijolos destrutíveis e ângulos.</td>
+              <td>Matriz 2D de Inteiros/Enums</td>
+              <td>Varredura de colisão em grid e desativação em O(1).</td>
+            </tr>
+            <tr>
+              <td><code>Snake</code></td>
+              <td>Corpo segue a cabeça sem deformar.</td>
+              <td>Fila Dinâmica (<code>Queue&lt;Vector2&gt;</code>)</td>
+              <td>Inserção de nova cabeça (`Enqueue`) e remoção da cauda (`Dequeue`).</td>
+            </tr>
+            <tr>
+              <td><code>Space Invaders</code></td>
+              <td>Disparo massivo de projéteis e barricadas.</td>
+              <td>Pool de Objetos (<code>Object Pooling</code>)</td>
+              <td>Reuso de memória para evitar Garbage Collector em tempo de jogo.</td>
+            </tr>
+            <tr>
+              <td><code>Pac-Man</code></td>
+              <td>Comportamento individualizado de 4 fantasmas.</td>
+              <td>Máquina de Estados (<code>FSM</code>)</td>
+              <td>Algoritmo de IA por grafos (Chase, Scatter, Frightened).</td>
+            </tr>
+            <tr>
+              <td><code>Asteroids</code></td>
+              <td>Movimento no vácuo espacial e bordas infinitas.</td>
+              <td>Vetores de Gravidade &amp; Torque</td>
+              <td>Inércia rotacional e mecânica de *Screen Wrapping* modulo `%`.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 5: Estudo de Caso Pong & Breakout -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">Tópico 1.1 — Estudo de Caso</span>
+          <h2>Estudo de Caso: Desconstruindo Pong &amp; Breakout</h2>
+          <div class="subtitle">Decompondo vetores de velocidade e reflexão angular</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-container">
+              <div class="code-header"><span>PongCollision.js</span></div>
+              <pre class="code-block"><code>function resolverColisaoPaleta(bola, paleta) {
+    let pontoImpacto = (bola.y - (paleta.y + paleta.altura / 2)) / (paleta.altura / 2);
+    let anguloRadianos = pontoImpacto * (Math.PI / 4); // Max 45 graus
+
+    let dirX = (bola.x < canvas.width / 2) ? 1 : -1;
+    bola.vx = dirX * bola.velocidadeBase * Math.cos(anguloRadianos);
+    bola.vy = bola.velocidadeBase * Math.sin(anguloRadianos);
+}</code></pre>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Análise de Engenharia</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
+              <li>O ângulo de rebatedura é uma função do ponto de impacto relativo na paleta.</li>
+              <li>Substitui a física rígida por uma dinâmica divertida (*Game Feel* de arcade).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: Desafio Retro-Gamer em Sala -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="sprint-badge badge-practice">Tópico 1.2 — Exercício Interativo</span>
+          <h2>O Desafio Retro-Gamer: Formulando Requisitos</h2>
+          <div class="subtitle">Engajando a turma a propor soluções de código para problemas de design</div>
+        </div>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Pergunta de Game Design</th>
+              <th>Desafio Técnico Exposto</th>
+              <th>Abordagem de Engenharia Certa</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>"Como garantir que o tiro não atravesse o tijolo fino?"</td>
+              <td>*Tunneling* por velocidade alta vs colisão discreta.</td>
+              <td>Raycasting 2D ou Sub-stepping no Game Loop.</td>
+            </tr>
+            <tr>
+              <td>"Como fazer o Pac-Man fazer curvas perfeitas nos corredores?"</td>
+              <td>Alinhamento imperfeito do sprite com os tiles do mapa.</td>
+              <td>Tile-Snapping &amp; Buffer de Entrada de Direção.</td>
+            </tr>
+            <tr>
+              <td>"Como simular destruição parcial das barricadas em Space Invaders?"</td>
+              <td>Textura que sofre dano localizado em pixel/quadrado.</td>
+              <td>Bitmaps de Colisão ou Grids Mínimos de Tijolos.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- MOMENTO 2 -->
+      <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Momento 2 — Visão Geral</span>
+          <h2>Os Pilares da Engine 2D: Loop, Render &amp; Joysticks</h2>
+          <div class="subtitle">A arquitetura técnica de suporte para execução de jogos em HTML5 / Canvas</div>
+        </div>
+        <div class="grid-2">
+          <div class="card highlight">
+            <h3>Os 3 Subsistemas da Engine 2D</h3>
+            <ol style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Game Loop &amp; Delta Time:</strong> Cadência temporal sincronizada via `requestAnimationFrame()`.</li>
+              <li><strong>Pipeline de Renderização:</strong> Contexto Canvas 2D, double buffering e matrizes.</li>
+              <li><strong>Subsistema de Entradas:</strong> Teclado, Mouse e <strong>HTML5 Gamepad API</strong> (Controle GameSir Cyclone 2 sob Linux).</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Hardware Demo</h3>
+            <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
+              Integração nativa com controles USB/Bluetooth em navegadores rodando sob Linux.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Topico 2.1A - Sintaxe Game Loop & Render Pipeline -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tópico 2.1A — Arquitetura</span>
+          <h2>Pipeline de Renderização &amp; Game Loop 2D em HTML5</h2>
+          <div class="subtitle">Sincronização com a taxa de atualização da tela via `requestAnimationFrame`</div>
+        </div>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Etapa da Engine</th>
+              <th>Função / API Nativas</th>
+              <th>Responsabilidade no Ciclo</th>
+              <th>Boa Prática de Engenharia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1. Setup</td>
+              <td><code>init()</code> / Canvas Context</td>
+              <td>Criar contexto 2D, carregar assets e configurar event listeners.</td>
+              <td>Pré-carregar imagens/áudios antes de iniciar o loop.</td>
+            </tr>
+            <tr>
+              <td>2. Tick / DeltaTime</td>
+              <td><code>performance.now()</code></td>
+              <td>Calcular o tempo decorrido (<math display="inline"><mrow><mo>&Delta;</mo><mi>t</mi></mrow></math>) entre quadros.</td>
+              <td>Normalizar movimento multiplicando velocidade por <math display="inline"><mrow><mo>&Delta;</mo><mi>t</mi></mrow></math>.</td>
+            </tr>
+            <tr>
+              <td>3. Limpeza Buffer</td>
+              <td><code>ctx.clearRect(0, 0, w, h)</code></td>
+              <td>Limpar o frame anterior para evitar rastros no Canvas.</td>
+              <td>Usar cor de fundo sólida em vez de clear se houver fundo estático.</td>
+            </tr>
+            <tr>
+              <td>4. Render &amp; Schedule</td>
+              <td><code>requestAnimationFrame(loop)</code></td>
+              <td>Agendar o próximo quadro sincronizado com a GPU.</td>
+              <td>Nunca usar `setInterval` ou `setTimeout` para Game Loops.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 9: Topico 2.1B - Exemplo Game Loop HTML5 Canvas -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">Tópico 2.1B — Exemplo Prático</span>
+          <h2>Estrutura do Game Loop 2D em JavaScript Clean</h2>
+          <div class="subtitle">Pipeline de Update e Render com cálculo de Delta Time</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-container">
+              <div class="code-header"><span>Engine2D.js</span></div>
+              <pre class="code-block"><code>const canvas = document.getElementById("gameCanvas");
+const ctx = canvas.getContext("2d");
+let lastTime = performance.now();
+
+function gameLoop(currentTime) {
+    let dt = (currentTime - lastTime) / 1000;
+    lastTime = currentTime;
+
+    update(dt);
+    render();
+
+    requestAnimationFrame(gameLoop);
+}
+
+function update(dt) { /* Física e Entradas */ }
+function render() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+requestAnimationFrame(gameLoop);</code></pre>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Vantagem do Delta Time (<math display="inline"><mrow><mo>&Delta;</mo><mi>t</mi></mrow></math>)</h3>
+            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
+              O movimento das entidades fica independente da taxa de quadros (60Hz, 144Hz ou 240Hz)!
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: Topico 2.2A - Sintaxe HTML5 Gamepad API -->
+      <section class="slide" id="slide-10">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tópico 2.2A — Especificações</span>
+          <h2>Subsistema de Entradas: HTML5 Gamepad API</h2>
+          <div class="subtitle">Acessando Joysticks e Gamepads nativamente no navegador (Linux / Web)</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>Como Funciona a Gamepad API?</h3>
+            <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; margin-left: 1.2rem;">
+              <li><code>navigator.getGamepads()</code>: Retorna uma lista com os joysticks conectados ao sistema operacional.</li>
+              <li><code>gamepad.axes[]</code>: Array de valores decimais (-1.0 a +1.0) representando alavancas analógicas.</li>
+              <li><code>gamepad.buttons[]</code>: Array de objetos representando botões com estado <code>pressed</code> e valor numérico.</li>
+            </ul>
+          </div>
+          <div class="card highlight">
+            <h3>Eventos de Conexão Nativos</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>window.addEventListener("gamepadconnected", (e) => {
+    console.log("Joystick Conectado:", e.gamepad.id);
+});</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: Topico 2.2B - Tabela Mapeamento GameSir Cyclone 2 -->
+      <section class="slide" id="slide-11">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tópico 2.2B — Hardware Specs</span>
+          <h2>Mapeamento de Hardware: GameSir Cyclone 2 (Linux/Web)</h2>
+          <div class="subtitle">Tabela de eixos e botões padronizados no Linux evdev / HTML5 Gamepad API</div>
+        </div>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Componente do Controle</th>
+              <th>Índice na API (`axes` / `buttons`)</th>
+              <th>Faixa de Valores</th>
+              <th>Uso Típico em Jogos de Arcade</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Analógico Esquerdo (Eixo X)</strong></td>
+              <td><code>gamepad.axes[0]</code></td>
+              <td>-1.0 (Esq) a +1.0 (Dir)</td>
+              <td>Movimentação contínua da nave ou paleta.</td>
+            </tr>
+            <tr>
+              <td><strong>Analógico Esquerdo (Eixo Y)</strong></td>
+              <td><code>gamepad.axes[1]</code></td>
+              <td>-1.0 (Cima) a +1.0 (Baixo)</td>
+              <td>Navegação vertical em arcade 2D.</td>
+            </tr>
+            <tr>
+              <td><strong>Botões A / B / X / Y</strong></td>
+              <td><code>buttons[0]</code> a <code>buttons[3]</code></td>
+              <td><code>pressed == true/false</code></td>
+              <td>Botões de Disparo, Pulo, Boost e Especial.</td>
+            </tr>
+            <tr>
+              <td><strong>Gatilhos Análogos LT / RT</strong></td>
+              <td><code>buttons[6]</code> / <code>buttons[7]</code></td>
+              <td>0.0 a 1.0 (Pressão gradual)</td>
+              <td>Aceleração analógica em jogos de corrida.</td>
+            </tr>
+            <tr>
+              <td><strong>D-Pad (Direcional Digital)</strong></td>
+              <td><code>buttons[12]</code> a <code>buttons[15]</code></td>
+              <td><code>pressed == true/false</code></td>
+              <td>Movimentação discreta ideal para Snake / Pac-Man.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- SLIDE 12: Topico 2.2C - Exemplo Polling Gamepad em JS -->
+      <section class="slide" id="slide-12">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">Tópico 2.2C — Exemplo Prático</span>
+          <h2>Leitura do GameSir Cyclone 2 no Game Loop</h2>
+          <div class="subtitle">Capturando eixos analógicos e botões com Deadzone defensiva</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="code-container">
+              <div class="code-header"><span>GamepadInput.js</span></div>
+              <pre class="code-block"><code>function pollGamepad(player) {
+    const gamepads = navigator.getGamepads();
+    if (!gamepads[0]) return; // Nenhum controle conectado
+
+    const gp = gamepads[0];
+    const deadzone = 0.15; // Evita drift analógico
+
+    // Leitura do Analógico Esquerdo (GameSir Cyclone 2)
+    if (Math.abs(gp.axes[0]) > deadzone) {
+        player.vx = gp.axes[0] * player.speed;
+    }
+
+    // Leitura do Botão A (Disparo)
+    if (gp.buttons[0].pressed) {
+        player.atacar();
+    }
+}</code></pre>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Por que usar Deadzone?</h3>
+            <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
+              Joysticks analógicos reais podem emitir pequenos ruídos de sinal (ex: `0.03`) mesmo em repouso. A <strong>Deadzone</strong> ignora qualquer valor absoluto menor que `0.15`.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 13: Antipattern de Entrada -->
+      <section class="slide" id="slide-13">
+        <div class="slide-header">
+          <span class="sprint-badge badge-antipattern">⚠️ Antipattern de Entrada</span>
+          <h2>O Antipattern do Event Listener de Teclado no Frame (`Event Spammers`)</h2>
+          <div class="subtitle">Acumulando requisições repetitivas por frame em vez de usar Polling de Estado</div>
+        </div>
+        <div class="grid-2">
+          <div>
+            <h3>❌ Antipattern (Event Listener Interno)</h3>
+            <div class="code-container">
+              <pre class="code-block"><code>function update() {
+    // ERRO FATAL: adicionando event listener DENTRO do loop!
+    window.addEventListener("keydown", (e) => {
+        player.x += 10;
+    });
+}</code></pre>
+            </div>
+          </div>
+          <div class="card highlight">
+            <h3>Solução de Engenharia</h3>
+            <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
+              Manter um <strong>mapa booleano de teclas pressionadas</strong> atualizado externamente pelos eventos `keydown`/`keyup` e ler esse mapa de forma síncrona dentro do `update()`.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 14: Resumo & Próximos Passos -->
+      <section class="slide" id="slide-14">
+        <div style="text-align: center; max-width: 850px; margin: 0 auto;">
+          <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
+            Conclusão do Meet 03
+          </div>
+          <h1 style="font-family: var(--font-heading); font-size: 2.5rem; font-weight: 800; color: var(--text-main); margin-bottom: 1rem;">
+            Engine Pronta para o Protótipo do Pong!
+          </h1>
+          <p style="font-size: 1.1rem; color: var(--text-muted); margin-bottom: 2rem;">
+            Combinamos a desconstrução de arcade com o Game Loop 2D, renderização Canvas e suporte ao controle <strong>GameSir Cyclone 2</strong>.
+          </p>
+
+          <div class="card highlight" style="display: inline-block; padding: 1rem 2rem;">
+            <strong>🚀 Próximo Encontro (Meet 04):</strong> Destruição de Tijolos em Breakout / Arkanoid com Matrizes 2D &amp; Ângulos Dinâmicos!
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer class="bottom-bar">
+      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
+      
+      <div class="progress-bar-container"><div class="progress-bar-fill"></div></div>
+      
+      <div style="display: flex; align-items: center; gap: 1.2rem;">
+        <span class="slide-counter">1 / 14</span>
+        <button class="btn-ctrl" id="btn-next">Próximo →</button>
+        <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
+        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
+        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (F5 / F)">⛶</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+// Master Presentation Engine (2026.2)
+(function() {
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.querySelector('.slide-counter');
+  const fill = document.querySelector('.progress-bar-fill');
+  let current = 0;
+
+  function update() {
+    slides.forEach((s, idx) => {
+      if (idx === current) s.classList.add('active');
+      else s.classList.remove('active');
+    });
+    if (counter) counter.textContent = `${current + 1} / ${slides.length}`;
+    if (fill) fill.style.width = `${((current + 1) / slides.length) * 100}%`;
+  }
+
+  document.getElementById('btn-prev')?.addEventListener('click', () => {
+    if (current > 0) { current--; update(); }
+  });
+
+  document.getElementById('btn-next')?.addEventListener('click', () => {
+    if (current < slides.length - 1) { current++; update(); }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') {
+      if (current < slides.length - 1) { current++; update(); }
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      if (current > 0) { current--; update(); }
+    } else if (e.key === 'Home') {
+      current = 0; update();
+    } else if (e.key === 'End') {
+      current = slides.length - 1; update();
+    }
+  });
+
+  update();
+})();
+  </script>
+</body>
+</html>
