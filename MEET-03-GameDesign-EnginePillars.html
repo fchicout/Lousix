@@ -11,8 +11,14 @@
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
 
   <style>
-/* SENAC Presentation Library - Master Design System */
+/* ==========================================================================
+   SENAC Presentation Library - Master Design System (2026.2 Winner Template)
+   Typography & Colors: coding-techniques | Layout, Viewport, Teams & Print: fullstack
+   Standard Filename: MEET-01-Intro.html
+   ========================================================================== */
+
 :root {
+  /* Color Palette: Deep Space Navy & Cyber Teal / Amber Accent (from coding-techniques) */
   --bg-dark: #090D16;
   --bg-surface: #111827;
   --bg-card: rgba(30, 41, 59, 0.75);
@@ -34,128 +40,1076 @@
   --text-muted: #94A3B8;
   --text-dim: #64748B;
   
+  /* Fonts (from coding-techniques) */
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
   --font-mono: 'Fira Code', monospace;
   
+  /* Transitions */
   --transition-fast: 0.25s ease;
   --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
-
-html, body {
-  width: 100vw; height: 100vh; overflow: hidden;
-  background-color: var(--bg-dark); color: var(--text-main);
-  font-family: var(--font-body); -webkit-font-smoothing: antialiased;
+/* Reset & Base Setup */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Animated Gradient Mesh */
 .bg-mesh {
-  position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 0; pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
   background: 
     radial-gradient(circle at 15% 20%, rgba(14, 165, 233, 0.12) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 45%),
     radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 60%);
 }
 
+/* Top Progress Bar */
 .progress-container {
-  width: 100%; height: 4px; background: rgba(255, 255, 255, 0.05);
-  position: fixed; top: 0; left: 0; z-index: 100;
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
 }
+
 .progress-bar-fill {
-  height: 100%; background: linear-gradient(90deg, #0284c7, var(--primary-teal), var(--secondary-amber));
-  width: 0%; transition: width 0.4s ease;
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, var(--primary-teal), var(--secondary-amber));
+  width: 0%;
+  transition: width 0.4s ease;
 }
 
+/* Presentation Container */
 .presentation-container {
-  position: relative; width: 100vw; height: 100vh;
-  display: flex; flex-direction: column; justify-content: space-between; z-index: 1;
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
 }
 
+/* Header Bar */
 .top-bar {
-  display: flex; justify-content: space-between; align-items: center;
-  padding: 1rem 2rem; background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--bg-card-border); font-size: 0.85rem; font-weight: 500;
-}
-.institution-tag { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--primary-teal); }
-.badge-delivery {
-  background: rgba(14, 165, 233, 0.15); color: var(--primary-teal);
-  border: 1px solid rgba(14, 165, 233, 0.3); padding: 4px 10px; border-radius: 6px; font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 2.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(12px);
+  height: 55px;
+  z-index: 90;
 }
 
+.top-bar .institution-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--primary-teal);
+  text-transform: uppercase;
+}
+
+.top-bar .badge-delivery {
+  background: var(--secondary-amber);
+  color: #000;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Slide Viewport */
 .slide-viewport {
-  flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
-  padding: 2rem; overflow: hidden;
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: hidden;
 }
 
+/* 3D Prezi Zooming Slide Elements */
 .slide {
-  position: absolute; width: 100%; max-width: 1200px; opacity: 0; visibility: hidden;
-  transform: translateY(20px) scale(0.98); transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  display: flex; flex-direction: column; gap: 1.5rem;
+  position: absolute;
+  width: 100%;
+  max-width: 1150px;
+  height: 85%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -800px) scale(0.3);
+  filter: blur(16px);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.4, 1), 
+              opacity 0.7s cubic-bezier(0.25, 1, 0.4, 1), 
+              filter 0.7s cubic-bezier(0.25, 1, 0.4, 1),
+              visibility 0.8s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px;
+  background: var(--bg-card);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 24px;
+  box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  overflow-y: auto;
+  backface-visibility: hidden;
 }
-.slide.active { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
 
-.slide-header h2 { font-family: var(--font-heading); font-size: 2rem; font-weight: 800; color: var(--text-main); }
-.slide-header .subtitle { font-size: 1rem; color: var(--text-muted); font-weight: 500; }
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.2rem; }
+.slide.zoom-mode {
+  overflow: visible !important;
+}
 
+.slide.exit-forward {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, 500px) scale(2.2);
+  filter: blur(18px);
+}
+
+.slide.exit-backward {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -800px) scale(0.3);
+  filter: blur(16px);
+}
+
+/* Slide Typography */
+.slide-header {
+  margin-bottom: 1.5rem;
+}
+
+.slide-header h2 {
+  font-family: var(--font-heading);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-teal);
+  margin-bottom: 0.4rem;
+}
+
+.slide-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+}
+
+/* Prezi Spotlight & Sub-Step Focus */
+.slide.zoom-mode .card:not(.focused-target),
+.slide.zoom-mode .teams-code-box:not(.focused-target),
+.slide.zoom-mode .matrix-table:not(.focused-target) {
+  opacity: 0.15 !important;
+  filter: blur(6px) grayscale(60%) !important;
+  transform: scale(0.95) !important;
+}
+
+.slide.zoom-mode .slide-header,
+.slide.zoom-mode p:not(.focused-target) {
+  opacity: 0.25;
+  filter: blur(3px);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+/* Target Focused Block - Crisp Unblurred Text */
+.slide .focused-target,
+.slide .focused-target *,
+.slide.zoom-mode .focused-target *,
+.slide.zoom-mode .card.focused-target *,
+.slide.zoom-mode .matrix-table.focused-target * {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+}
+
+.slide.zoom-mode .focused-target {
+  z-index: 100 !important;
+  border-color: var(--primary-teal) !important;
+  box-shadow: 0 0 50px var(--primary-teal-glow), 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+  background: var(--bg-surface) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease;
+}
+
+/* Grid Layout Utilities */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: 100%;
+}
+
+/* Cards & UI Components (coding-techniques Master Styles) */
 .card {
-  background: var(--bg-card); border: 1px solid var(--bg-card-border);
-  border-radius: 12px; padding: 1.5rem; backdrop-filter: blur(8px);
+  background: rgba(30, 41, 59, 0.7);
+  border: 1px solid var(--bg-card-border);
+  border-radius: 16px;
+  padding: 1.4rem;
+  transition: all var(--transition-fast);
 }
-.card.highlight { border-color: var(--primary-teal); background: rgba(14, 165, 233, 0.08); }
 
-.code-container {
-  background-color: #090d16; border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px; overflow: hidden; margin: 0.8rem 0;
+.card:hover {
+  border-color: var(--primary-teal);
+  transform: translateY(-3px);
 }
+
+.card.highlight {
+  border-color: var(--primary-teal);
+  background: rgba(15, 23, 42, 0.9);
+}
+
+.card.accent-amber {
+  border-left: 4px solid var(--secondary-amber);
+}
+
+.card.accent-emerald,
+.card.card-cure {
+  border-left: 4px solid var(--secondary-emerald);
+}
+
+.card.accent-purple {
+  border-left: 4px solid var(--accent-purple);
+}
+
+.card.accent-teal {
+  border-left: 4px solid var(--primary-teal);
+}
+
+.card.accent-red,
+.card.card-pain {
+  border-left: 4px solid var(--danger-red);
+}
+
+/* Badges (coding-techniques Style) */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.8rem;
+}
+
+.badge-concept {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  text-align: center;
+  min-width: 44px;
+}
+
+.badge-e { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid #22c55e; }
+.badge-o { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid #0284c7; }
+.badge-b { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #d97706; }
+.badge-ans { background: rgba(249, 115, 22, 0.2); color: #fb923c; border: 1px solid #ea580c; }
+.badge-i { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #dc2626; }
+
+/* MS Teams Code Highlight Box (Winner Component from fullstack) */
+.teams-code-box {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.2) 0%, rgba(245, 158, 11, 0.15) 100%);
+  border: 2px dashed var(--secondary-amber);
+  border-radius: 16px;
+  padding: 20px;
+  text-align: center;
+  margin: 20px 0;
+  transition: transform 0.4s ease;
+}
+
+.teams-code {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 900;
+  color: #ffffff;
+  letter-spacing: 4px;
+  background: #090d16;
+  padding: 10px 24px;
+  border-radius: 10px;
+  display: inline-block;
+  border: 1px solid var(--primary-teal);
+  box-shadow: 0 0 25px var(--primary-teal-glow);
+}
+
+/* Tables for SENAC MPS Concept System */
+.matrix-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  background: rgba(15, 23, 42, 0.85);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bg-card-border);
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.matrix-table th, .matrix-table td {
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid var(--bg-card-border);
+  font-size: 1.05rem;
+  color: var(--text-main);
+  line-height: 1.5;
+}
+
+.matrix-table th {
+  background: rgba(30, 41, 59, 0.95);
+  color: var(--primary-teal);
+  font-weight: 700;
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Pre & Code Containers */
+.code-container {
+  background-color: #090d16;
+  border: 1px solid var(--bg-card-border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 0.8rem 0;
+}
+
 .code-header {
-  background: #111827; padding: 6px 14px; display: flex; justify-content: space-between;
-  align-items: center; font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono);
+  background: #111827;
+  padding: 6px 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
+
 pre.code-block {
-  background-color: #090d16; padding: 14px 18px; overflow-x: auto;
-  font-family: var(--font-mono); font-size: 0.88rem; line-height: 1.5; color: #e2e8f0;
+  background-color: #090d16;
+  padding: 14px 18px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #e2e8f0;
 }
 
-.sprint-badge {
-  display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem;
-  font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.8rem;
-}
-.badge-lec { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid #0ea5e9; }
-.badge-demo { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
-.badge-practice { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
-.badge-antipattern { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
-
-.type-table {
-  width: 100%; border-collapse: collapse; margin-top: 0.6rem;
-  background: rgba(15, 23, 42, 0.85); border-radius: 10px; overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-}
-.type-table th, .type-table td {
-  padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid rgba(255, 255, 255, 0.08); font-size: 0.88rem;
-}
-.type-table th {
-  background: rgba(30, 41, 59, 0.95); color: var(--primary-teal); font-weight: 700;
-  text-transform: uppercase; font-size: 0.78rem; letter-spacing: 0.05em;
-}
-.type-table td code { font-family: var(--font-mono); color: var(--secondary-amber); font-weight: 700; }
-
+/* Footer & Controls */
 .bottom-bar {
-  display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem;
-  background: rgba(9, 13, 22, 0.8); backdrop-filter: blur(12px); border-top: 1px solid var(--bg-card-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  background: rgba(9, 13, 22, 0.92);
+  backdrop-filter: blur(12px);
+  height: 55px;
+  z-index: 90;
 }
-.btn-ctrl {
-  background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-main); padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
+
+.slide-counter {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.nav-controls {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.btn-nav {
+  background: var(--bg-card);
+  border: 1px solid var(--bg-card-border);
+  color: var(--text-main);
+  padding: 6px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.btn-nav:hover {
+  background: var(--primary-teal);
+  color: #000;
+}
+
+/* ==========================================================================
+   Print Mode & Crisp Vector PDF Export (Winner Component from fullstack)
+   ========================================================================== */
+
+.print-controls-overlay {
+  display: none;
+  position: fixed;
+  top: 15px;
+  right: 25px;
+  z-index: 10000;
+  background: rgba(15, 23, 42, 0.94);
+  border: 1px solid var(--primary-teal);
+  backdrop-filter: blur(12px);
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.88rem;
+  color: var(--text-main);
+}
+
+body.print-mode .print-controls-overlay {
+  display: flex;
+}
+
+body.print-mode {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+  height: auto !important;
+  background-color: var(--bg-dark) !important;
+}
+
+body.print-mode .bg-mesh,
+body.print-mode .progress-container,
+body.print-mode .top-bar,
+body.print-mode .bottom-bar {
+  display: none !important;
+}
+
+body.print-mode .presentation-container {
+  height: auto !important;
+  min-height: auto !important;
+  display: block !important;
+  position: static !important;
+}
+
+body.print-mode .slide-viewport {
+  height: auto !important;
+  min-height: auto !important;
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+}
+
+body.print-mode .slide {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  width: 100% !important;
+  max-width: 1150px !important;
+  height: 100vh !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  margin: 0 auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  transition: none !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  padding: 3rem 2.5rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: var(--bg-card) !important;
+  border: 1px solid var(--bg-card-border) !important;
+  box-shadow: none !important;
+}
+
+body.print-mode *,
+body.print-mode .card,
+body.print-mode .teams-code-box,
+body.print-mode .matrix-table,
+body.print-mode .slide-header,
+body.print-mode .focused-target {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+body.print-mode .card {
+  background: var(--bg-surface) !important;
+  border: 1px solid var(--bg-card-border) !important;
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+
+  html, body {
+    overflow: visible !important;
+    height: auto !important;
+    background-color: var(--bg-dark) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .bg-mesh,
+  .progress-container,
+  .top-bar,
+  .bottom-bar,
+  .print-controls-overlay {
+    display: none !important;
+  }
+
+  .presentation-container {
+    height: auto !important;
+    min-height: auto !important;
+    display: block !important;
+    position: static !important;
+  }
+
+  .slide-viewport {
+    height: auto !important;
+    min-height: auto !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  .slide {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+    min-height: 100vh !important;
+    max-height: none !important;
+    margin: 0 auto !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    transition: none !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    padding: 2.5rem !important;
+    filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: var(--bg-card) !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  * {
+    filter: none !important;
+    -webkit-filter: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+    -webkit-font-smoothing: antialiased !important;
+  }
+}
+
+/* ==========================================================================
+   Black Screen Overlay & Shortcuts Modal (2026.2 Master Engine)
+   ========================================================================== */
+
+/* Black Screen Overlay (Period Key) */
+.black-screen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #000000;
+  z-index: 9999;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  pointer-events: auto;
+}
+
+.black-screen-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Shortcuts Modal Container */
+.shortcuts-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(9, 13, 22, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  z-index: 9990;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.shortcuts-modal-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.shortcuts-modal {
+  background: #0f172a;
+  border: 1px solid var(--primary-teal);
+  border-radius: 18px;
+  width: 90%;
+  max-width: 620px;
+  padding: 28px 32px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85), 0 0 30px var(--primary-teal-glow);
+  position: relative;
+  color: var(--text-main);
+  transform: scale(0.95);
+  transition: transform 0.3s ease;
+}
+
+.shortcuts-modal-overlay.active .shortcuts-modal {
+  transform: scale(1);
+}
+
+.shortcuts-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding-bottom: 14px;
+}
+
+.shortcuts-modal-header h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shortcuts-modal-close {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--text-muted);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   transition: all 0.2s ease;
 }
-.btn-ctrl:hover { background: var(--primary-teal); color: #000; border-color: var(--primary-teal); }
-.slide-counter { font-family: var(--font-mono); color: var(--text-muted); font-size: 0.9rem; }
-  
+
+.shortcuts-modal-close:hover {
+  background: rgba(239, 68, 68, 0.2);
+  color: #f87171;
+  border-color: #ef4444;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts-table td {
+  padding: 10px 8px;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.shortcuts-table tr:last-child td {
+  border-bottom: none;
+}
+
+.shortcuts-table td.shortcut-desc {
+  color: var(--text-main);
+  font-weight: 500;
+}
+
+.shortcuts-table td.shortcut-keys {
+  text-align: right;
+  white-space: nowrap;
+}
+
+kbd {
+  display: inline-block;
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.5);
+  margin-left: 4px;
+}
+
+/* ==========================================================================
+   Light Theme System (High-Contrast for Sunlit Classrooms)
+   ========================================================================== */
+[data-theme="light"],
+html.light-theme,
+body.light-theme {
+  --bg-dark: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-card: #FFFFFF;
+  --bg-card-border: #CBD5E1;
+  --bg-card-hover: #F1F5F9;
+
+  --primary-teal: #0284C7;
+  --primary-teal-glow: rgba(2, 132, 199, 0.2);
+  --secondary-amber: #D97706;
+  --secondary-emerald: #059669;
+  --accent-purple: #7C3AED;
+  --danger-red: #DC2626;
+
+  --text-main: #0F172A;
+  --text-muted: #334155;
+  --text-dim: #475569;
+}
+
+[data-theme="light"] html,
+[data-theme="light"] body,
+html.light-theme,
+body.light-theme {
+  background-color: #F1F5F9;
+  color: #0F172A;
+}
+
+[data-theme="light"] h1, [data-theme="light"] h2, [data-theme="light"] h3, [data-theme="light"] h4, [data-theme="light"] h5, [data-theme="light"] h6,
+html.light-theme h1, html.light-theme h2, html.light-theme h3, html.light-theme h4, html.light-theme h5, html.light-theme h6,
+body.light-theme h1, body.light-theme h2, body.light-theme h3, body.light-theme h4, body.light-theme h5, body.light-theme h6 {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .bg-mesh,
+html.light-theme .bg-mesh,
+body.light-theme .bg-mesh {
+  background: 
+    radial-gradient(circle at 15% 20%, rgba(2, 132, 199, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(124, 58, 237, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, rgba(5, 150, 105, 0.08) 0%, transparent 60%);
+}
+
+[data-theme="light"] .top-bar,
+html.light-theme .top-bar,
+body.light-theme .top-bar {
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid #CBD5E1;
+  color: #334155;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .bottom-bar,
+html.light-theme .bottom-bar,
+body.light-theme .bottom-bar {
+  background: rgba(255, 255, 255, 0.96);
+  border-top: 1px solid #CBD5E1;
+  color: #334155;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .btn-ctrl,
+html.light-theme .btn-ctrl,
+body.light-theme .btn-ctrl {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+[data-theme="light"] .btn-ctrl:hover,
+html.light-theme .btn-ctrl:hover,
+body.light-theme .btn-ctrl:hover {
+  background: #F1F5F9;
+  border-color: #0284C7;
+  color: #0284C7;
+}
+
+[data-theme="light"] .slide,
+html.light-theme .slide,
+body.light-theme .slide {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.12);
+  color: #0F172A;
+}
+
+[data-theme="light"] .card,
+html.light-theme .card,
+body.light-theme .card {
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  color: #0F172A;
+}
+
+[data-theme="light"] .card.highlight,
+html.light-theme .card.highlight,
+body.light-theme .card.highlight {
+  background: rgba(2, 132, 199, 0.06);
+  border: 1px solid rgba(2, 132, 199, 0.3);
+}
+
+[data-theme="light"] .code-container,
+html.light-theme .code-container,
+body.light-theme .code-container {
+  background-color: #F8FAFC;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+[data-theme="light"] .code-header,
+html.light-theme .code-header,
+body.light-theme .code-header {
+  background: #E2E8F0;
+  color: #334155;
+  border-bottom: 1px solid #CBD5E1;
+  font-weight: 600;
+}
+
+[data-theme="light"] pre.code-block,
+html.light-theme pre.code-block,
+body.light-theme pre.code-block {
+  background-color: #F8FAFC;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] pre.code-block code,
+html.light-theme pre.code-block code,
+body.light-theme pre.code-block code {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .shortcuts-modal,
+html.light-theme .shortcuts-modal,
+body.light-theme .shortcuts-modal {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .shortcuts-table td.shortcut-desc,
+html.light-theme .shortcuts-table td.shortcut-desc,
+body.light-theme .shortcuts-table td.shortcut-desc {
+  color: #334155;
+}
+
+[data-theme="light"] kbd,
+html.light-theme kbd,
+body.light-theme kbd {
+  background: #E2E8F0;
+  border: 1px solid #CBD5E1;
+  color: #0F172A;
+  box-shadow: 0 2px 0 #CBD5E1;
+}
+
+[data-theme="light"] .memory-box,
+html.light-theme .memory-box,
+body.light-theme .memory-box,
+[data-theme="light"] .memory-standalone-box,
+html.light-theme .memory-standalone-box,
+body.light-theme .memory-standalone-box {
+  background: #F1F5F9 !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .memory-box *,
+html.light-theme .memory-box *,
+body.light-theme .memory-box *,
+[data-theme="light"] .memory-standalone-box *,
+html.light-theme .memory-standalone-box *,
+body.light-theme .memory-standalone-box * {
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .struct-memory-wrapper,
+html.light-theme .struct-memory-wrapper,
+body.light-theme .struct-memory-wrapper {
+  background: #FFFFFF !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Light Theme Prezi Zoom Focused Block Styling */
+[data-theme="light"] .slide.zoom-mode .focused-target,
+html.light-theme .slide.zoom-mode .focused-target,
+body.light-theme .slide.zoom-mode .focused-target {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 40px rgba(2, 132, 199, 0.25), 0 20px 40px rgba(15, 23, 42, 0.15) !important;
+}
+
+[data-theme="light"] .slide.zoom-mode .focused-target *,
+html.light-theme .slide.zoom-mode .focused-target *,
+body.light-theme .slide.zoom-mode .focused-target * {
+  color: #0F172A !important;
+}
+
+/* ==========================================================================
+   Light Theme Print Mode & PDF Export System (Vibrant Color Palette)
+   ========================================================================== */
+[data-theme="light"] body.print-mode,
+html.light-theme body.print-mode,
+body.light-theme.print-mode {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+[data-theme="light"] body.print-mode .slide,
+html.light-theme body.print-mode .slide,
+body.light-theme.print-mode .slide {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] body.print-mode .card,
+html.light-theme body.print-mode .card,
+body.light-theme.print-mode .card {
+  background: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] body.print-mode .card.highlight,
+html.light-theme body.print-mode .card.highlight,
+body.light-theme.print-mode .card.highlight {
+  background: rgba(2, 132, 199, 0.06) !important;
+  border: 1px solid rgba(2, 132, 199, 0.3) !important;
+}
+
+[data-theme="light"] body.print-mode pre.code-block,
+html.light-theme body.print-mode pre.code-block,
+body.light-theme.print-mode pre.code-block {
+  background-color: #F8FAFC !important;
+  border: 1px solid #E2E8F0 !important;
+  color: #0F172A !important;
+}
+
+@media print {
+  *, *::before, *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  [data-theme="light"] body,
+  html.light-theme body,
+  body.light-theme {
+    background-color: #F1F5F9 !important;
+    color: #0F172A !important;
+  }
+
+  [data-theme="light"] .slide,
+  html.light-theme .slide,
+  body.light-theme .slide {
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: none !important;
+  }
+
+  [data-theme="light"] .card,
+  html.light-theme .card,
+  body.light-theme .card {
+    background: #F8FAFC !important;
+    border: 1px solid #E2E8F0 !important;
+    color: #0F172A !important;
+  }
+
+  [data-theme="light"] .card.highlight,
+  html.light-theme .card.highlight,
+  body.light-theme .card.highlight {
+    background: rgba(2, 132, 199, 0.06) !important;
+    border: 1px solid rgba(2, 132, 199, 0.3) !important;
+  }
+}
+
+
+
+
+
+
 /* Prezi Spotlight & Sub-Step Focus - Maximum Z-Index Stacking Level */
 .slide.zoom-mode {
   overflow: visible !important;
@@ -192,7 +1146,107 @@ pre.code-block {
   z-index: 1 !important;
 }
 
-</style>
+
+
+  :root {
+    --primary-teal: #0EA5E9;      /* Cyan Accent */
+    --primary-teal-glow: rgba(14, 165, 233, 0.45);
+    --secondary-amber: #F59E0B;   /* Amber Highlight */
+    --secondary-emerald: #10B981; /* Emerald Accent */
+    --accent-purple: #8B5CF6;     /* Violet Accent */
+    --danger-red: #EF4444;        /* Red Accent */
+  }
+
+  .top-bar .institution-tag { color: var(--primary-teal); }
+  .top-bar .badge-delivery {
+    background: rgba(14, 165, 233, 0.15);
+    color: var(--primary-teal);
+    border: 1px solid rgba(14, 165, 233, 0.3);
+  }
+
+  .code-container {
+    background-color: #090d16;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 0.8rem 0;
+  }
+  .code-header {
+    background: #111827;
+    padding: 6px 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  pre.code-block {
+    background-color: #090d16;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: #e2e8f0;
+  }
+
+  .sprint-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.8rem;
+  }
+  .badge-lec { background: rgba(14, 165, 233, 0.2); color: #38bdf8; border: 1px solid #0ea5e9; }
+  .badge-demo { background: rgba(16, 185, 129, 0.2); color: #34d399; border: 1px solid #10b981; }
+  .badge-practice { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid #f59e0b; }
+  .badge-antipattern { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid #ef4444; }
+
+  .type-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .type-table th, .type-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
+  }
+  .type-table th {
+    background: rgba(30, 41, 59, 0.95);
+    color: var(--primary-teal);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  .type-table td code {
+    font-family: var(--font-mono);
+    color: var(--secondary-amber);
+    font-weight: 700;
+  }
+
+  /* Prezi Spotlight Z-Index Fix */
+  .slide.zoom-mode { overflow: visible !important; z-index: 1000 !important; }
+  .slide.zoom-mode .grid-2, .slide.zoom-mode .grid-3 { overflow: visible !important; z-index: 1000 !important; }
+  .slide.zoom-mode .focused-target {
+    position: relative !important;
+    z-index: 99999 !important;
+    border-color: var(--primary-teal) !important;
+    box-shadow: 0 0 60px var(--primary-teal-glow), 0 30px 80px rgba(0, 0, 0, 0.85) !important;
+    background: #0f172a !important;
+  }
+  </style>
 </head>
 <body>
 
@@ -241,7 +1295,7 @@ pre.code-block {
         </div>
       </section>
 
-      <!-- SLIDE 2: Estrutura da Aula em 2 Momentos -->
+      <!-- SLIDE 2: Roteiro 2 Momentos -->
       <section class="slide" id="slide-2">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Roteiro do Encontro</span>
@@ -276,7 +1330,7 @@ pre.code-block {
         </div>
       </section>
 
-      <!-- MOMENTO 1 -->
+      <!-- SLIDE 3: Momento 1 Visao Geral -->
       <section class="slide" id="slide-3">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Momento 1 — Visão Geral</span>
@@ -296,142 +1350,232 @@ pre.code-block {
           <div class="card">
             <h3>Objetivo Pedagógico</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-              Toda decisão de Game Design exige uma estrutura de dados e um algoritmo correspondente no motor.
+              Cada um dos 6 clássicos de arcade será desconstruído individualmente, confrontando o design de jogo à sua arquitetura de código.
             </p>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 4: Tabela de Mapeamento Game Design -> Codigo -->
+      <!-- ========================================================================= -->
+      <!-- SLIDES INDIVIDUAIS DE DESCONSTRUÇÃO DE JOGOS (SLIDES 4 A 9)               -->
+      <!-- ========================================================================= -->
+
+      <!-- SLIDE 4: Pong -->
       <section class="slide" id="slide-4">
         <div class="slide-header">
-          <span class="sprint-badge badge-lec">Tópico 1.1 — Especificações</span>
-          <h2>Mapeamento: Intenção de Design ➔ Objetivo de Programação</h2>
-          <div class="subtitle">Matriz de desconstrução técnica dos clássicos do arcade</div>
+          <span class="sprint-badge badge-lec">Desconstrução 1/6 — Arcade Classic</span>
+          <h2>Pong (1972): Rebatimento Angular &amp; Colisão 2D</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
         </div>
-        <table class="type-table">
-          <thead>
-            <tr>
-              <th>Jogo Arcade</th>
-              <th>Elemento / Intenção de Game Design</th>
-              <th>Estrutura de Dados Requerida</th>
-              <th>Algoritmo / Objetivo de Programação</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><code>Pong</code></td>
-              <td>Rebatimento dinâmico por ponto de impacto.</td>
-              <td>Vetores 2D (<code>Posição</code>, <code>Velocidade</code>)</td>
-              <td>Reflexão vetorial (<math display="inline"><mrow><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&apos;</mo><mo>=</mo><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&minus;</mo><mn>2</mn><mo>(</mo><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>&middot;</mo><mover><mi>n</mi><mo>&circ;</mo></mover><mo>)</mo><mover><mi>n</mi><mo>&circ;</mo></mover></mrow></math>) &amp; AABB.</td>
-            </tr>
-            <tr>
-              <td><code>Breakout</code></td>
-              <td>Matriz de tijolos destrutíveis e ângulos.</td>
-              <td>Matriz 2D de Inteiros/Enums</td>
-              <td>Varredura de colisão em grid e desativação em O(1).</td>
-            </tr>
-            <tr>
-              <td><code>Snake</code></td>
-              <td>Corpo segue a cabeça sem deformar.</td>
-              <td>Fila Dinâmica (<code>Queue&lt;Vector2&gt;</code>)</td>
-              <td>Inserção de nova cabeça (`Enqueue`) e remoção da cauda (`Dequeue`).</td>
-            </tr>
-            <tr>
-              <td><code>Space Invaders</code></td>
-              <td>Disparo massivo de projéteis e barricadas.</td>
-              <td>Pool de Objetos (<code>Object Pooling</code>)</td>
-              <td>Reuso de memória para evitar Garbage Collector em tempo de jogo.</td>
-            </tr>
-            <tr>
-              <td><code>Pac-Man</code></td>
-              <td>Comportamento individualizado de 4 fantasmas.</td>
-              <td>Máquina de Estados (<code>FSM</code>)</td>
-              <td>Algoritmo de IA por grafos (Chase, Scatter, Frightened).</td>
-            </tr>
-            <tr>
-              <td><code>Asteroids</code></td>
-              <td>Movimento no vácuo espacial e bordas infinitas.</td>
-              <td>Vetores de Gravidade &amp; Torque</td>
-              <td>Inércia rotacional e mecânica de *Screen Wrapping* modulo `%`.</td>
-            </tr>
-          </tbody>
-        </table>
-      </section>
 
-      <!-- SLIDE 5: Estudo de Caso Pong & Breakout -->
-      <section class="slide" id="slide-5">
-        <div class="slide-header">
-          <span class="sprint-badge badge-demo">Tópico 1.1 — Estudo de Caso</span>
-          <h2>Estudo de Caso: Desconstruindo Pong &amp; Breakout</h2>
-          <div class="subtitle">Decompondo vetores de velocidade e reflexão angular</div>
-        </div>
         <div class="grid-2">
-          <div>
-            <div class="code-container">
-              <div class="code-header"><span>PongCollision.js</span></div>
-              <pre class="code-block"><code>function resolverColisaoPaleta(bola, paleta) {
-    let pontoImpacto = (bola.y - (paleta.y + paleta.altura / 2)) / (paleta.altura / 2);
-    let anguloRadianos = pontoImpacto * (Math.PI / 4); // Max 45 graus
-
-    let dirX = (bola.x < canvas.width / 2) ? 1 : -1;
-    bola.vx = dirX * bola.velocidadeBase * Math.cos(anguloRadianos);
-    bola.vy = bola.velocidadeBase * Math.sin(anguloRadianos);
-}</code></pre>
-            </div>
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <line x1="225" y1="0" x2="225" y2="280" stroke="#334155" stroke-width="4" stroke-dasharray="10 10"/>
+              <text x="180" y="45" fill="#0ea5e9" font-family="monospace" font-size="32" font-weight="bold">3</text>
+              <text x="245" y="45" fill="#10b981" font-family="monospace" font-size="32" font-weight="bold">2</text>
+              <rect x="20" y="100" width="12" height="70" rx="4" fill="#0ea5e9"/>
+              <rect x="418" y="130" width="12" height="70" rx="4" fill="#10b981"/>
+              <rect x="398" y="155" width="14" height="14" rx="3" fill="#f59e0b"/>
+              <line x1="398" y1="162" x2="310" y2="115" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4 4"/>
+              <text x="290" y="105" fill="#f59e0b" font-family="monospace" font-size="13">θ = 35°</text>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Pong simulando vetor de velocidade e ângulo de rebatedura.</div>
           </div>
+
           <div class="card highlight">
-            <h3>Análise de Engenharia</h3>
-            <ul style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6; margin-left: 1.2rem;">
-              <li>O ângulo de rebatedura é uma função do ponto de impacto relativo na paleta.</li>
-              <li>Substitui a física rígida por uma dinâmica divertida (*Game Feel* de arcade).</li>
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> Criar um duelo contínuo de tênis de mesa onde o ponto de impacto na paleta determina a direção da bola.</li>
+              <li><strong>Estrutura de Dados:</strong> Vetores 2D (<math display="inline"><mrow><mover><mi>p</mi><mo>&rarr;</mo></mover><mo>=</mo><mo>(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>)</mo></mrow></math>, <math display="inline"><mrow><mover><mi>v</mi><mo>&rarr;</mo></mover><mo>=</mo><mo>(</mo><msub><mi>v</mi><mi>x</mi></msub><mo>,</mo><msub><mi>v</mi><mi>y</mi></msub><mo>)</mo></mrow></math>).</li>
+              <li><strong>Algoritmo de Programação:</strong> Colisão AABB (*Axis-Aligned Bounding Box*) e Reflexão Vetorial Angular baseada na distância ao centro da paleta.</li>
             </ul>
           </div>
         </div>
       </section>
 
-      <!-- SLIDE 6: Desafio Retro-Gamer em Sala -->
-      <section class="slide" id="slide-6">
+      <!-- SLIDE 5: Breakout -->
+      <section class="slide" id="slide-5">
         <div class="slide-header">
-          <span class="sprint-badge badge-practice">Tópico 1.2 — Exercício Interativo</span>
-          <h2>O Desafio Retro-Gamer: Formulando Requisitos</h2>
-          <div class="subtitle">Engajando a turma a propor soluções de código para problemas de design</div>
+          <span class="sprint-badge badge-lec">Desconstrução 2/6 — Arcade Classic</span>
+          <h2>Breakout (1976): Matriz de Tijolos &amp; Desativação O(1)</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
         </div>
-        <table class="type-table">
-          <thead>
-            <tr>
-              <th>Pergunta de Game Design</th>
-              <th>Desafio Técnico Exposto</th>
-              <th>Abordagem de Engenharia Certa</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>"Como garantir que o tiro não atravesse o tijolo fino?"</td>
-              <td>*Tunneling* por velocidade alta vs colisão discreta.</td>
-              <td>Raycasting 2D ou Sub-stepping no Game Loop.</td>
-            </tr>
-            <tr>
-              <td>"Como fazer o Pac-Man fazer curvas perfeitas nos corredores?"</td>
-              <td>Alinhamento imperfeito do sprite com os tiles do mapa.</td>
-              <td>Tile-Snapping &amp; Buffer de Entrada de Direção.</td>
-            </tr>
-            <tr>
-              <td>"Como simular destruição parcial das barricadas em Space Invaders?"</td>
-              <td>Textura que sofre dano localizado em pixel/quadrado.</td>
-              <td>Bitmaps de Colisão ou Grids Mínimos de Tijolos.</td>
-            </tr>
-          </tbody>
-        </table>
+
+        <div class="grid-2">
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <rect x="20" y="25" width="60" height="16" fill="#ef4444" rx="3"/><rect x="85" y="25" width="60" height="16" fill="#ef4444" rx="3"/><rect x="150" y="25" width="60" height="16" fill="#ef4444" rx="3"/><rect x="215" y="25" width="60" height="16" fill="#ef4444" rx="3"/><rect x="280" y="25" width="60" height="16" fill="#ef4444" rx="3"/><rect x="345" y="25" width="60" height="16" fill="#ef4444" rx="3"/>
+              <rect x="20" y="46" width="60" height="16" fill="#f59e0b" rx="3"/><rect x="85" y="46" width="60" height="16" fill="#f59e0b" rx="3"/><rect x="150" y="46" width="60" height="16" opacity="0.15" fill="#f59e0b" rx="3"/><rect x="215" y="46" width="60" height="16" fill="#f59e0b" rx="3"/><rect x="280" y="46" width="60" height="16" fill="#f59e0b" rx="3"/><rect x="345" y="46" width="60" height="16" fill="#f59e0b" rx="3"/>
+              <rect x="20" y="67" width="60" height="16" fill="#10b981" rx="3"/><rect x="85" y="67" width="60" height="16" fill="#10b981" rx="3"/><rect x="150" y="67" width="60" height="16" opacity="0.15" fill="#10b981" rx="3"/><rect x="215" y="67" width="60" height="16" fill="#10b981" rx="3"/><rect x="280" y="67" width="60" height="16" fill="#10b981" rx="3"/><rect x="345" y="67" width="60" height="16" fill="#10b981" rx="3"/>
+              <rect x="180" y="240" width="90" height="14" rx="4" fill="#0ea5e9"/>
+              <circle cx="170" cy="80" r="9" fill="#ffffff"/>
+              <line x1="170" y1="80" x2="210" y2="150" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="4 4"/>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Breakout com grade de tijolos e destruição em tempo real.</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> Recompensa visual imediata ao destruir blocos em uma barreira multicamadas com aceleração gradual.</li>
+              <li><strong>Estrutura de Dados:</strong> Matriz 2D de Inteiros/Enums (`int[,] gridTijolos`).</li>
+              <li><strong>Algoritmo de Programação:</strong> Varredura de colisão por Mapeamento de Índice $O(1)$ ($	ext{col} = \lfloor x / W floor, 	ext{lin} = \lfloor y / H floor$) e inversão do vetor velocidade.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
-      <!-- MOMENTO 2 -->
+      <!-- SLIDE 6: Snake -->
+      <section class="slide" id="slide-6">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Desconstrução 3/6 — Arcade Classic</span>
+          <h2>Snake (1976): Grids Discretos &amp; Fila Dinâmica (Queue)</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
+        </div>
+
+        <div class="grid-2">
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <path d="M 0,40 H 450 M 0,80 H 450 M 0,120 H 450 M 0,160 H 450 M 0,200 H 450 M 0,240 H 450" stroke="#1e293b" stroke-width="1"/>
+              <path d="M 50,0 V 280 M 100,0 V 280 M 150,0 V 280 M 200,0 V 280 M 250,0 V 280 M 300,0 V 280 M 350,0 V 280 M 400,0 V 280" stroke="#1e293b" stroke-width="1"/>
+              <rect x="102" y="122" width="36" height="36" rx="6" fill="#059669"/>
+              <rect x="152" y="122" width="36" height="36" rx="6" fill="#059669"/>
+              <rect x="202" y="122" width="36" height="36" rx="6" fill="#10b981"/>
+              <rect x="202" y="82" width="36" height="36" rx="6" fill="#10b981"/>
+              <rect x="252" y="82" width="36" height="36" rx="6" fill="#34d399"/>
+              <rect x="302" y="82" width="36" height="36" rx="8" fill="#6ee7b7"/>
+              <circle cx="370" cy="100" r="14" fill="#ef4444"/>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Snake operando sobre uma grade discreta 2D.</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> O corpo da serpente cresce a cada fruta ingerida, transformando o próprio corpo do jogador em um obstáculo de mapa.</li>
+              <li><strong>Estrutura de Dados:</strong> Fila Dinâmica First-In, First-Out (`Queue<Vector2>`).</li>
+              <li><strong>Algoritmo de Programação:</strong> Adicionar nova posição de cabeça (`Enqueue`) e remover a cauda (`Dequeue`), mantendo tempo discreto por *ticks*.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: Space Invaders -->
       <section class="slide" id="slide-7">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Desconstrução 4/6 — Arcade Classic</span>
+          <h2>Space Invaders (1978): Hordas &amp; Object Pooling</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
+        </div>
+
+        <div class="grid-2">
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <g fill="#10b981">
+                <rect x="50" y="30" width="30" height="20" rx="3"/><rect x="100" y="30" width="30" height="20" rx="3"/><rect x="150" y="30" width="30" height="20" rx="3"/><rect x="200" y="30" width="30" height="20" rx="3"/><rect x="250" y="30" width="30" height="20" rx="3"/><rect x="300" y="30" width="30" height="20" rx="3"/>
+                <rect x="50" y="60" width="30" height="20" rx="3"/><rect x="100" y="60" width="30" height="20" rx="3"/><rect x="150" y="60" width="30" height="20" rx="3"/><rect x="200" y="60" width="30" height="20" rx="3"/><rect x="250" y="60" width="30" height="20" rx="3"/><rect x="300" y="60" width="30" height="20" rx="3"/>
+              </g>
+              <rect x="70" y="170" width="50" height="30" fill="#0ea5e9" rx="4"/>
+              <rect x="200" y="170" width="50" height="30" fill="#0ea5e9" rx="4"/>
+              <rect x="330" y="170" width="50" height="30" fill="#0ea5e9" rx="4"/>
+              <path d="M 215 250 L 235 250 L 235 235 L 228 235 L 228 225 L 222 225 L 222 235 L 215 235 Z" fill="#38bdf8"/>
+              <line x1="225" y1="225" x2="225" y2="85" stroke="#f59e0b" stroke-width="4"/>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Space Invaders com horda de invasores e feixe de laser.</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> Tensão crescente conforme a horda alienígena desce pelo mapa e acelera à medida que é reduzida.</li>
+              <li><strong>Estrutura de Dados:</strong> Pool de Objetos Reutilizáveis (`Object Pool Pattern`).</li>
+              <li><strong>Algoritmo de Programação:</strong> Reuso pré-alocado de projéteis para evitar alocações constantes de memória e interrupções do *Garbage Collector*.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: Pac-Man -->
+      <section class="slide" id="slide-8">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Desconstrução 5/6 — Arcade Classic</span>
+          <h2>Pac-Man (1980): Grafos de Corredor &amp; FSM de Fantasmas</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
+        </div>
+
+        <div class="grid-2">
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <rect x="20" y="20" width="410" height="240" fill="none" stroke="#2563eb" stroke-width="6" rx="12"/>
+              <rect x="70" y="70" width="100" height="50" fill="none" stroke="#2563eb" stroke-width="6" rx="6"/>
+              <rect x="280" y="70" width="100" height="50" fill="none" stroke="#2563eb" stroke-width="6" rx="6"/>
+              <circle cx="200" cy="160" r="4" fill="#fbbf24"/><circle cx="230" cy="160" r="4" fill="#fbbf24"/><circle cx="260" cy="160" r="4" fill="#fbbf24"/><circle cx="290" cy="160" r="4" fill="#fbbf24"/>
+              <path d="M 150 160 L 170 145 A 20 20 0 1 1 170 175 Z" fill="#facc15"/>
+              <path d="M 330 160 A 16 16 0 0 1 362 160 L 362 175 L 354 168 L 346 175 L 338 168 L 330 175 Z" fill="#ef4444"/>
+              <text x="300" y="130" fill="#ef4444" font-family="sans-serif" font-size="12" font-weight="bold">IA FSM: Chase</text>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Pac-Man com labirinto e IA de Fantasma em estado Chase.</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> Quatro personalidades distintas de IA de perseguidores que cercam o jogador em um labirinto fechado.</li>
+              <li><strong>Estrutura de Dados:</strong> Máquina de Estados Finitos (`FSM`) e Tilemap em Grafo.</li>
+              <li><strong>Algoritmo de Programação:</strong> Alternância de estados (`Chase`, `Scatter`, `Frightened`) com mira de alvos em interseções de tile.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: Asteroids -->
+      <section class="slide" id="slide-9">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Desconstrução 6/6 — Arcade Classic</span>
+          <h2>Asteroids (1979): Inércia Rotacional &amp; Screen Wrapping</h2>
+          <div class="subtitle">Análise visual in-play e objetivos de engenharia</div>
+        </div>
+
+        <div class="grid-2">
+          <div style="text-align: center;">
+            <svg width="460" height="290" viewBox="0 0 450 280" style="background:#030712; border:2px solid #0ea5e9; border-radius:10px; box-shadow:0 10px 25px rgba(0,0,0,0.6);">
+              <path d="M 10 140 H 440" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+              <path d="M 225 10 V 270" stroke="#334155" stroke-width="1" stroke-dasharray="4 4"/>
+              <g transform="translate(225, 140) rotate(-30)">
+                <polygon points="0,-18 12,14 -12,14" fill="none" stroke="#ffffff" stroke-width="2.5"/>
+                <polygon points="-6,14 0,24 6,14" fill="#f59e0b"/>
+              </g>
+              <polygon points="80,50 110,40 130,70 100,100 60,80" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <polygon points="340,180 380,160 400,200 370,230 330,210" fill="none" stroke="#94a3b8" stroke-width="2"/>
+              <text x="20" y="35" fill="#38bdf8" font-family="monospace" font-size="13">x = (x + W) % W</text>
+            </svg>
+            <div style="font-size:0.8rem; color:var(--text-dim); margin-top:6px;">Figura: Captura in-play do Asteroids com nave vetorial e travessia de bordas infinitas.</div>
+          </div>
+
+          <div class="card highlight">
+            <h3>Intenção de Design ➔ Objetivos de Código</h3>
+            <ul style="font-size: 0.86rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
+              <li><strong>Intenção de Design:</strong> Sensação tátil de pilotagem no vácuo espacial com aceleração por empuxo e tela sem limites.</li>
+              <li><strong>Estrutura de Dados:</strong> Vetores 2D de Impulso e Ângulo de Torque.</li>
+              <li><strong>Algoritmo de Programação:</strong> Acúmulo de aceleração escalar, desaceleração por atrito espacial e teletransporte de borda (*Screen Wrapping* modulo `%`).</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================================= -->
+      <!-- MOMENTO 2: OS PILARES DA ENGINE 2D (LOOP, RENDER & GAMEPAD API)          -->
+      <!-- ========================================================================= -->
+
+      <!-- SLIDE 10: Momento 2 Overview -->
+      <section class="slide" id="slide-10">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Momento 2 — Visão Geral</span>
           <h2>Os Pilares da Engine 2D: Loop, Render &amp; Joysticks</h2>
           <div class="subtitle">A arquitetura técnica de suporte para execução de jogos em HTML5 / Canvas</div>
         </div>
+
         <div class="grid-2">
           <div class="card highlight">
             <h3>Os 3 Subsistemas da Engine 2D</h3>
@@ -441,6 +1585,7 @@ pre.code-block {
               <li><strong>Subsistema de Entradas:</strong> Teclado, Mouse e <strong>HTML5 Gamepad API</strong> (Controle GameSir Cyclone 2 sob Linux).</li>
             </ol>
           </div>
+
           <div class="card">
             <h3>Hardware Demo</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
@@ -450,13 +1595,14 @@ pre.code-block {
         </div>
       </section>
 
-      <!-- SLIDE 8: Topico 2.1A - Sintaxe Game Loop & Render Pipeline -->
-      <section class="slide" id="slide-8">
+      <!-- SLIDE 11: Topico 2.1A - Sintaxe Game Loop & Render Pipeline -->
+      <section class="slide" id="slide-11">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 2.1A — Arquitetura</span>
           <h2>Pipeline de Renderização &amp; Game Loop 2D em HTML5</h2>
           <div class="subtitle">Sincronização com a taxa de atualização da tela via `requestAnimationFrame`</div>
         </div>
+
         <table class="type-table">
           <thead>
             <tr>
@@ -495,13 +1641,14 @@ pre.code-block {
         </table>
       </section>
 
-      <!-- SLIDE 9: Topico 2.1B - Exemplo Game Loop HTML5 Canvas -->
-      <section class="slide" id="slide-9">
+      <!-- SLIDE 12: Topico 2.1B - Exemplo Game Loop HTML5 Canvas -->
+      <section class="slide" id="slide-12">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 2.1B — Exemplo Prático</span>
           <h2>Estrutura do Game Loop 2D em JavaScript Clean</h2>
           <div class="subtitle">Pipeline de Update e Render com cálculo de Delta Time</div>
         </div>
+
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -527,6 +1674,7 @@ function render() {
 requestAnimationFrame(gameLoop);</code></pre>
             </div>
           </div>
+
           <div class="card highlight">
             <h3>Vantagem do Delta Time (<math display="inline"><mrow><mo>&Delta;</mo><mi>t</mi></mrow></math>)</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -536,13 +1684,14 @@ requestAnimationFrame(gameLoop);</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 10: Topico 2.2A - Sintaxe HTML5 Gamepad API -->
-      <section class="slide" id="slide-10">
+      <!-- SLIDE 13: Topico 2.2A - Sintaxe HTML5 Gamepad API -->
+      <section class="slide" id="slide-13">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 2.2A — Especificações</span>
           <h2>Subsistema de Entradas: HTML5 Gamepad API</h2>
           <div class="subtitle">Acessando Joysticks e Gamepads nativamente no navegador (Linux / Web)</div>
         </div>
+
         <div class="grid-2">
           <div>
             <h3>Como Funciona a Gamepad API?</h3>
@@ -552,6 +1701,7 @@ requestAnimationFrame(gameLoop);</code></pre>
               <li><code>gamepad.buttons[]</code>: Array de objetos representando botões com estado <code>pressed</code> e valor numérico.</li>
             </ul>
           </div>
+
           <div class="card highlight">
             <h3>Eventos de Conexão Nativos</h3>
             <div class="code-container">
@@ -563,13 +1713,14 @@ requestAnimationFrame(gameLoop);</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 11: Topico 2.2B - Tabela Mapeamento GameSir Cyclone 2 -->
-      <section class="slide" id="slide-11">
+      <!-- SLIDE 14: Topico 2.2B - Tabela Mapeamento GameSir Cyclone 2 -->
+      <section class="slide" id="slide-14">
         <div class="slide-header">
           <span class="sprint-badge badge-lec">Tópico 2.2B — Hardware Specs</span>
           <h2>Mapeamento de Hardware: GameSir Cyclone 2 (Linux/Web)</h2>
           <div class="subtitle">Tabela de eixos e botões padronizados no Linux evdev / HTML5 Gamepad API</div>
         </div>
+
         <table class="type-table">
           <thead>
             <tr>
@@ -614,13 +1765,14 @@ requestAnimationFrame(gameLoop);</code></pre>
         </table>
       </section>
 
-      <!-- SLIDE 12: Topico 2.2C - Exemplo Polling Gamepad em JS -->
-      <section class="slide" id="slide-12">
+      <!-- SLIDE 15: Topico 2.2C - Exemplo Polling Gamepad em JS -->
+      <section class="slide" id="slide-15">
         <div class="slide-header">
           <span class="sprint-badge badge-demo">Tópico 2.2C — Exemplo Prático</span>
           <h2>Leitura do GameSir Cyclone 2 no Game Loop</h2>
           <div class="subtitle">Capturando eixos analógicos e botões com Deadzone defensiva</div>
         </div>
+
         <div class="grid-2">
           <div>
             <div class="code-container">
@@ -644,6 +1796,7 @@ requestAnimationFrame(gameLoop);</code></pre>
 }</code></pre>
             </div>
           </div>
+
           <div class="card highlight">
             <h3>Por que usar Deadzone?</h3>
             <p style="font-size: 0.85rem; color: var(--text-main); line-height: 1.6;">
@@ -653,13 +1806,14 @@ requestAnimationFrame(gameLoop);</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 13: Antipattern de Entrada -->
-      <section class="slide" id="slide-13">
+      <!-- SLIDE 16: Antipattern de Entrada -->
+      <section class="slide" id="slide-16">
         <div class="slide-header">
           <span class="sprint-badge badge-antipattern">⚠️ Antipattern de Entrada</span>
           <h2>O Antipattern do Event Listener de Teclado no Frame (`Event Spammers`)</h2>
           <div class="subtitle">Acumulando requisições repetitivas por frame em vez de usar Polling de Estado</div>
         </div>
+
         <div class="grid-2">
           <div>
             <h3>❌ Antipattern (Event Listener Interno)</h3>
@@ -672,6 +1826,7 @@ requestAnimationFrame(gameLoop);</code></pre>
 }</code></pre>
             </div>
           </div>
+
           <div class="card highlight">
             <h3>Solução de Engenharia</h3>
             <p style="font-size: 0.88rem; color: var(--text-main); line-height: 1.6;">
@@ -681,8 +1836,8 @@ requestAnimationFrame(gameLoop);</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 14: Resumo & Próximos Passos -->
-      <section class="slide" id="slide-14">
+      <!-- SLIDE 17: Resumo & Proximos Passos -->
+      <section class="slide" id="slide-17">
         <div style="text-align: center; max-width: 850px; margin: 0 auto;">
           <div style="color: var(--secondary-amber); font-size: 0.9rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 1rem;">
             Conclusão do Meet 03
@@ -704,11 +1859,9 @@ requestAnimationFrame(gameLoop);</code></pre>
 
     <footer class="bottom-bar">
       <button class="btn-ctrl" id="btn-prev">← Anterior</button>
-      
       <div class="progress-bar-container"><div class="progress-bar-fill"></div></div>
-      
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 14</span>
+        <span class="slide-counter">1 / 17</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
