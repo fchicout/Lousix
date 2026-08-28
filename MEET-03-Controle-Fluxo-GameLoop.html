@@ -1183,6 +1183,35 @@ body.light-theme.print-mode pre.code-block {
     font-weight: 700;
     color: var(--secondary-amber);
   }
+
+  .type-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 0.6rem;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .type-table th, .type-table td {
+    padding: 0.8rem 1rem;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.88rem;
+  }
+  .type-table th {
+    background: rgba(30, 41, 59, 0.95);
+    color: var(--primary-teal);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.05em;
+  }
+  .type-table td code {
+    font-family: var(--font-mono);
+    color: var(--secondary-amber);
+    font-weight: 700;
+  }
   </style>
 </head>
 <body>
@@ -1283,9 +1312,9 @@ body.light-theme.print-mode pre.code-block {
             <h3>Trilha de Aprendizado (5 Blocos)</h3>
             <ol style="font-size: 0.85rem; color: var(--text-main); line-height: 1.7; margin-left: 1.2rem;">
               <li><strong>Console I/O:</strong> Escrita, Leitura e Interpolação.</li>
-              <li><strong>Variáveis & Tipos Primitivos:</strong> Tipagem forte e `TryParse`.</li>
-              <li><strong>Tomada de Decisão (`if/else`):</strong> Condições e Operadores.</li>
-              <li><strong>Guard Clauses:</strong> Eliminando o Antipattern de aninhamento.</li>
+              <li><strong>Tipos de Valor:</strong> `int`, `float`, `double`, `bool`, `char`.</li>
+              <li><strong>Tipos de Referência & Conversões:</strong> `string`, `var`, `TryParse()`.</li>
+              <li><strong>Tomada de Decisão & Guard Clauses:</strong> Evitando `Nested Ifs Antipattern`.</li>
               <li><strong>Switch Expressions:</strong> Pattern matching moderno em C# 8+.</li>
             </ol>
           </div>
@@ -1293,11 +1322,11 @@ body.light-theme.print-mode pre.code-block {
           <div class="card">
             <h3>Estrutura Didática</h3>
             <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.6;">
-              Cada um dos 5 tópicos é apresentado em duplas pedagógicas:
+              Tópicos estruturados com **Tabelas Resumo de Especificações** e **Exemplos Práticos de Código**:
             </p>
             <ul style="font-size: 0.85rem; color: var(--primary-teal); line-height: 1.6; margin-left: 1.2rem;">
-              <li><strong>Slide de Sintaxe & Conceitos:</strong> Regras da linguagem.</li>
-              <li><strong>Slide de Exemplos Práticos:</strong> Aplicação em lógica de jogos.</li>
+              <li><strong>Tabelas Comparativas:</strong> Tamanho, Faixa de Valores e Uso em Jogos.</li>
+              <li><strong>Engenharia de Código:</strong> Práticas defensivas e imutabilidade.</li>
             </ul>
           </div>
         </div>
@@ -1366,35 +1395,102 @@ Console.WriteLine($"Herói: {nome} | Clã: {cla}");</code></pre>
         </div>
       </section>
 
-      <!-- SLIDE 6: Topico 1.2 - Sintaxe Variáveis & Tipos -->
-      <section class="slide" id="slide-6">
+      <!-- SLIDE 6A: Topico 1.2A - Tabela Tipos de Valor -->
+      <section class="slide" id="slide-6a">
         <div class="slide-header">
-          <span class="sprint-badge badge-lec">Tópico 1.2 — Sintaxe</span>
-          <h2>Variáveis & Tipos Primitivos em C#</h2>
-          <div class="subtitle">Tipagem forte, segurança de memória e conversões de dados</div>
+          <span class="sprint-badge badge-lec">Tópico 1.2A — Especificações</span>
+          <h2>Tipos Primitivos de Valor em C# (Value Types)</h2>
+          <div class="subtitle">Tabela comparativa de tipos numéricos, lógicos e caracteres</div>
         </div>
 
-        <div class="grid-2">
-          <div>
-            <h3>Tipos Primitivos de Valor (Value Types)</h3>
-            <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
-              <li><code>int</code> (32-bit): Números inteiros (ex: HP, Nível, Pontuação).</li>
-              <li><code>float</code> (32-bit): Ponto flutuante simples com sufixo `f` (ex: `10.5f` de velocidade).</li>
-              <li><code>double</code> (64-bit): Ponto flutuante de dupla precisão.</li>
-              <li><code>bool</code>: Valores lógicos (`true` ou `false`).</li>
-              <li><code>char</code>: Caractere único entre aspas simples (ex: `@`).</li>
-            </ul>
-          </div>
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Tipo C#</th>
+              <th>Tamanho / Bits</th>
+              <th>Exemplo / Valor</th>
+              <th>Uso Prático em Jogos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>int</code></td>
+              <td>32 bits</td>
+              <td><code>100</code>, <code>-50</code></td>
+              <td>HP, Mana, Nível, Pontuação, ID de Entidade, Quantidade de Itens.</td>
+            </tr>
+            <tr>
+              <td><code>float</code></td>
+              <td>32 bits</td>
+              <td><code>10.5f</code>, <code>0.0f</code></td>
+              <td>Velocidade, Posição X/Y/Z, Cooldown, DeltaTime, Multiplicadores de Dano.</td>
+            </tr>
+            <tr>
+              <td><code>double</code></td>
+              <td>64 bits</td>
+              <td><code>3.14159265</code></td>
+              <td>Cálculos de alta precisão (física espacial complexa, simulações orbitais).</td>
+            </tr>
+            <tr>
+              <td><code>bool</code></td>
+              <td>8 bits</td>
+              <td><code>true</code>, <code>false</code></td>
+              <td>Bandeiras de Estado (<code>isAlive</code>, <code>isGrounded</code>, <code>hasKey</code>, <code>isStunned</code>).</td>
+            </tr>
+            <tr>
+              <td><code>char</code></td>
+              <td>16 bits</td>
+              <td><code>@</code>, <code>#</code>, <code>W</code></td>
+              <td>Ícones de ASCII Art, teclas de entrada WASD e caracteres de mapa.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
 
-          <div>
-            <h3>Tipos de Referência & Inferência</h3>
-            <ul style="font-size: 0.82rem; color: var(--text-muted); line-height: 1.5; margin-left: 1.1rem;">
-              <li><code>string</code>: Sequência de caracteres entre aspas duplas.</li>
-              <li><code>var</code>: Inferência de tipo implícita pelo compilador C# em tempo de compilação.</li>
-              <li><code>int.TryParse()</code>: Conversão defensiva contra exceções de entrada.</li>
-            </ul>
-          </div>
+      <!-- SLIDE 6B: Topico 1.2B - Tabela Tipos de Referência & Conversões -->
+      <section class="slide" id="slide-6b">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tópico 1.2B — Especificações</span>
+          <h2>Tipos de Referência, Inferência `var` & Conversão Defensiva</h2>
+          <div class="subtitle">Tabela explicativa de strings, inferência implícita e `TryParse`</div>
         </div>
+
+        <table class="type-table">
+          <thead>
+            <tr>
+              <th>Recurso C#</th>
+              <th>Categoria</th>
+              <th>Sintaxe / Exemplo</th>
+              <th>Propósito & Engenharia</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>string</code></td>
+              <td>Tipo de Referência</td>
+              <td><code>"Guerreiro"</code></td>
+              <td>Representação de texto imutável (Nomes, Diálogos, Comandos de Console).</td>
+            </tr>
+            <tr>
+              <td><code>string?</code></td>
+              <td>Nullable Reference</td>
+              <td><code>string? input = Console.ReadLine();</code></td>
+              <td>Permite segurança contra referências nulas sem avisos no compilador C#.</td>
+            </tr>
+            <tr>
+              <td><code>var</code></td>
+              <td>Inferência de Tipo</td>
+              <td><code>var speed = 5.0f;</code></td>
+              <td>Compilador deduz o tipo em tempo de compilação mantendo a tipagem forte.</td>
+            </tr>
+            <tr>
+              <td><code>int.TryParse</code></td>
+              <td>Conversão Defensiva</td>
+              <td><code>int.TryParse(txt, out int val)</code></td>
+              <td>Converte texto para inteiro retornando <code>bool</code> sem lançar exceções (*crash*).</td>
+            </tr>
+          </tbody>
+        </table>
       </section>
 
       <!-- SLIDE 7: Topico 1.2 - Exemplo Variáveis & Tipos -->
@@ -1729,7 +1825,7 @@ Console.WriteLine($"Item: {raridade} | Bônus: +{bonus}");</code></pre>
       </div>
       
       <div style="display: flex; align-items: center; gap: 1.2rem;">
-        <span class="slide-counter">1 / 16</span>
+        <span class="slide-counter">1 / 17</span>
         <button class="btn-ctrl" id="btn-next">Próximo →</button>
         <button class="btn-ctrl" id="btn-help" title="Atalhos do Teclado (?)">❓ Atalhos</button>
         <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (P)">🖨️ PDF</button>
