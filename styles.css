@@ -1095,3 +1095,41 @@ body.light-theme.print-mode pre.code-block {
 
 
 
+
+
+/* Prezi Spotlight & Sub-Step Focus - Maximum Z-Index Stacking Level */
+.slide.zoom-mode {
+  overflow: visible !important;
+  z-index: 1000 !important;
+}
+
+.slide.zoom-mode .grid-2,
+.slide.zoom-mode .grid-3,
+.slide.zoom-mode .grid-4 {
+  overflow: visible !important;
+  z-index: 1000 !important;
+}
+
+.slide.zoom-mode .focused-target {
+  position: relative !important;
+  z-index: 99999 !important;
+  border-color: var(--primary-teal) !important;
+  box-shadow: 0 0 60px var(--primary-teal-glow), 0 30px 80px rgba(0, 0, 0, 0.85) !important;
+  background: #0f172a !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease !important;
+}
+
+.slide.zoom-mode .card:not(.focused-target),
+.slide.zoom-mode .teams-code-box:not(.focused-target),
+.slide.zoom-mode .matrix-table:not(.focused-target),
+.slide.zoom-mode .type-table:not(.focused-target) {
+  opacity: 0.15 !important;
+  filter: blur(6px) grayscale(60%) !important;
+  transform: scale(0.95) !important;
+  position: relative;
+  z-index: 1 !important;
+}
+
