@@ -388,34 +388,74 @@ html, body {
   box-shadow: 0 0 25px var(--primary-teal-glow);
 }
 
-/* Tables for SENAC MPS Concept System */
-.matrix-table {
+/* ==========================================================================
+   Dark Theme Master Tables System (.matrix-table, .type-table, generic tables)
+   ========================================================================== */
+.matrix-table,
+.type-table,
+table:not(.shortcuts-table) {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin-top: 1rem;
-  background: rgba(15, 23, 42, 0.85);
+  background: var(--bg-card);
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--bg-card-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(12px);
   transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-.matrix-table th, .matrix-table td {
-  padding: 1rem 1.25rem;
-  text-align: left;
-  border-bottom: 1px solid var(--bg-card-border);
-  font-size: 1.05rem;
-  color: var(--text-main);
-  line-height: 1.5;
-}
-
-.matrix-table th {
-  background: rgba(30, 41, 59, 0.95);
+.matrix-table th, .type-table th, table:not(.shortcuts-table) th {
+  background: var(--bg-surface);
   color: var(--primary-teal);
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 0.88rem;
   text-transform: uppercase;
   letter-spacing: 0.05em;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  border-bottom: 2px solid var(--primary-teal);
+}
+
+.matrix-table th.col-domain { color: var(--primary-teal); border-bottom-color: var(--primary-teal); }
+.matrix-table th.col-object { color: var(--accent-purple); border-bottom-color: var(--accent-purple); }
+
+.matrix-table td, .type-table td, table:not(.shortcuts-table) td {
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--bg-card-border);
+  border-right: 1px solid var(--bg-card-border);
+  font-size: 0.92rem;
+  color: var(--text-main);
+  line-height: 1.5;
+  transition: background 0.3s ease;
+}
+
+.matrix-table td:last-child, .type-table td:last-child, table:not(.shortcuts-table) td:last-child {
+  border-right: none;
+}
+
+.matrix-table tr:last-child td, .type-table tr:last-child td, table:not(.shortcuts-table) tr:last-child td {
+  border-bottom: none;
+}
+
+.matrix-table tr:hover td, .type-table tr:hover td, table:not(.shortcuts-table) tr:hover td {
+  background: rgba(30, 41, 59, 0.95);
+}
+
+.matrix-table td code, .type-table td code, table:not(.shortcuts-table) td code {
+  font-family: var(--font-mono);
+  color: var(--secondary-amber);
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.25);
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
 }
 
 /* Pre & Code Containers */
