@@ -1097,6 +1097,74 @@ body.light-theme.print-mode pre.code-block {
 
 
 
+/* ==========================================================================
+   Light Theme Tables System (.matrix-table, .type-table, generic tables)
+   ========================================================================== */
+[data-theme="light"] .matrix-table,
+html.light-theme .matrix-table,
+body.light-theme .matrix-table,
+[data-theme="light"] .type-table,
+html.light-theme .type-table,
+body.light-theme .type-table,
+[data-theme="light"] table:not(.shortcuts-table),
+html.light-theme table:not(.shortcuts-table),
+body.light-theme table:not(.shortcuts-table) {
+  background: #FFFFFF !important;
+  border: 1px solid #CBD5E1 !important;
+  color: #0F172A !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+}
+
+[data-theme="light"] .matrix-table th,
+html.light-theme .matrix-table th,
+body.light-theme .matrix-table th,
+[data-theme="light"] .type-table th,
+html.light-theme .type-table th,
+body.light-theme .type-table th,
+[data-theme="light"] table:not(.shortcuts-table) th,
+html.light-theme table:not(.shortcuts-table) th,
+body.light-theme table:not(.shortcuts-table) th {
+  background: #F1F5F9 !important;
+  color: #0284C7 !important;
+  border-bottom: 2px solid #0284C7 !important;
+  font-weight: 700 !important;
+}
+
+[data-theme="light"] .matrix-table td,
+html.light-theme .matrix-table td,
+body.light-theme .matrix-table td,
+[data-theme="light"] .type-table td,
+html.light-theme .type-table td,
+body.light-theme .type-table td,
+[data-theme="light"] table:not(.shortcuts-table) td,
+html.light-theme table:not(.shortcuts-table) td,
+body.light-theme table:not(.shortcuts-table) td {
+  background: #FFFFFF !important;
+  color: #334155 !important;
+  border-bottom: 1px solid #E2E8F0 !important;
+  border-right: 1px solid #E2E8F0 !important;
+}
+
+[data-theme="light"] .matrix-table tr:hover td,
+html.light-theme .matrix-table tr:hover td,
+body.light-theme .matrix-table tr:hover td,
+[data-theme="light"] .type-table tr:hover td,
+html.light-theme .type-table tr:hover td,
+body.light-theme .type-table tr:hover td {
+  background: #F8FAFC !important;
+}
+
+[data-theme="light"] .matrix-table td code,
+html.light-theme .matrix-table td code,
+body.light-theme .matrix-table td code,
+[data-theme="light"] .type-table td code,
+html.light-theme .type-table td code,
+body.light-theme .type-table td code {
+  background: #E2E8F0 !important;
+  color: #0284C7 !important;
+  border: 1px solid #CBD5E1 !important;
+}
+
 /* Prezi Spotlight & Sub-Step Focus - Maximum Z-Index Stacking Level */
 .slide.zoom-mode {
   overflow: visible !important;
@@ -1122,6 +1190,16 @@ body.light-theme.print-mode pre.code-block {
               background 0.4s ease !important;
 }
 
+/* Override dark zoom target background in Light Theme */
+[data-theme="light"] .slide.zoom-mode .focused-target,
+html.light-theme .slide.zoom-mode .focused-target,
+body.light-theme .slide.zoom-mode .focused-target {
+  background: #FFFFFF !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 0 50px rgba(2, 132, 199, 0.3), 0 20px 50px rgba(15, 23, 42, 0.15) !important;
+  color: #0F172A !important;
+}
+
 .slide.zoom-mode .card:not(.focused-target),
 .slide.zoom-mode .teams-code-box:not(.focused-target),
 .slide.zoom-mode .matrix-table:not(.focused-target),
@@ -1132,4 +1210,5 @@ body.light-theme.print-mode pre.code-block {
   position: relative;
   z-index: 1 !important;
 }
+
 
