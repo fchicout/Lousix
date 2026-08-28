@@ -280,6 +280,20 @@ html, body {
   width: 100%;
 }
 
+/* Auto-height each block to fit the text content it holds */
+.card,
+.flow-step,
+.matrix-table,
+.type-table,
+.code-container,
+.teams-code-box,
+.memory-box,
+.memory-standalone-box {
+  height: auto !important;
+  min-height: min-content;
+  box-sizing: border-box;
+}
+
 /* Cards & UI Components (coding-techniques Master Styles) */
 .card {
   background: rgba(30, 41, 59, 0.7);
