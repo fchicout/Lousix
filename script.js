@@ -523,33 +523,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Automatic Code Syntax Highlighting Engine
-  function highlightCodeBlocks() {
-    const codeBlocks = document.querySelectorAll('pre code, .code-block code');
-    codeBlocks.forEach((block) => {
-      if (block.dataset.highlighted) return;
-      let text = block.innerText;
-      
-      let html = text
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+  // Prism.js Syntax Highlighting Integration
+  function initPrismHighlighting() {
+    if (window.Prism) {
+      Prism.highlightAll();
+      return;
+    }
 
-      html = html
-        .replace(/(\/\*[\s\S]*?\*\/|\/\/.+$)/gm, '___COMM___$1___ENDCOMM___')
-        .replace(/("(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|`(?:[^`\\]|\\.)*`)/g, '<span class="tok-string">$1</span>')
-        .replace(/\b(const|let|var|function|return|if|else|for|while|switch|case|break|continue|new|class|import|export|from|async|await|try|catch|throw|typeof|void|public|private|protected|static|override|using|namespace|int|float|double|bool|string)\b/g, '<span class="tok-keyword">$1</span>')
-        .replace(/\b(true|false|null|undefined|NaN|this)\b/g, '<span class="tok-boolean">$1</span>')
-        .replace(/\b([0-9]+(?:\.[0-9]+)?)\b/g, '<span class="tok-number">$1</span>')
-        .replace(/\b([a-zA-Z_]\w*)(?=\()/g, '<span class="tok-function">$1</span>')
-        .replace(/___COMM___([\s\S]*?)___ENDCOMM___/g, '<span class="tok-comment">$1</span>');
-
-      block.innerHTML = html;
-      block.dataset.highlighted = 'true';
-    });
+    const prismScript = document.createElement('script');
+    prismScript.src = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js';
+    prismScript.onload = () => {
+      const autoloader = document.createElement('script');
+      autoloader.src = 'https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js';
+      autoloader.onload = () => {
+        if (window.Prism) Prism.highlightAll();
+      };
+      document.head.appendChild(autoloader);
+      if (window.Prism) Prism.highlightAll();
+    };
+    document.head.appendChild(prismScript);
   }
 
-  highlightCodeBlocks();
+  initPrismHighlighting();
 
   // Initialize First Slide
   updateSlide(0, 0);
