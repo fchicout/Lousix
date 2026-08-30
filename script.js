@@ -352,6 +352,60 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // --------------------------------------------------------------------------
+  // Pencil Drawing Engine (Shortcut 'D')
+  // --------------------------------------------------------------------------
+  let annotationCanvas = document.getElementById('annotationCanvas');
+  if (!annotationCanvas) {
+    annotationCanvas = document.createElement('canvas');
+    annotationCanvas.id = 'annotationCanvas';
+    annotationCanvas.className = 'annotation-canvas';
+    document.body.appendChild(annotationCanvas);
+  }
+
+  const ctx = annotationCanvas.getContext('2d');
+  let isDrawing = false;
+
+  function resizeAnnotationCanvas() {
+    annotationCanvas.width = window.innerWidth;
+    annotationCanvas.height = window.innerHeight;
+  }
+  resizeAnnotationCanvas();
+  window.addEventListener('resize', resizeAnnotationCanvas);
+
+  const btnDrawToggle = document.getElementById('btn-draw') || document.getElementById('btn-toggle-draw');
+  if (btnDrawToggle) {
+    btnDrawToggle.addEventListener('click', toggleDrawingMode);
+  }
+
+  function toggleDrawingMode() {
+    document.body.classList.toggle('drawing-mode');
+  }
+
+  function getStrokeColor() {
+    return document.body.classList.contains('light-theme') ? '#0284C7' : '#F59E0B';
+  }
+
+  annotationCanvas.addEventListener('mousedown', (e) => {
+    if (!document.body.classList.contains('drawing-mode')) return;
+    isDrawing = true;
+    ctx.beginPath();
+    ctx.moveTo(e.clientX, e.clientY);
+    ctx.strokeStyle = getStrokeColor();
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+  });
+
+  annotationCanvas.addEventListener('mousemove', (e) => {
+    if (!isDrawing || !document.body.classList.contains('drawing-mode')) return;
+    ctx.lineTo(e.clientX, e.clientY);
+    ctx.stroke();
+  });
+
+  annotationCanvas.addEventListener('mouseup', () => { isDrawing = false; });
+  annotationCanvas.addEventListener('mouseleave', () => { isDrawing = false; });
+
   function updatePresenterNotes(slide) {
     if (!notesContent) return;
     if (!slide) {
@@ -589,6 +643,12 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'L':
         e.preventDefault();
         toggleLaserPointer();
+        break;
+
+      case 'd':
+      case 'D':
+        e.preventDefault();
+        toggleDrawingMode();
         break;
 
       case 't':

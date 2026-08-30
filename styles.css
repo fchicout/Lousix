@@ -1448,4 +1448,20 @@ body.laser-active .slide {
   cursor: none !important;
 }
 
+/* Freehand Pencil Drawing Canvas Overlay (Shortcut 'D') */
+.annotation-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 99990;
+  pointer-events: none;
+}
+
+body.drawing-mode .annotation-canvas {
+  pointer-events: auto;
+  cursor: crosshair !important;
+}
+
 
