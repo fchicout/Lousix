@@ -1319,4 +1319,106 @@ body.light-theme .slide.zoom-mode .focused-target {
   z-index: 1 !important;
 }
 
+/* Presenter Notes Panel Overlay (Shortcut 'N') */
+.notes-panel {
+  position: fixed;
+  bottom: 4rem;
+  right: 2rem;
+  width: min(32rem, 90vw);
+  max-height: 18rem;
+  background: rgba(17, 24, 39, 0.92);
+  border: 1px solid var(--primary-teal);
+  border-radius: 12px;
+  padding: 1.25rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px var(--primary-teal-glow);
+  backdrop-filter: blur(16px);
+  color: var(--text-main);
+  z-index: 100000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transform: translateY(120%);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.notes-panel.active {
+  transform: translateY(0);
+  opacity: 1;
+  visibility: visible;
+}
+
+.notes-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--bg-card-border);
+  padding-bottom: 0.5rem;
+}
+
+.notes-panel-title {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary-teal);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.notes-panel-close {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0 0.4rem;
+  transition: color 0.2s ease;
+}
+
+.notes-panel-close:hover {
+  color: var(--danger-red);
+}
+
+.notes-panel-content {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-main);
+  overflow-y: auto;
+  max-height: 12rem;
+}
+
+.notes-panel-content p {
+  margin-bottom: 0.5rem;
+}
+
+.notes-panel-content ul {
+  padding-left: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Light Theme Presenter Notes Override */
+[data-theme="light"] .notes-panel,
+html.light-theme .notes-panel,
+body.light-theme .notes-panel {
+  background: rgba(255, 255, 255, 0.96) !important;
+  border: 1px solid #0284C7 !important;
+  box-shadow: 0 15px 35px rgba(15, 23, 42, 0.15), 0 0 20px rgba(2, 132, 199, 0.2) !important;
+  color: #0F172A !important;
+}
+
+[data-theme="light"] .notes-panel-title,
+html.light-theme .notes-panel-title,
+body.light-theme .notes-panel-title {
+  color: #0284C7 !important;
+}
+
+[data-theme="light"] .notes-panel-content,
+html.light-theme .notes-panel-content,
+body.light-theme .notes-panel-content {
+  color: #334155 !important;
+}
+
 

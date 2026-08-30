@@ -288,6 +288,61 @@ document.addEventListener('DOMContentLoaded', () => {
       const percentage = ((currentSlideIndex + 1) / totalSlides) * 100;
       progressBarFill.style.width = `${percentage}%`;
     }
+
+    updatePresenterNotes(activeSlide);
+  }
+
+  // --------------------------------------------------------------------------
+  // Presenter Notes Support (Shortcut 'N')
+  // --------------------------------------------------------------------------
+  let notesPanel = document.querySelector('.notes-panel');
+  if (!notesPanel) {
+    notesPanel = document.createElement('div');
+    notesPanel.className = 'notes-panel';
+    notesPanel.innerHTML = `
+      <div class="notes-panel-header">
+        <div class="notes-panel-title">🎙️ Presenter Notes (N)</div>
+        <button class="notes-panel-close" id="btn-close-notes" title="Fechar (Esc / N)">&times;</button>
+      </div>
+      <div class="notes-panel-content" id="notes-content">
+        <em>Nenhuma nota de apresentador para este slide.</em>
+      </div>
+    `;
+    document.body.appendChild(notesPanel);
+  }
+
+  const notesContent = document.getElementById('notes-content');
+  const btnCloseNotes = document.getElementById('btn-close-notes');
+  const btnNotesToggle = document.getElementById('btn-notes') || document.getElementById('btn-toggle-notes');
+
+  if (btnCloseNotes) {
+    btnCloseNotes.addEventListener('click', toggleNotesPanel);
+  }
+  if (btnNotesToggle) {
+    btnNotesToggle.addEventListener('click', toggleNotesPanel);
+  }
+
+  function toggleNotesPanel() {
+    notesPanel.classList.toggle('active');
+  }
+
+  function updatePresenterNotes(slide) {
+    if (!notesContent) return;
+    if (!slide) {
+      notesContent.innerHTML = '<em>Nenhuma nota de apresentador para este slide.</em>';
+      return;
+    }
+
+    const notesElem = slide.querySelector('.notes, aside.notes, div.notes');
+    const dataNotes = slide.getAttribute('data-notes');
+
+    if (notesElem) {
+      notesContent.innerHTML = notesElem.innerHTML;
+    } else if (dataNotes) {
+      notesContent.innerHTML = `<p>${dataNotes}</p>`;
+    } else {
+      notesContent.innerHTML = '<em>Nenhuma nota de apresentador para este slide.</em>';
+    }
   }
 
   // Next Step / Sub-Step Navigation Handler
@@ -498,6 +553,12 @@ document.addEventListener('DOMContentLoaded', () => {
         togglePrintMode();
         break;
 
+      case 'n':
+      case 'N':
+        e.preventDefault();
+        toggleNotesPanel();
+        break;
+
       case 't':
       case 'T':
         e.preventDefault();
@@ -508,6 +569,8 @@ document.addEventListener('DOMContentLoaded', () => {
         e.preventDefault();
         if (shortcutsOverlay.classList.contains('active')) {
           shortcutsOverlay.classList.remove('active');
+        } else if (notesPanel && notesPanel.classList.contains('active')) {
+          notesPanel.classList.remove('active');
         } else if (blackScreenOverlay.classList.contains('active')) {
           blackScreenOverlay.classList.remove('active');
         } else if (document.body.classList.contains('print-mode')) {
