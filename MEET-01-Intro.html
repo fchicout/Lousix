@@ -517,17 +517,19 @@ int main() {
 
     <!-- Bottom Navigation Bar & Controls (Reused from thesis_plan) -->
     <footer class="bottom-bar">
-      <button class="btn-ctrl" id="btn-prev">← Anterior</button>
-      
-      <div class="progress-bar-container">
-        <div class="progress-bar-fill"></div>
+      <div class="controls-left">
+        <button class="btn-ctrl btn-circle" id="btn-prev" title="Anterior (← / Clique Esquerdo)">&lt;</button>
+        <button class="btn-ctrl btn-circle" id="btn-next" title="Próximo (→ / Clique Direito)">&gt;</button>
       </div>
-      
-      <div style="display: flex; align-items: center; gap: 1.5rem;">
+
+      <div class="controls-right">
+        <button class="btn-ctrl" id="btn-notes" title="Notas do Apresentador (N)">🎙️ Notas (N)</button>
+        <button class="btn-ctrl" id="btn-laser" title="Apontador Laser (L)">🔴 Laser (L)</button>
+        <button class="btn-ctrl" id="btn-draw" title="Caneta / Desenhar (D)">✏️ Caneta (D)</button>
+        <button class="btn-ctrl" id="btn-clear" title="Limpar Anotações (C)">🧹 Limpar (C)</button>
+        <button class="btn-ctrl" id="btn-theme" title="Alternar Tema (T)">☀️ Claro (T)</button>
+        <button class="btn-ctrl btn-circle" id="btn-help" title="Ajuda de Atalhos (?)">?</button>
         <span class="slide-counter">1 / 16</span>
-        <button class="btn-ctrl" id="btn-next">Próximo →</button>
-        <button class="btn-ctrl" id="btn-print" title="Modo Impressão / PDF (Atalho: P)">🖨️ PDF</button>
-        <button class="btn-ctrl" id="btn-fullscreen" title="Tela Cheia (Atalho: F)">⛶</button>
       </div>
     </footer>
 
