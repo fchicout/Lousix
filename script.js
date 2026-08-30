@@ -406,6 +406,17 @@ document.addEventListener('DOMContentLoaded', () => {
   annotationCanvas.addEventListener('mouseup', () => { isDrawing = false; });
   annotationCanvas.addEventListener('mouseleave', () => { isDrawing = false; });
 
+  const btnClearDraw = document.getElementById('btn-clear') || document.getElementById('btn-clear-draw');
+  if (btnClearDraw) {
+    btnClearDraw.addEventListener('click', clearCanvas);
+  }
+
+  function clearCanvas() {
+    if (ctx && annotationCanvas) {
+      ctx.clearRect(0, 0, annotationCanvas.width, annotationCanvas.height);
+    }
+  }
+
   function updatePresenterNotes(slide) {
     if (!notesContent) return;
     if (!slide) {
@@ -649,6 +660,12 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'D':
         e.preventDefault();
         toggleDrawingMode();
+        break;
+
+      case 'c':
+      case 'C':
+        e.preventDefault();
+        clearCanvas();
         break;
 
       case 't':
