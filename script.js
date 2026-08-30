@@ -326,6 +326,32 @@ document.addEventListener('DOMContentLoaded', () => {
     notesPanel.classList.toggle('active');
   }
 
+  // --------------------------------------------------------------------------
+  // Laser Pointer Engine (Shortcut 'L')
+  // --------------------------------------------------------------------------
+  let laserPointer = document.querySelector('.laser-pointer');
+  if (!laserPointer) {
+    laserPointer = document.createElement('div');
+    laserPointer.className = 'laser-pointer';
+    document.body.appendChild(laserPointer);
+  }
+
+  const btnLaserToggle = document.getElementById('btn-laser') || document.getElementById('btn-toggle-laser');
+  if (btnLaserToggle) {
+    btnLaserToggle.addEventListener('click', toggleLaserPointer);
+  }
+
+  function toggleLaserPointer() {
+    document.body.classList.toggle('laser-active');
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    if (document.body.classList.contains('laser-active')) {
+      laserPointer.style.left = `${e.clientX}px`;
+      laserPointer.style.top = `${e.clientY}px`;
+    }
+  });
+
   function updatePresenterNotes(slide) {
     if (!notesContent) return;
     if (!slide) {
@@ -557,6 +583,12 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'N':
         e.preventDefault();
         toggleNotesPanel();
+        break;
+
+      case 'l':
+      case 'L':
+        e.preventDefault();
+        toggleLaserPointer();
         break;
 
       case 't':

@@ -1421,4 +1421,31 @@ body.light-theme .notes-panel-content {
   color: #334155 !important;
 }
 
+/* Laser Pointer Overlay (Shortcut 'L') */
+.laser-pointer {
+  width: 16px;
+  height: 16px;
+  background: #FF0055;
+  border-radius: 50%;
+  box-shadow: 0 0 10px #FF0055, 0 0 25px #FF0055, 0 0 40px #FF0055;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999999;
+  transform: translate(-50%, -50%);
+  display: none;
+  transition: transform 0.04s ease-out;
+}
+
+body.laser-active .laser-pointer {
+  display: block;
+}
+
+body.laser-active,
+body.laser-active .presentation-container,
+body.laser-active .slide {
+  cursor: none !important;
+}
+
 
