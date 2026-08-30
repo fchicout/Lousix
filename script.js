@@ -50,31 +50,43 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>←</kbd><kbd>↑</kbd><kbd>PgUp</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Primeiro / Último Slide</td>
-            <td class="shortcut-keys"><kbd>Home</kbd><kbd>End</kbd></td>
+            <td class="shortcut-desc">Notas do Apresentador</td>
+            <td class="shortcut-keys"><kbd>N</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
-            <td class="shortcut-keys"><kbd>F5</kbd><kbd>F</kbd></td>
+            <td class="shortcut-desc">Apontador Laser Vermelho</td>
+            <td class="shortcut-keys"><kbd>L</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Tela Preta (Modo Blackout)</td>
-            <td class="shortcut-keys"><kbd>.</kbd></td>
+            <td class="shortcut-desc">Desenho / Caneta Livre</td>
+            <td class="shortcut-keys"><kbd>D</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Limpar Anotações da Caneta</td>
+            <td class="shortcut-keys"><kbd>C</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Alternar Tema Claro / Escuro</td>
+            <td class="shortcut-keys"><kbd>T</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Modo Impressão / Exportar PDF</td>
             <td class="shortcut-keys"><kbd>P</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Alternar Tema Claro / Escuro (Sol)</td>
-            <td class="shortcut-keys"><kbd>T</kbd></td>
+            <td class="shortcut-desc">Tela Preta (Modo Blackout)</td>
+            <td class="shortcut-keys"><kbd>.</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
+            <td class="shortcut-keys"><kbd>F5</kbd><kbd>F</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Exibir Ajuda de Atalhos</td>
             <td class="shortcut-keys"><kbd>?</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Sair / Voltar (Fechar Modais, Tela Preta e Zoom)</td>
+            <td class="shortcut-desc">Sair / Fechar Overlay ou Zoom</td>
             <td class="shortcut-keys"><kbd>Esc</kbd></td>
           </tr>
         </table>
