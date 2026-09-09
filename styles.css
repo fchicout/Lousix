@@ -149,9 +149,15 @@ html, body {
 /* 3D Prezi Zooming Slide Elements */
 .slide {
   position: absolute;
-  width: 100%;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: calc(100% - 60px);
   max-width: 1150px;
   height: 85%;
+  max-height: 85%;
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, 0, -800px) scale(0.3);
@@ -302,23 +308,83 @@ html, body {
   box-sizing: border-box;
 }
 
-/* Prism.js Syntax Highlighting Integration Tokens (Dark & Light Theme) */
-.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #64748B; font-style: italic; }
-.token.punctuation { color: #94A3B8; }
-.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol { color: #EF4444; }
-.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin { color: #10B981; }
-.token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string { color: #F59E0B; }
-.token.atrule, .token.attr-value, .token.keyword { color: #F59E0B; font-weight: 700; }
-.token.function, .token.class-name { color: #0EA5E9; font-weight: 600; }
-.token.regex, .token.important, .token.variable { color: #8B5CF6; }
+/* Prism.js Syntax Highlighting Integration Tokens (Dark & Light Theme & Zoom Spotlight) */
+.token.comment, .token.prolog, .token.doctype, .token.cdata,
+.focused-target .token.comment, .focused-target .token.prolog, .focused-target .token.doctype, .focused-target .token.cdata,
+.slide.zoom-mode .token.comment, .slide.zoom-mode .token.prolog, .slide.zoom-mode .token.doctype, .slide.zoom-mode .token.cdata { 
+  color: #64748B !important; 
+  font-style: italic; 
+}
 
+.token.punctuation,
+.focused-target .token.punctuation,
+.slide.zoom-mode .token.punctuation { 
+  color: #94A3B8 !important; 
+}
+
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol,
+.focused-target .token.property, .focused-target .token.tag, .focused-target .token.boolean, .focused-target .token.number, .focused-target .token.constant, .focused-target .token.symbol,
+.slide.zoom-mode .token.property, .slide.zoom-mode .token.tag, .slide.zoom-mode .token.boolean, .slide.zoom-mode .token.number, .slide.zoom-mode .token.constant, .slide.zoom-mode .token.symbol { 
+  color: #EF4444 !important; 
+}
+
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin,
+.focused-target .token.selector, .focused-target .token.attr-name, .focused-target .token.string, .focused-target .token.char, .focused-target .token.builtin,
+.slide.zoom-mode .token.selector, .slide.zoom-mode .token.attr-name, .slide.zoom-mode .token.string, .slide.zoom-mode .token.char, .slide.zoom-mode .token.builtin { 
+  color: #10B981 !important; 
+}
+
+.token.operator, .token.entity, .token.url, .language-css .token.string, .style .token.string,
+.focused-target .token.operator, .focused-target .token.entity, .focused-target .token.url,
+.slide.zoom-mode .token.operator, .slide.zoom-mode .token.entity, .slide.zoom-mode .token.url { 
+  color: #F59E0B !important; 
+}
+
+.token.atrule, .token.attr-value, .token.keyword,
+.focused-target .token.atrule, .focused-target .token.attr-value, .focused-target .token.keyword,
+.slide.zoom-mode .token.atrule, .slide.zoom-mode .token.attr-value, .slide.zoom-mode .token.keyword { 
+  color: #F59E0B !important; 
+  font-weight: 700; 
+}
+
+.token.function, .token.class-name,
+.focused-target .token.function, .focused-target .token.class-name,
+.slide.zoom-mode .token.function, .slide.zoom-mode .token.class-name { 
+  color: #0EA5E9 !important; 
+  font-weight: 600; 
+}
+
+.token.regex, .token.important, .token.variable,
+.focused-target .token.regex, .focused-target .token.important, .focused-target .token.variable,
+.slide.zoom-mode .token.regex, .slide.zoom-mode .token.important, .slide.zoom-mode .token.variable { 
+  color: #8B5CF6 !important; 
+}
+
+/* Light Theme Syntax Tokens */
 [data-theme="light"] .token.comment,
 html.light-theme .token.comment,
-body.light-theme .token.comment { color: #64748B; font-style: italic; }
+body.light-theme .token.comment,
+[data-theme="light"] .focused-target .token.comment,
+html.light-theme .focused-target .token.comment,
+body.light-theme .focused-target .token.comment,
+[data-theme="light"] .slide.zoom-mode .token.comment,
+html.light-theme .slide.zoom-mode .token.comment,
+body.light-theme .slide.zoom-mode .token.comment { 
+  color: #64748B !important; 
+  font-style: italic; 
+}
 
 [data-theme="light"] .token.punctuation,
 html.light-theme .token.punctuation,
-body.light-theme .token.punctuation { color: #475569; }
+body.light-theme .token.punctuation,
+[data-theme="light"] .focused-target .token.punctuation,
+html.light-theme .focused-target .token.punctuation,
+body.light-theme .focused-target .token.punctuation,
+[data-theme="light"] .slide.zoom-mode .token.punctuation,
+html.light-theme .slide.zoom-mode .token.punctuation,
+body.light-theme .slide.zoom-mode .token.punctuation { 
+  color: #475569 !important; 
+}
 
 [data-theme="light"] .token.property,
 html.light-theme .token.property,
@@ -328,25 +394,167 @@ html.light-theme .token.boolean,
 body.light-theme .token.boolean,
 [data-theme="light"] .token.number,
 html.light-theme .token.number,
-body.light-theme .token.number { color: #DC2626; }
+body.light-theme .token.number,
+[data-theme="light"] .focused-target .token.property,
+html.light-theme .focused-target .token.property,
+body.light-theme .focused-target .token.property,
+[data-theme="light"] .focused-target .token.boolean,
+html.light-theme .focused-target .token.boolean,
+body.light-theme .focused-target .token.boolean,
+[data-theme="light"] .focused-target .token.number,
+html.light-theme .focused-target .token.number,
+body.light-theme .focused-target .token.number,
+[data-theme="light"] .slide.zoom-mode .token.property,
+html.light-theme .slide.zoom-mode .token.property,
+body.light-theme .slide.zoom-mode .token.property,
+[data-theme="light"] .slide.zoom-mode .token.boolean,
+html.light-theme .slide.zoom-mode .token.boolean,
+body.light-theme .slide.zoom-mode .token.boolean,
+[data-theme="light"] .slide.zoom-mode .token.number,
+html.light-theme .slide.zoom-mode .token.number,
+body.light-theme .slide.zoom-mode .token.number { 
+  color: #DC2626 !important; 
+}
 
+[data-theme="light"] .token.selector,
+html.light-theme .token.selector,
+body.light-theme .token.selector,
+[data-theme="light"] .token.attr-name,
+html.light-theme .token.attr-name,
+body.light-theme .token.attr-name,
 [data-theme="light"] .token.string,
 html.light-theme .token.string,
-body.light-theme .token.string { color: #059669; }
+body.light-theme .token.string,
+[data-theme="light"] .token.char,
+html.light-theme .token.char,
+body.light-theme .token.char,
+[data-theme="light"] .token.builtin,
+html.light-theme .token.builtin,
+body.light-theme .token.builtin,
+[data-theme="light"] .focused-target .token.selector,
+html.light-theme .focused-target .token.selector,
+body.light-theme .focused-target .token.selector,
+[data-theme="light"] .focused-target .token.attr-name,
+html.light-theme .focused-target .token.attr-name,
+body.light-theme .focused-target .token.attr-name,
+[data-theme="light"] .focused-target .token.string,
+html.light-theme .focused-target .token.string,
+body.light-theme .focused-target .token.string,
+[data-theme="light"] .focused-target .token.char,
+html.light-theme .focused-target .token.char,
+body.light-theme .focused-target .token.char,
+[data-theme="light"] .focused-target .token.builtin,
+html.light-theme .focused-target .token.builtin,
+body.light-theme .focused-target .token.builtin,
+[data-theme="light"] .slide.zoom-mode .token.selector,
+html.light-theme .slide.zoom-mode .token.selector,
+body.light-theme .slide.zoom-mode .token.selector,
+[data-theme="light"] .slide.zoom-mode .token.attr-name,
+html.light-theme .slide.zoom-mode .token.attr-name,
+body.light-theme .slide.zoom-mode .token.attr-name,
+[data-theme="light"] .slide.zoom-mode .token.string,
+html.light-theme .slide.zoom-mode .token.string,
+body.light-theme .slide.zoom-mode .token.string,
+[data-theme="light"] .slide.zoom-mode .token.char,
+html.light-theme .slide.zoom-mode .token.char,
+body.light-theme .slide.zoom-mode .token.char,
+[data-theme="light"] .slide.zoom-mode .token.builtin,
+html.light-theme .slide.zoom-mode .token.builtin,
+body.light-theme .slide.zoom-mode .token.builtin { 
+  color: #059669 !important; 
+}
 
 [data-theme="light"] .token.operator,
 html.light-theme .token.operator,
 body.light-theme .token.operator,
+[data-theme="light"] .token.entity,
+html.light-theme .token.entity,
+body.light-theme .token.entity,
+[data-theme="light"] .token.url,
+html.light-theme .token.url,
+body.light-theme .token.url,
 [data-theme="light"] .token.keyword,
 html.light-theme .token.keyword,
-body.light-theme .token.keyword { color: #D97706; font-weight: 700; }
+body.light-theme .token.keyword,
+[data-theme="light"] .focused-target .token.operator,
+html.light-theme .focused-target .token.operator,
+body.light-theme .focused-target .token.operator,
+[data-theme="light"] .focused-target .token.entity,
+html.light-theme .focused-target .token.entity,
+body.light-theme .focused-target .token.entity,
+[data-theme="light"] .focused-target .token.url,
+html.light-theme .focused-target .token.url,
+body.light-theme .focused-target .token.url,
+[data-theme="light"] .focused-target .token.keyword,
+html.light-theme .focused-target .token.keyword,
+body.light-theme .focused-target .token.keyword,
+[data-theme="light"] .slide.zoom-mode .token.operator,
+html.light-theme .slide.zoom-mode .token.operator,
+body.light-theme .slide.zoom-mode .token.operator,
+[data-theme="light"] .slide.zoom-mode .token.entity,
+html.light-theme .slide.zoom-mode .token.entity,
+body.light-theme .slide.zoom-mode .token.entity,
+[data-theme="light"] .slide.zoom-mode .token.url,
+html.light-theme .slide.zoom-mode .token.url,
+body.light-theme .slide.zoom-mode .token.url,
+[data-theme="light"] .slide.zoom-mode .token.keyword,
+html.light-theme .slide.zoom-mode .token.keyword,
+body.light-theme .slide.zoom-mode .token.keyword { 
+  color: #D97706 !important; 
+  font-weight: 700; 
+}
 
 [data-theme="light"] .token.function,
 html.light-theme .token.function,
 body.light-theme .token.function,
 [data-theme="light"] .token.class-name,
 html.light-theme .token.class-name,
-body.light-theme .token.class-name { color: #0284C7; font-weight: 600; }
+body.light-theme .token.class-name,
+[data-theme="light"] .focused-target .token.function,
+html.light-theme .focused-target .token.function,
+body.light-theme .focused-target .token.function,
+[data-theme="light"] .focused-target .token.class-name,
+html.light-theme .focused-target .token.class-name,
+body.light-theme .focused-target .token.class-name,
+[data-theme="light"] .slide.zoom-mode .token.function,
+html.light-theme .slide.zoom-mode .token.function,
+body.light-theme .slide.zoom-mode .token.function,
+[data-theme="light"] .slide.zoom-mode .token.class-name,
+html.light-theme .slide.zoom-mode .token.class-name,
+body.light-theme .slide.zoom-mode .token.class-name { 
+  color: #0284C7 !important; 
+  font-weight: 600; 
+}
+
+[data-theme="light"] .token.regex,
+html.light-theme .token.regex,
+body.light-theme .token.regex,
+[data-theme="light"] .token.important,
+html.light-theme .token.important,
+body.light-theme .token.important,
+[data-theme="light"] .token.variable,
+html.light-theme .token.variable,
+body.light-theme .token.variable,
+[data-theme="light"] .focused-target .token.regex,
+html.light-theme .focused-target .token.regex,
+body.light-theme .focused-target .token.regex,
+[data-theme="light"] .focused-target .token.important,
+html.light-theme .focused-target .token.important,
+body.light-theme .focused-target .token.important,
+[data-theme="light"] .focused-target .token.variable,
+html.light-theme .focused-target .token.variable,
+body.light-theme .focused-target .token.variable,
+[data-theme="light"] .slide.zoom-mode .token.regex,
+html.light-theme .slide.zoom-mode .token.regex,
+body.light-theme .slide.zoom-mode .token.regex,
+[data-theme="light"] .slide.zoom-mode .token.important,
+html.light-theme .slide.zoom-mode .token.important,
+body.light-theme .slide.zoom-mode .token.important,
+[data-theme="light"] .slide.zoom-mode .token.variable,
+html.light-theme .slide.zoom-mode .token.variable,
+body.light-theme .slide.zoom-mode .token.variable { 
+  color: #7C3AED !important; 
+}
 
 /* Cards & UI Components (coding-techniques Master Styles) */
 .card {
@@ -1165,10 +1373,46 @@ body.light-theme .slide.zoom-mode .focused-target {
   box-shadow: 0 0 40px rgba(2, 132, 199, 0.25), 0 20px 40px rgba(15, 23, 42, 0.15) !important;
 }
 
-[data-theme="light"] .slide.zoom-mode .focused-target *,
-html.light-theme .slide.zoom-mode .focused-target *,
-body.light-theme .slide.zoom-mode .focused-target * {
-  color: #0F172A !important;
+/* Ensure headings and text stay crisp without overriding code tokens or badges */
+[data-theme="light"] .slide.zoom-mode .focused-target h1,
+[data-theme="light"] .slide.zoom-mode .focused-target h2,
+[data-theme="light"] .slide.zoom-mode .focused-target h3,
+[data-theme="light"] .slide.zoom-mode .focused-target h4,
+[data-theme="light"] .slide.zoom-mode .focused-target p,
+[data-theme="light"] .slide.zoom-mode .focused-target li,
+[data-theme="light"] .slide.zoom-mode .focused-target div:not(.teams-code-box):not(.code-header),
+html.light-theme .slide.zoom-mode .focused-target h1,
+html.light-theme .slide.zoom-mode .focused-target h2,
+html.light-theme .slide.zoom-mode .focused-target h3,
+html.light-theme .slide.zoom-mode .focused-target h4,
+html.light-theme .slide.zoom-mode .focused-target p,
+html.light-theme .slide.zoom-mode .focused-target li,
+html.light-theme .slide.zoom-mode .focused-target div:not(.teams-code-box):not(.code-header),
+body.light-theme .slide.zoom-mode .focused-target h1,
+body.light-theme .slide.zoom-mode .focused-target h2,
+body.light-theme .slide.zoom-mode .focused-target h3,
+body.light-theme .slide.zoom-mode .focused-target h4,
+body.light-theme .slide.zoom-mode .focused-target p,
+body.light-theme .slide.zoom-mode .focused-target li,
+body.light-theme .slide.zoom-mode .focused-target div:not(.teams-code-box):not(.code-header) {
+  color: #0F172A;
+}
+
+/* Code block zoom focus rules */
+.slide.zoom-mode .teams-code-box.focused-target,
+.slide.zoom-mode pre.code-block.focused-target {
+  background: #090d16 !important;
+  border-color: var(--primary-teal) !important;
+}
+
+[data-theme="light"] .slide.zoom-mode .teams-code-box.focused-target,
+[data-theme="light"] .slide.zoom-mode pre.code-block.focused-target,
+html.light-theme .slide.zoom-mode .teams-code-box.focused-target,
+html.light-theme .slide.zoom-mode pre.code-block.focused-target,
+body.light-theme .slide.zoom-mode .teams-code-box.focused-target,
+body.light-theme .slide.zoom-mode pre.code-block.focused-target {
+  background: #F8FAFC !important;
+  border-color: #0284C7 !important;
 }
 
 /* ==========================================================================
@@ -1369,6 +1613,152 @@ body.light-theme .slide.zoom-mode .focused-target {
   transform: scale(0.95) !important;
   position: relative;
   z-index: 1 !important;
+}
+
+/* Presenter Notes Elements Hidden Inside Slide Body */
+.slide aside.notes,
+.slide .notes {
+  display: none !important;
+}
+
+/* Presenter Notes Mic Indicator (Hint at bottom-left outside the slide card) */
+.notes-indicator-hint {
+  position: absolute;
+  bottom: 24px;
+  left: 30px;
+  width: 52px;
+  height: 52px;
+  background: rgba(14, 165, 233, 0.15);
+  border: 1.5px solid var(--primary-teal);
+  color: var(--primary-teal);
+  font-size: 1.75rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 85;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 0 15px rgba(14, 165, 233, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(12px) scale(0.9);
+}
+
+.notes-indicator-hint.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.notes-indicator-hint:hover {
+  background: rgba(14, 165, 233, 0.35);
+  transform: translateY(-3px) scale(1.1);
+  box-shadow: 0 0 24px var(--primary-teal);
+}
+
+/* Image Zoom / Lightbox Fullscreen Modal */
+.slide img,
+.slide img.zoomable,
+.zoomable-image {
+  cursor: zoom-in;
+  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.slide img:hover,
+.zoomable-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 15px rgba(14, 165, 233, 0.3);
+}
+
+.image-lightbox-modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.90);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  z-index: 1000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s ease;
+  padding: 2.5rem;
+}
+
+.image-lightbox-modal.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.image-lightbox-modal .lightbox-content {
+  position: relative;
+  width: 90vw;
+  height: 82vh;
+  max-width: 90vw;
+  max-height: 82vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: scale(0.92);
+  transition: transform 0.35s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.image-lightbox-modal.active .lightbox-content {
+  transform: scale(1);
+}
+
+.image-lightbox-modal img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 35px rgba(14, 165, 233, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--bg-surface);
+  cursor: zoom-out;
+}
+
+.image-lightbox-modal .lightbox-close {
+  position: absolute;
+  top: 1.5rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 1.6rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(8px);
+}
+
+.image-lightbox-modal .lightbox-close:hover {
+  background: rgba(239, 68, 68, 0.3);
+  border-color: #EF4444;
+  color: #EF4444;
+  transform: scale(1.1);
+}
+
+.image-lightbox-modal .lightbox-caption {
+  margin-top: 1rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  font-family: var(--font-heading);
+  text-align: center;
+  letter-spacing: 0.03em;
 }
 
 /* Presenter Notes Panel Overlay (Shortcut 'N') */
