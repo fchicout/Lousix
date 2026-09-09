@@ -597,6 +597,148 @@ body.light-theme .slide.zoom-mode .token.variable {
   border-left: 4px solid var(--danger-red);
 }
 
+/* ==========================================================================
+   UML Class Diagram Box System (Dark & Light Theme)
+   ========================================================================== */
+.uml-container {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  gap: 1.2rem;
+  margin: 0.8rem 0;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.uml-box {
+  background: rgba(15, 23, 42, 0.95);
+  border: 1.5px solid var(--primary-teal);
+  border-radius: 10px;
+  width: 290px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  overflow: hidden;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  transition: all var(--transition-fast);
+}
+
+.uml-header {
+  background: rgba(14, 165, 233, 0.18);
+  border-bottom: 1.5px solid var(--primary-teal);
+  padding: 0.55rem 0.8rem;
+  text-align: center;
+  font-weight: 700;
+  color: #38bdf8;
+  font-size: 0.88rem;
+}
+
+.uml-header .stereotype {
+  font-size: 0.68rem;
+  color: var(--text-dim);
+  display: block;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.uml-section {
+  padding: 0.5rem 0.8rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  color: #cbd5e1;
+  line-height: 1.45;
+  flex: 1;
+}
+
+.uml-section:last-child {
+  border-bottom: none;
+}
+
+.uml-visibility {
+  font-weight: 700;
+  display: inline-block;
+  width: 14px;
+}
+
+.uml-vis-private { color: #f87171; }
+.uml-vis-public { color: #34d399; }
+.uml-vis-protected { color: #fbbf24; }
+
+.uml-relation {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--secondary-amber);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  min-width: 90px;
+  text-align: center;
+}
+
+.uml-relation-arrow {
+  font-size: 1.2rem;
+  line-height: 1;
+  margin: 0.2rem 0;
+}
+
+/* Light Theme UML Styling */
+[data-theme="light"] .uml-box,
+html.light-theme .uml-box,
+body.light-theme .uml-box {
+  background: #FFFFFF !important;
+  border-color: #0284C7 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08) !important;
+}
+
+[data-theme="light"] .uml-header,
+html.light-theme .uml-header,
+body.light-theme .uml-header {
+  background: rgba(2, 132, 199, 0.1) !important;
+  border-bottom: 1.5px solid #0284C7 !important;
+  color: #0284C7 !important;
+}
+
+[data-theme="light"] .uml-header .stereotype,
+html.light-theme .uml-header .stereotype,
+body.light-theme .uml-header .stereotype {
+  color: #64748B !important;
+}
+
+[data-theme="light"] .uml-section,
+html.light-theme .uml-section,
+body.light-theme .uml-section {
+  border-bottom: 1px solid #E2E8F0 !important;
+  color: #1E293B !important;
+}
+
+[data-theme="light"] .uml-vis-private,
+html.light-theme .uml-vis-private,
+body.light-theme .uml-vis-private {
+  color: #DC2626 !important;
+}
+
+[data-theme="light"] .uml-vis-public,
+html.light-theme .uml-vis-public,
+body.light-theme .uml-vis-public {
+  color: #059669 !important;
+}
+
+[data-theme="light"] .uml-vis-protected,
+html.light-theme .uml-vis-protected,
+body.light-theme .uml-vis-protected {
+  color: #D97706 !important;
+}
+
+[data-theme="light"] .uml-relation,
+html.light-theme .uml-relation,
+body.light-theme .uml-relation {
+  color: #D97706 !important;
+}
+
+
 /* Badges (coding-techniques Style) */
 .badge {
   display: inline-block;
