@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="senac" data-theme-mode="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SENAC HTML Slide Library — Master Demonstration Deck (v2.1.0)</title>
+  <title>SENAC HTML Slide Library — Multi-Theme Presentation Engine (v3.0.0)</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   
-  <!-- Master Design System Styles -->
+  <!-- Master Design System Styles (Core Layout + Swappable Themes) -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,7 +24,11 @@
     <header class="top-bar">
       <div class="logo">
         <span class="logo-accent">SENAC</span> Slide Library
-        <span class="version-tag">v2.1.0</span>
+        <span class="version-tag">v3.0.0 Multi-Theme</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button class="btn-ctrl" id="btn-theme" title="Alternar Modo Claro / Escuro (T)">☀️ Claro (T)</button>
+        <div class="badge-delivery">Multi-Theme Engine</div>
       </div>
     </header>
 
@@ -34,39 +38,73 @@
       <!-- SLIDE 1: Title & Overview -->
       <section class="slide active" id="slide-1">
         <div class="slide-header">
-          <span class="sprint-badge badge-lec">Master Demo Deck — 2026.2</span>
+          <span class="sprint-badge badge-lec">Master Demo Deck — v3.0.0</span>
           <h2>SENAC HTML Presentation Engine</h2>
-          <div class="subtitle">Engine Modular para Apresentações Interativas em HTML5, CSS3 e JS Puro</div>
+          <div class="subtitle">Arquitetura Desacoplada: Layout Invariante + Temas Intercambiáveis (Dark &amp; Light)</div>
         </div>
 
         <div class="grid-3">
           <div class="card highlight">
-            <h3>🔬 Foco Prezi 3D</h3>
-            <p>Navegação espacial fluida com zoom spotlight progressivo em sub-passos por cartão e tabela.</p>
+            <h3>🎨 Temas Desacoplados</h3>
+            <p>Alterne entre <strong>Senac, Nord, Dracula, Academic e Synthwave</strong> via <kbd>Shift + T</kbd>, com suporte a Dark e Light Mode em todos.</p>
           </div>
           <div class="card accent-amber">
-            <h3>🎨 Temas & Impressão</h3>
-            <p>Suporte a Dark/Light Theme (T) e visualização de impressão 1-slide-por-página em PDF (P).</p>
+            <h3>🔬 Foco Prezi 3D</h3>
+            <p>Navegação espacial fluida com zoom spotlight progressivo em sub-passos por cartão, código e tabela.</p>
           </div>
           <div class="card accent-emerald">
-            <h3>✏️ Ferramentas Interativas</h3>
-            <p>Notas do Apresentador (N), Apontador Laser (L) e Caneta Anotação (D) com limpeza instantânea (C).</p>
+            <h3>✏️ Ferramentas &amp; Impressão</h3>
+            <p>Notas (<kbd>N</kbd>), Laser (<kbd>L</kbd>), Caneta (<kbd>D</kbd>/<kbd>C</kbd>) e visualização de impressão 1-slide-por-página (<kbd>P</kbd>).</p>
           </div>
         </div>
 
         <aside class="notes">
           <h4>🎙️ Notas do Apresentador — Slide 1</h4>
           <ul>
-            <li>Destacar a modularidade da engine: zero frameworks pesados, 100% web standards.</li>
-            <li>Mostrar os novos atalhos interativos durante a explicação.</li>
+            <li>Demonstrar a nova arquitetura multi-tema com atalhos de teclado.</li>
+            <li>Pressione <strong>Shift + T</strong> para alternar entre os 5 temas em tempo real.</li>
+            <li>Pressione <strong>T</strong> para alternar entre Dark e Light mode no tema atual.</li>
           </ul>
         </aside>
       </section>
 
-      <!-- SLIDE 2: Prezi 3D Zoom & Sub-Steps -->
+      <!-- SLIDE 2: Multi-Theme Architecture -->
       <section class="slide" id="slide-2">
         <div class="slide-header">
-          <span class="sprint-badge badge-demo">Tópico 1 — Prezi 3D Zoom</span>
+          <span class="sprint-badge badge-demo">Arquitetura de Temas</span>
+          <h2>Isolamento Visual Sem Alterar o Template</h2>
+          <div class="subtitle">Estrutura fixa de containers combinada com paletas semânticas em CSS puro</div>
+        </div>
+
+        <div class="grid-4">
+          <div class="card accent-teal">
+            <h3>🏛️ Invariant Core</h3>
+            <p><code>css/core.css</code> encapsula topbar, viewport, grids, modais, transições 3D e impressão.</p>
+          </div>
+          <div class="card accent-amber">
+            <h3>🎨 Theme Packs</h3>
+            <p><code>css/themes/</code> isola superfícies, gradientes, bordas e cores de destaque em variáveis CSS.</p>
+          </div>
+          <div class="card accent-emerald">
+            <h3>☀️ Dual Mode</h3>
+            <p>Cada tema implementa versões <strong>Dark</strong> e <strong>Light</strong> nativas de alto contraste.</p>
+          </div>
+          <div class="card accent-purple">
+            <h3>⌨️ Zero Overhead</h3>
+            <p>Troca instantânea via atalhos sem necessidade de recompilar ou recarregar a página.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <h4>🎙️ Notas do Apresentador — Slide 2</h4>
+          <p>Destaque que o template HTML do slide nunca precisa ser modificado para trocar a identidade visual.</p>
+        </aside>
+      </section>
+
+      <!-- SLIDE 3: Prezi 3D Zoom & Sub-Steps -->
+      <section class="slide" id="slide-3">
+        <div class="slide-header">
+          <span class="sprint-badge badge-practice">Interatividade 3D</span>
           <h2>Destaque Spotlight &amp; Foco de Sub-passos</h2>
           <div class="subtitle">Pressione seta para a direita ou clique com botão direito para focar cada cartão</div>
         </div>
@@ -82,127 +120,144 @@
           </div>
           <div class="card">
             <h3>Passo 3: Foco Spotlight</h3>
-            <p>Suavização das camadas secundárias com desfoque gaussiano e escurecimento do fundo.</p>
-          </div>
-        </div>
-
-        <aside class="notes">
-          <h4>🎙️ Notas do Apresentador — Slide 2</h4>
-          <p>Utilize o botão direito do mouse para demonstrar a transição de zoom sub-passo por sub-passo.</p>
-        </aside>
-      </section>
-
-      <!-- SLIDE 3: Syntax Highlighting Engine -->
-      <section class="slide" id="slide-3">
-        <div class="slide-header">
-          <span class="sprint-badge badge-practice">Tópico 2 — Code Engine</span>
-          <h2>Highlight de Código Offline com Prism.js</h2>
-          <div class="subtitle">Suporte nativo a JavaScript, C#, C, Python, Java, HTML e CSS</div>
-        </div>
-
-        <div class="grid-2">
-          <div class="code-container">
-            <div class="code-header"><span>GameLoop.js</span></div>
-            <pre class="code-block"><code class="language-javascript">class GameLoop {
-    constructor(updateFn, renderFn) {
-        this.lastTime = 0;
-        this.update = updateFn;
-        this.render = renderFn;
-    }
-
-    start() {
-        const loop = (currentTime) => {
-            const dt = (currentTime - this.lastTime) / 1000;
-            this.lastTime = currentTime;
-            this.update(dt);
-            this.render();
-            requestAnimationFrame(loop);
-        };
-        requestAnimationFrame(loop);
-    }
-}</code></pre>
-          </div>
-
-          <div class="card highlight">
-            <h3>Vantagens do Highlighting Nativo</h3>
-            <p>Estilização com cores de alto contraste nos temas Claro e Escuro, funcionando 100% offline em URLs <code>file://</code>.</p>
+            <p>Suavização das camadas secundárias com desfoque gaussiano e escurecimento do fundo com brilho temático.</p>
           </div>
         </div>
 
         <aside class="notes">
           <h4>🎙️ Notas do Apresentador — Slide 3</h4>
-          <p>Explicar como o bundle Prism offline resolve problemas de acesso a arquivos locais sem dependências externas.</p>
+          <p>Utilize o botão direito do mouse para demonstrar a transição de zoom sub-passo por sub-passo.</p>
         </aside>
       </section>
 
-      <!-- SLIDE 4: Epistemological Matrix Table -->
+      <!-- SLIDE 4: Syntax Highlighting Engine -->
       <section class="slide" id="slide-4">
         <div class="slide-header">
-          <span class="sprint-badge badge-lec">Tópico 3 — Tabelas &amp; Design</span>
-          <h2>Matriz Epistemológica &amp; Tabelas Conceituais</h2>
-          <div class="subtitle">Compatibilidade total com temas escuro e claro (Pressione 'T' para alternar)</div>
+          <span class="sprint-badge badge-demo">Highlighting de Código</span>
+          <h2>Prism.js Offline Adaptável a Temas</h2>
+          <div class="subtitle">Tokens com contraste otimizado automaticamente para cada tema e modo</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="code-container">
+            <div class="code-header"><span>ThemeManager.js</span></div>
+            <pre class="code-block"><code class="language-javascript">class ThemeManager {
+    constructor() {
+        this.themes = ['senac', 'nord', 'dracula', 'academic', 'synthwave'];
+        this.currentTheme = 'senac';
+        this.mode = 'dark';
+    }
+
+    cycleTheme() {
+        const nextIdx = (this.themes.indexOf(this.currentTheme) + 1) % this.themes.length;
+        this.currentTheme = this.themes[nextIdx];
+        document.documentElement.setAttribute('data-theme', this.currentTheme);
+    }
+
+    toggleMode() {
+        this.mode = this.mode === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme-mode', this.mode);
+    }
+}</code></pre>
+          </div>
+
+          <div class="card highlight">
+            <h3>Cores Semânticas de Tokens</h3>
+            <p>Cada tema (Senac, Nord, Dracula, Academic, Synthwave) define seus próprios tokens de sintaxe para palavras-chave, funções, strings e comentários em Dark e Light Mode.</p>
+          </div>
+        </div>
+
+        <aside class="notes">
+          <h4>🎙️ Notas do Apresentador — Slide 4</h4>
+          <p>Pressione 'Z' para abrir o bloco de código em tela cheia.</p>
+        </aside>
+      </section>
+
+      <!-- SLIDE 5: Epistemological Matrix Table -->
+      <section class="slide" id="slide-5">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">Tabelas Tematizadas</span>
+          <h2>Matriz de Temas &amp; Identidades Visuais</h2>
+          <div class="subtitle">Pressione 'Shift + T' para experimentar a renderização desta tabela em cada tema</div>
         </div>
 
         <table class="matrix-table">
           <thead>
             <tr>
-              <th class="col-domain">Componente da Engine</th>
-              <th class="col-object">Responsabilidade Técnica</th>
-              <th>Boa Prática de Arquitetura</th>
+              <th>Tema</th>
+              <th>Paleta Principal</th>
+              <th>Dark Mode</th>
+              <th>Light Mode</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>Input Manager</td>
-              <td>Captura de teclas, cliques e roda do mouse</td>
-              <td>Debounce de wheel em <code>250ms</code> para evitar pulos de slide</td>
+              <td><strong>SENAC</strong></td>
+              <td>Cyber Navy &amp; Tech Teal</td>
+              <td>Deep Space + Âmbar Glow</td>
+              <td>Clean Frost White</td>
             </tr>
             <tr>
-              <td>Spotlight Engine</td>
-              <td>Isolamento z-index e matriz 3D de foco</td>
-              <td>Auto-ajuste dinâmico de <code>height: auto</code> ao conteúdo</td>
+              <td><strong>Nord</strong></td>
+              <td>Arctic Polar Night &amp; Frost</td>
+              <td>Nord Dark + Aurora Glow</td>
+              <td>Snow Storm Crisp</td>
             </tr>
             <tr>
-              <td>Annotation Canvas</td>
-              <td>Camada de desenho livre em tempo real</td>
-              <td>Controle de <code>pointer-events</code> dinâmico na caneta</td>
+              <td><strong>Dracula</strong></td>
+              <td>Vampire Purple &amp; Neon Pink</td>
+              <td>Classic Dracula Slate</td>
+              <td>Alucard Daylight</td>
+            </tr>
+            <tr>
+              <td><strong>Academic</strong></td>
+              <td>Oxford Navy &amp; Gold/Sage</td>
+              <td>Slate Minimalist</td>
+              <td>Ivory Paper White</td>
+            </tr>
+            <tr>
+              <td><strong>Synthwave</strong></td>
+              <td>80s Neon Violet &amp; Cyan</td>
+              <td>Cyberpunk Night Glow</td>
+              <td>Pastel Neon Outrun</td>
             </tr>
           </tbody>
         </table>
 
         <aside class="notes">
-          <h4>🎙️ Notas do Apresentador — Slide 4</h4>
-          <p>Pressione a tecla 'T' para mostrar aos alunos o suporte ao tema claro em salas com luz solar intensa.</p>
+          <h4>🎙️ Notas do Apresentador — Slide 5</h4>
+          <p>Alterne os temas agora para mostrar a consistência visual das tabelas.</p>
         </aside>
       </section>
 
-      <!-- SLIDE 5: Cheatsheet & Summary -->
-      <section class="slide" id="slide-5">
+      <!-- SLIDE 6: Cheatsheet & Summary -->
+      <section class="slide" id="slide-6">
         <div class="slide-header">
-          <span class="sprint-badge badge-demo">Resumo — Teclado &amp; Ferramentas</span>
-          <h2>Guia Rápido de Atalhos da Engine</h2>
-          <div class="subtitle">Pressione '?' a qualquer momento para abrir este modal de ajuda</div>
+          <span class="sprint-badge badge-demo">Guia de Atalhos</span>
+          <h2>Controles e Ferramentas da Engine</h2>
+          <div class="subtitle">Pressione '?' a qualquer momento para abrir o painel completo de atalhos</div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <h3>🕹️ Navegação Principal</h3>
-            <p><strong>Navegar:</strong> Setas / Espaço / Clique Direito (Avançar), Esquerdo (Voltar), Scroll Roda.</p>
-            <p style="margin-top: 0.5rem;"><strong>Zoom:</strong> Pressione avançar nos slides com múltiplos cartões.</p>
+            <h3>🕹️ Navegação &amp; Foco</h3>
+            <p><strong>Avançar/Voltar:</strong> Setas / Espaço / Clique Direito / Clique Esquerdo / Scroll.</p>
+            <p style="margin-top: 0.5rem;"><strong>Zoom Spotlight:</strong> Avanço progressivo em cartões e blocos de código.</p>
+            <p style="margin-top: 0.5rem;"><strong>Código Fullscreen:</strong> Pressione <kbd>Z</kbd> com passador de slides.</p>
           </div>
 
           <div class="card highlight">
-            <h3>🎙️ Modos do Apresentador</h3>
-            <p><strong>Notas:</strong> <kbd>N</kbd> (Painel de Notas)</p>
-            <p><strong>Laser:</strong> <kbd>L</kbd> (Apontador Laser)</p>
-            <p><strong>Caneta:</strong> <kbd>D</kbd> (Desenhar) | <kbd>C</kbd> (Limpar)</p>
-            <p><strong>Tema:</strong> <kbd>T</kbd> (Claro/Escuro) | <kbd>P</kbd> (Imprimir PDF)</p>
+            <h3>🎨 Temas &amp; Ferramentas</h3>
+            <p><strong>Modo Claro/Escuro:</strong> <kbd>T</kbd> (Alternar)</p>
+            <p><strong>Trocar Tema:</strong> <kbd>Shift + T</kbd> (Senac, Nord, Dracula, Academic, Synthwave)</p>
+            <p><strong>Apresentador:</strong> <kbd>N</kbd> (Notas) | <kbd>L</kbd> (Laser) | <kbd>D</kbd>/<kbd>C</kbd> (Caneta/Limpar)</p>
+            <p><strong>Exportar PDF:</strong> <kbd>P</kbd> (Modo Impressão 1-Slide/Página)</p>
           </div>
         </div>
 
         <aside class="notes">
-          <h4>🎙️ Notas do Apresentador — Slide 5</h4>
-          <p>Encerrar a demonstração destacando a facilidade de integração em qualquer disciplina do SENAC.</p>
+          <h4>🎙️ Notas do Apresentador — Slide 6</h4>
+          <p>Resumo final dos recursos da engine v3.0.0.</p>
         </aside>
       </section>
 
@@ -216,7 +271,7 @@
 
       <div class="controls-right">
         <button class="btn-ctrl btn-circle" id="btn-next" title="Próximo (→ / Clique Direito)">&gt;</button>
-        <span class="slide-counter">01 / 05</span>
+        <span class="slide-counter">01 / 06</span>
         <button class="btn-ctrl btn-circle" id="btn-help" title="Ajuda de Atalhos (?)">?</button>
       </div>
     </footer>

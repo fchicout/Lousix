@@ -1,0 +1,130 @@
+/* ==========================================================================
+   THEME: SENAC (Cyber Navy / Tech Teal / Amber Glow)
+   Default flagship design system for SENAC academic slides.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Default)
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="senac"],
+[data-theme="senac"][data-theme-mode="dark"],
+[data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #090D16;
+  --bg-surface: #111827;
+  --bg-card: rgba(30, 41, 59, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-highlight: rgba(15, 23, 42, 0.95);
+  --bg-card-hover: rgba(30, 41, 59, 0.95);
+  --bg-topbar: rgba(9, 13, 22, 0.92);
+  --bg-bottombar: rgba(9, 13, 22, 0.92);
+  --bg-code: #090D16;
+  --bg-code-header: rgba(255, 255, 255, 0.04);
+  --bg-table-header: rgba(14, 165, 233, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(14, 165, 233, 0.12);
+  --bg-mesh-2: rgba(139, 92, 246, 0.10);
+  --bg-mesh-3: rgba(16, 185, 129, 0.05);
+
+  /* Accents & Brand */
+  --primary-teal: #0EA5E9;
+  --primary-teal-glow: rgba(14, 165, 233, 0.45);
+  --secondary-amber: #F59E0B;
+  --secondary-emerald: #10B981;
+  --accent-purple: #8B5CF6;
+  --danger-red: #EF4444;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #EF4444;
+  --laser-glow: rgba(239, 68, 68, 0.8);
+  --drawing-color: #F59E0B;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #0EA5E9, #F59E0B);
+  
+  --transition-fast: 0.25s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Toggled via 'T' / data-theme-mode="light" / .light-theme)
+   -------------------------------------------------------------------------- */
+:root[data-theme="senac"][data-theme-mode="light"],
+[data-theme-mode="light"],
+html.light-theme,
+body.light-theme {
+  --bg-dark: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-border: rgba(0, 0, 0, 0.10);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(255, 255, 255, 0.95);
+  --bg-bottombar: rgba(255, 255, 255, 0.95);
+  --bg-code: #F8FAFC;
+  --bg-code-header: #E2E8F0;
+  --bg-table-header: rgba(2, 132, 199, 0.10);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  --bg-mesh-1: rgba(2, 132, 199, 0.08);
+  --bg-mesh-2: rgba(124, 58, 237, 0.06);
+  --bg-mesh-3: rgba(5, 150, 105, 0.04);
+
+  --primary-teal: #0284C7;
+  --primary-teal-glow: rgba(2, 132, 199, 0.25);
+  --secondary-amber: #D97706;
+  --secondary-emerald: #059669;
+  --accent-purple: #7C3AED;
+  --danger-red: #DC2626;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #94A3B8;
+
+  --laser-color: #DC2626;
+  --laser-glow: rgba(220, 38, 38, 0.7);
+  --drawing-color: #0284C7;
+  --slide-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  --progress-gradient: linear-gradient(90deg, #0284C7, #38BDF8, #D97706);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Senac Theme
+   -------------------------------------------------------------------------- */
+/* Dark Mode Syntax */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #64748B !important; font-style: italic; }
+.token.punctuation { color: #94A3B8 !important; }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol { color: #EF4444 !important; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin { color: #10B981 !important; }
+.token.operator, .token.entity, .token.url, .token.keyword { color: #F59E0B !important; font-weight: 700; }
+.token.function, .token.class-name { color: #0EA5E9 !important; font-weight: 600; }
+.token.regex, .token.important, .token.variable { color: #8B5CF6 !important; }
+
+/* Light Mode Syntax */
+[data-theme-mode="light"] .token.comment, html.light-theme .token.comment { color: #64748B !important; font-style: italic; }
+[data-theme-mode="light"] .token.punctuation, html.light-theme .token.punctuation { color: #475569 !important; }
+[data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number { color: #DC2626 !important; }
+[data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string { color: #059669 !important; }
+[data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
+[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
+[data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable { color: #7C3AED !important; }

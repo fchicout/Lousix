@@ -1,0 +1,122 @@
+/* ==========================================================================
+   THEME: DRACULA (Iconic High-Contrast Vampire Palette & Dracula Day)
+   Famous aesthetic with saturated purples, pinks, cyans and yellows.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Classic Dracula)
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"],
+[data-theme="dracula"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #282a36;
+  --bg-surface: #21222c;
+  --bg-card: rgba(40, 42, 54, 0.85);
+  --bg-card-border: rgba(98, 114, 164, 0.35);
+  --bg-card-highlight: #343746;
+  --bg-card-hover: #343746;
+  --bg-topbar: rgba(33, 34, 44, 0.95);
+  --bg-bottombar: rgba(33, 34, 44, 0.95);
+  --bg-code: #1e1f29;
+  --bg-code-header: #282a36;
+  --bg-table-header: rgba(189, 147, 249, 0.20);
+  --border-subtle: rgba(98, 114, 164, 0.20);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(189, 147, 249, 0.14); /* Purple */
+  --bg-mesh-2: rgba(255, 121, 198, 0.10); /* Pink */
+  --bg-mesh-3: rgba(139, 233, 253, 0.08); /* Cyan */
+
+  /* Accents & Brand */
+  --primary-teal: #8be9fd; /* Dracula Cyan */
+  --primary-teal-glow: rgba(139, 233, 253, 0.50);
+  --secondary-amber: #f1fa8c; /* Dracula Yellow */
+  --secondary-emerald: #50fa7b; /* Dracula Green */
+  --accent-purple: #bd93f9; /* Dracula Purple */
+  --danger-red: #ff5555; /* Dracula Red */
+
+  --primary: var(--accent-purple);
+  --primary-glow: rgba(189, 147, 249, 0.50);
+  --accent: #ff79c6; /* Dracula Pink */
+
+  /* Typography & Text */
+  --text-main: #f8f8f2;
+  --text-muted: #bfbfb8;
+  --text-dim: #6272a4;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #ff5555;
+  --laser-glow: rgba(255, 85, 85, 0.85);
+  --drawing-color: #50fa7b;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(10, 10, 15, 0.8);
+  --progress-gradient: linear-gradient(90deg, #bd93f9, #ff79c6, #f1fa8c);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Dracula Day / Alucard Clean)
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"][data-theme-mode="light"],
+[data-theme="dracula"] html.light-theme,
+[data-theme="dracula"] body.light-theme {
+  --bg-dark: #f8f8f2;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-card-border: rgba(40, 42, 54, 0.15);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(248, 248, 242, 0.96);
+  --bg-bottombar: rgba(248, 248, 242, 0.96);
+  --bg-code: #f1f1eb;
+  --bg-code-header: #e6e6dc;
+  --bg-table-header: rgba(124, 58, 237, 0.12);
+  --border-subtle: rgba(40, 42, 54, 0.10);
+
+  --bg-mesh-1: rgba(124, 58, 237, 0.08);
+  --bg-mesh-2: rgba(219, 39, 119, 0.06);
+  --bg-mesh-3: rgba(13, 148, 136, 0.05);
+
+  --primary-teal: #0891b2;
+  --primary-teal-glow: rgba(8, 145, 178, 0.30);
+  --secondary-amber: #d97706;
+  --secondary-emerald: #16a34a;
+  --accent-purple: #7c3aed;
+  --danger-red: #dc2626;
+
+  --primary: var(--accent-purple);
+  --primary-glow: rgba(124, 58, 237, 0.30);
+  --accent: #d11a7a;
+
+  --text-main: #282a36;
+  --text-muted: #6272a4;
+  --text-dim: #8b9bb4;
+
+  --laser-color: #dc2626;
+  --laser-glow: rgba(220, 38, 38, 0.7);
+  --drawing-color: #7c3aed;
+  --slide-shadow: 0 20px 40px -10px rgba(40, 42, 54, 0.15);
+  --progress-gradient: linear-gradient(90deg, #7c3aed, #d11a7a, #d97706);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Dracula Theme
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"] .token.comment { color: #6272a4 !important; font-style: italic; }
+[data-theme="dracula"] .token.punctuation { color: #f8f8f2 !important; }
+[data-theme="dracula"] .token.property, [data-theme="dracula"] .token.boolean, [data-theme="dracula"] .token.number { color: #bd93f9 !important; }
+[data-theme="dracula"] .token.string, [data-theme="dracula"] .token.char { color: #f1fa8c !important; }
+[data-theme="dracula"] .token.operator, [data-theme="dracula"] .token.keyword { color: #ff79c6 !important; font-weight: 700; }
+[data-theme="dracula"] .token.function, [data-theme="dracula"] .token.class-name { color: #50fa7b !important; font-weight: 600; }
+[data-theme="dracula"] .token.variable, [data-theme="dracula"] .token.regex { color: #8be9fd !important; }
+
+[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #6272a4 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.punctuation { color: #282a36 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #b45309 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #d11a7a !important; font-weight: 700; }
+[data-theme="dracula"][data-theme-mode="light"] .token.function { color: #16a34a !important; font-weight: 600; }
+[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #0891b2 !important; }

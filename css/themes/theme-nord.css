@@ -1,0 +1,122 @@
+/* ==========================================================================
+   THEME: NORD (Arctic Polar Night & Frost Aurora)
+   Clean, cool Scandinavian aesthetic for elegant technical presentations.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Polar Night)
+   -------------------------------------------------------------------------- */
+[data-theme="nord"],
+[data-theme="nord"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #2E3440;
+  --bg-surface: #3B4252;
+  --bg-card: rgba(46, 52, 64, 0.85);
+  --bg-card-border: rgba(216, 222, 233, 0.15);
+  --bg-card-highlight: #434C5E;
+  --bg-card-hover: #434C5E;
+  --bg-topbar: rgba(46, 52, 64, 0.94);
+  --bg-bottombar: rgba(46, 52, 64, 0.94);
+  --bg-code: #242933;
+  --bg-code-header: #2E3440;
+  --bg-table-header: rgba(136, 192, 208, 0.20);
+  --border-subtle: rgba(216, 222, 233, 0.10);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(136, 192, 208, 0.12); /* Frost Teal */
+  --bg-mesh-2: rgba(180, 142, 173, 0.10); /* Aurora Purple */
+  --bg-mesh-3: rgba(163, 190, 140, 0.08); /* Aurora Green */
+
+  /* Accents & Brand (Nord Palette) */
+  --primary-teal: #88C0D0; /* Frost */
+  --primary-teal-glow: rgba(136, 192, 208, 0.45);
+  --secondary-amber: #EBCB8B; /* Aurora Yellow */
+  --secondary-emerald: #A3BE8C; /* Aurora Green */
+  --accent-purple: #B48EAD; /* Aurora Purple */
+  --danger-red: #BF616A; /* Aurora Red */
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #ECEFF4;
+  --text-muted: #D8DEE9;
+  --text-dim: #929DAC;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #BF616A;
+  --laser-glow: rgba(191, 97, 106, 0.85);
+  --drawing-color: #88C0D0;
+  --card-border-radius: 18px;
+  --slide-shadow: 0 30px 60px -12px rgba(15, 17, 23, 0.7);
+  --progress-gradient: linear-gradient(90deg, #5E81AC, #88C0D0, #EBCB8B);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Snow Storm)
+   -------------------------------------------------------------------------- */
+[data-theme="nord"][data-theme-mode="light"],
+[data-theme="nord"] html.light-theme,
+[data-theme="nord"] body.light-theme {
+  --bg-dark: #ECEFF4;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-border: rgba(46, 52, 64, 0.12);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(236, 239, 244, 0.95);
+  --bg-bottombar: rgba(236, 239, 244, 0.95);
+  --bg-code: #F4F6FB;
+  --bg-code-header: #E5E9F0;
+  --bg-table-header: rgba(94, 129, 172, 0.15);
+  --border-subtle: rgba(46, 52, 64, 0.08);
+
+  --bg-mesh-1: rgba(94, 129, 172, 0.10);
+  --bg-mesh-2: rgba(180, 142, 173, 0.08);
+  --bg-mesh-3: rgba(163, 190, 140, 0.06);
+
+  --primary-teal: #5E81AC; /* Deep Frost Blue */
+  --primary-teal-glow: rgba(94, 129, 172, 0.30);
+  --secondary-amber: #D08770; /* Aurora Orange */
+  --secondary-emerald: #4C9A2A;
+  --accent-purple: #9A6B90;
+  --danger-red: #C53B49;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #2E3440;
+  --text-muted: #4C566A;
+  --text-dim: #7B88A1;
+
+  --laser-color: #C53B49;
+  --laser-glow: rgba(197, 59, 73, 0.7);
+  --drawing-color: #5E81AC;
+  --slide-shadow: 0 20px 40px -10px rgba(46, 52, 64, 0.15);
+  --progress-gradient: linear-gradient(90deg, #5E81AC, #81A1C1, #D08770);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Nord Theme
+   -------------------------------------------------------------------------- */
+[data-theme="nord"] .token.comment { color: #616E88 !important; font-style: italic; }
+[data-theme="nord"] .token.punctuation { color: #ECEFF4 !important; }
+[data-theme="nord"] .token.property, [data-theme="nord"] .token.boolean, [data-theme="nord"] .token.number { color: #B48EAD !important; }
+[data-theme="nord"] .token.string, [data-theme="nord"] .token.char { color: #A3BE8C !important; }
+[data-theme="nord"] .token.operator, [data-theme="nord"] .token.keyword { color: #81A1C1 !important; font-weight: 700; }
+[data-theme="nord"] .token.function, [data-theme="nord"] .token.class-name { color: #88C0D0 !important; font-weight: 600; }
+[data-theme="nord"] .token.variable, [data-theme="nord"] .token.regex { color: #EBCB8B !important; }
+
+[data-theme="nord"][data-theme-mode="light"] .token.comment { color: #7B88A1 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.punctuation { color: #3B4252 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.property, [data-theme="nord"][data-theme-mode="light"] .token.number { color: #9A6B90 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.string { color: #4C9A2A !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.keyword { color: #5E81AC !important; font-weight: 700; }
+[data-theme="nord"][data-theme-mode="light"] .token.function { color: #2B6CB0 !important; font-weight: 600; }
+[data-theme="nord"][data-theme-mode="light"] .token.variable { color: #C05621 !important; }

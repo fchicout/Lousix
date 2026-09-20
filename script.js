@@ -80,8 +80,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>C</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Alternar Tema Claro / Escuro</td>
+            <td class="shortcut-desc">Alternar Modo Claro / Escuro</td>
             <td class="shortcut-keys"><kbd>T</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Trocar Tema Visual (Senac, Nord, Dracula, Academic, Synthwave)</td>
+            <td class="shortcut-keys"><kbd>Shift + T</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Modo Impressão / Exportar PDF</td>
@@ -94,6 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
           <tr>
             <td class="shortcut-desc">Zoom em Figura (Tela Cheia)</td>
             <td class="shortcut-keys"><kbd>Clique na Imagem</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Código em Tela Cheia / Scroll Passador</td>
+            <td class="shortcut-keys"><kbd>Z</kbd><kbd>⛶ Zoom</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
@@ -119,40 +127,100 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // Theme Toggle Support (Light vs Dark Mode for Sunlit Classrooms)
+  // Multi-Theme & Dark/Light Mode Engine (Keyboard shortcuts: T and Shift+T)
   // --------------------------------------------------------------------------
+  const THEMES = ['senac', 'nord', 'dracula', 'academic', 'synthwave'];
+  const THEME_LABELS = {
+    senac: 'SENAC Cyber Navy',
+    nord: 'Nord Arctic Frost',
+    dracula: 'Dracula Vampire',
+    academic: 'Academic Oxford',
+    synthwave: 'Synthwave 80s Neon'
+  };
+
+  let currentThemeName = 'senac';
+  let currentThemeMode = 'dark';
+
   const btnTheme = document.getElementById('btn-theme') || document.getElementById('btn-toggle-theme');
 
-  function applyTheme(theme) {
-    if (theme === 'light') {
-      document.documentElement.setAttribute('data-theme', 'light');
+  // Floating Toast Notification Container
+  let themeToast = document.querySelector('.theme-toast-notify');
+  if (!themeToast) {
+    themeToast = document.createElement('div');
+    themeToast.className = 'theme-toast-notify';
+    document.body.appendChild(themeToast);
+  }
+
+  let toastTimeout = null;
+  function showThemeToast(msg) {
+    if (!themeToast) return;
+    themeToast.innerHTML = msg;
+    themeToast.classList.add('show');
+    if (toastTimeout) clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+      themeToast.classList.remove('show');
+    }, 2200);
+  }
+
+  function applyTheme(themeName, mode, showNotification = false) {
+    if (!THEMES.includes(themeName)) {
+      themeName = 'senac';
+    }
+    if (mode !== 'light' && mode !== 'dark') {
+      mode = 'dark';
+    }
+
+    currentThemeName = themeName;
+    currentThemeMode = mode;
+
+    document.documentElement.setAttribute('data-theme', themeName);
+    document.documentElement.setAttribute('data-theme-mode', mode);
+
+    if (mode === 'light') {
       document.body.classList.add('light-theme');
       if (btnTheme) btnTheme.innerHTML = '🌙 Escuro (T)';
     } else {
-      document.documentElement.setAttribute('data-theme', 'dark');
       document.body.classList.remove('light-theme');
       if (btnTheme) btnTheme.innerHTML = '☀️ Claro (T)';
     }
+
     try {
-      localStorage.setItem('senac-slide-theme', theme);
-      localStorage.setItem('senac_theme', theme);
+      localStorage.setItem('senac-slide-theme', mode);
+      localStorage.setItem('senac_theme', mode);
+      localStorage.setItem('slide_theme_name', themeName);
+      localStorage.setItem('slide_theme_mode', mode);
     } catch (e) {}
+
+    if (showNotification) {
+      const modeLabel = mode === 'light' ? 'Modo Claro ☀️' : 'Modo Escuro 🌙';
+      const label = THEME_LABELS[themeName] || themeName;
+      showThemeToast(`🎨 <strong>${label}</strong> · ${modeLabel}`);
+    }
   }
 
-  function toggleTheme() {
-    const isLight = document.documentElement.getAttribute('data-theme') === 'light' || document.body.classList.contains('light-theme');
-    applyTheme(isLight ? 'dark' : 'light');
+  function toggleThemeMode() {
+    const newMode = currentThemeMode === 'light' ? 'dark' : 'light';
+    applyTheme(currentThemeName, newMode, true);
   }
 
-  // Load initial theme from localStorage or attribute
-  let initialTheme = 'dark';
+  function cycleTheme() {
+    const currentIndex = THEMES.indexOf(currentThemeName);
+    const nextIndex = (currentIndex + 1) % THEMES.length;
+    const nextTheme = THEMES[nextIndex];
+    applyTheme(nextTheme, currentThemeMode, true);
+  }
+
+  // Load initial theme and mode from DOM attributes or localStorage
   try {
-    initialTheme = localStorage.getItem('senac_theme') || localStorage.getItem('senac-slide-theme') || 
-      (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark');
+    const savedTheme = localStorage.getItem('slide_theme_name') || 
+      (THEMES.includes(document.documentElement.getAttribute('data-theme')) ? document.documentElement.getAttribute('data-theme') : 'senac');
+    const savedMode = localStorage.getItem('slide_theme_mode') || localStorage.getItem('senac_theme') || 
+      (document.documentElement.getAttribute('data-theme-mode') || 
+      (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'));
+    applyTheme(savedTheme, savedMode, false);
   } catch (e) {
-    if (document.documentElement.getAttribute('data-theme') === 'light') initialTheme = 'light';
+    applyTheme('senac', 'dark', false);
   }
-  applyTheme(initialTheme);
 
   // Toggle Black Screen (Period Key)
   function toggleBlackScreen() {
@@ -170,10 +238,13 @@ document.addEventListener('DOMContentLoaded', () => {
     shortcutsOverlay.classList.toggle('active');
   }
 
-  // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box)
+  // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box, .uml-box)
   function getSlideBlocks(slide) {
     if (!slide) return [];
-    return Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box'));
+    const all = Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box, .uml-box'));
+    return all.filter((el, idx, arr) => {
+      return !arr.some((other) => other !== el && other.contains(el));
+    });
   }
 
   // Clear zoom & spotlight focus states on a slide
@@ -227,49 +298,73 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (blockOffset.width <= 0 || blockOffset.height <= 0) return;
 
-      const marginY = 25;
-      const marginX = 35;
+      const isUML = targetBlock.classList.contains('uml-box');
+      const marginY = isUML ? 15 : 25;
+      const marginX = isUML ? 20 : 35;
+
+      const naturalWidth = Math.max(targetBlock.scrollWidth || 0, blockOffset.width);
+      const naturalHeight = Math.max(targetBlock.scrollHeight || 0, blockOffset.height);
+      const effectiveWidth = isUML ? naturalWidth : blockOffset.width;
+      const effectiveHeight = isUML ? naturalHeight : blockOffset.height;
 
       const maxAvailableHeight = slideHeight - (2 * marginY);
       const maxAvailableWidth = slideWidth - (2 * marginX);
 
-      let scaleFactor = 1.3;
-      const widthScale = maxAvailableWidth / blockOffset.width;
-      const heightScale = maxAvailableHeight / blockOffset.height;
+      const widthScale = maxAvailableWidth / effectiveWidth;
+      const heightScale = maxAvailableHeight / effectiveHeight;
 
-      scaleFactor = Math.min(scaleFactor, widthScale, heightScale);
-
-      if (targetBlock.classList.contains('matrix-table')) {
-        scaleFactor = Math.min(1.2, scaleFactor);
+      let scaleFactor = 1.35;
+      if (isUML) {
+        // Generously enlarge UML classes so all methods, parameters and attributes are fully and easily readable
+        scaleFactor = Math.min(2.1, widthScale * 0.96, heightScale * 0.96);
+        scaleFactor = Math.max(1.25, scaleFactor);
+      } else {
+        scaleFactor = Math.min(scaleFactor, widthScale, heightScale);
+        if (targetBlock.classList.contains('matrix-table')) {
+          scaleFactor = Math.min(1.2, scaleFactor);
+        }
+        scaleFactor = Math.max(1.02, scaleFactor);
       }
-      scaleFactor = Math.max(1.02, scaleFactor);
 
       // Slide center coordinates in local slide space
       const slideCenterX = slideWidth / 2;
       const slideCenterY = slideHeight / 2;
 
       // Target block center coordinates in local slide space
-      const blockCenterX = blockOffset.left + blockOffset.width / 2;
-      const blockCenterY = blockOffset.top + blockOffset.height / 2;
+      const blockCenterX = blockOffset.left + effectiveWidth / 2;
+      const blockCenterY = blockOffset.top + effectiveHeight / 2;
 
       // Delta translation inside slide to align target block center with slide center
       let deltaX = slideCenterX - blockCenterX;
       let deltaY = slideCenterY - blockCenterY;
 
-      // Boundary clamping to ensure scaled block stays within top/bottom margins
-      const scaledHalfHeight = (blockOffset.height * scaleFactor) / 2;
+      // Boundary clamping to ensure scaled block stays within top/bottom & left/right margins
+      const scaledHalfHeight = (effectiveHeight * scaleFactor) / 2;
+      const scaledHalfWidth = (effectiveWidth * scaleFactor) / 2;
+
       const finalCenterY = blockCenterY + deltaY;
+      const finalCenterX = blockCenterX + deltaX;
 
       const finalTop = finalCenterY - scaledHalfHeight;
       const finalBottom = finalCenterY + scaledHalfHeight;
+      const finalLeft = finalCenterX - scaledHalfWidth;
+      const finalRight = finalCenterX + scaledHalfWidth;
 
       const allowedMinTop = marginY;
       const allowedMaxBottom = slideHeight - marginY;
+      const allowedMinLeft = marginX;
+      const allowedMaxRight = slideWidth - marginX;
 
       if (finalTop < allowedMinTop) {
         deltaY += (allowedMinTop - finalTop);
       } else if (finalBottom > allowedMaxBottom) {
         deltaY -= (finalBottom - allowedMaxBottom);
+      }
+
+      if (finalLeft < allowedMinLeft) {
+        deltaX += (allowedMinLeft - finalLeft);
+      } else if (finalRight > allowedMaxRight) {
+        deltaX -= (finalRight - allowedMaxRight);
       }
 
       // Re-enable zoom-mode & apply local 3D transform
@@ -627,11 +722,11 @@ document.addEventListener('DOMContentLoaded', () => {
     nextStep();
   });
 
-  // Mouse Left Click Handler: Move Backward (Ignore clicks on controls)
+  // Mouse Left Click Handler: Move Backward (Ignore clicks on controls, cards, and diagrams)
   document.addEventListener('click', (e) => {
     if (document.body.classList.contains('print-mode')) return;
     if (e.button !== 0) return;
-    if (e.target.closest('.shortcuts-modal-overlay, .black-screen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, button, a, input, select, textarea')) return;
+    if (e.target.closest('.shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, .card, .uml-container, .uml-box, .code-container, .btn-ctrl, button, a, input, select, textarea')) return;
 
     prevStep();
   });
@@ -701,10 +796,187 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnPrint) btnPrint.addEventListener('click', togglePrintMode);
   if (btnDoPrint) btnDoPrint.addEventListener('click', () => window.print());
   if (btnExitPrint) btnExitPrint.addEventListener('click', togglePrintMode);
+  if (btnTheme) btnTheme.addEventListener('click', toggleThemeMode);
+
+  // --------------------------------------------------------------------------
+  // Code Card Fullscreen & Line Scroll Engine (Dongle Clicker Optimized)
+  // --------------------------------------------------------------------------
+  let activeCodeFullscreenBody = null;
+  let codeOverlay = document.getElementById('code-fullscreen-overlay');
+
+  function initCodeFullscreenOverlay() {
+    if (!codeOverlay) {
+      codeOverlay = document.createElement('div');
+      codeOverlay.id = 'code-fullscreen-overlay';
+      codeOverlay.className = 'code-fullscreen-overlay';
+      codeOverlay.innerHTML = `
+        <div class="code-fullscreen-header">
+          <div class="code-fullscreen-title">
+            <span class="code-lang-tag">☕ CÓDIGO FONTE (TELA CHEIA)</span>
+            <span class="code-file-name" id="code-fs-title">Visualização de Código</span>
+          </div>
+          <div class="code-fullscreen-hint">
+            <span>⌨️ Use o Passador (PgDn/PgUp/Setas) para rolar linha a linha</span>
+            <button class="btn-close-code-fs" id="btn-close-code-fs" title="Fechar (Esc / Z)">✕ Fechar (Esc)</button>
+          </div>
+        </div>
+        <div class="code-fullscreen-body" id="code-fullscreen-body">
+          <pre class="code-fullscreen-pre"><code id="code-fullscreen-content" class="language-java"></code></pre>
+        </div>
+      `;
+      document.body.appendChild(codeOverlay);
+
+      const btnClose = document.getElementById('btn-close-code-fs');
+      if (btnClose) {
+        btnClose.addEventListener('click', exitCodeFullscreen);
+      }
+
+      codeOverlay.addEventListener('click', (e) => {
+        if (e.target === codeOverlay) {
+          exitCodeFullscreen();
+        }
+      });
+    }
+  }
+
+  function enterCodeFullscreen(preElem) {
+    if (!preElem) return;
+    initCodeFullscreenOverlay();
+
+    const card = preElem.closest('.card') || preElem.closest('.slide') || preElem.parentElement;
+    const titleElem = card ? card.querySelector('h3, h4, .card-title, h2') : null;
+    const titleText = titleElem ? titleElem.textContent.trim() : 'Código Fonte';
+
+    const codeElem = preElem.querySelector('code') || preElem;
+    const fsTitle = document.getElementById('code-fs-title');
+    const fsCode = document.getElementById('code-fullscreen-content');
+    const fsBody = document.getElementById('code-fullscreen-body');
+
+    if (fsTitle) fsTitle.textContent = titleText;
+    if (fsCode) {
+      fsCode.innerHTML = codeElem.innerHTML;
+      if (window.Prism) {
+        Prism.highlightElement(fsCode);
+      }
+    }
+
+    codeOverlay.classList.add('active');
+    activeCodeFullscreenBody = fsBody;
+    if (activeCodeFullscreenBody) {
+      activeCodeFullscreenBody.scrollTop = 0;
+    }
+  }
+
+  function exitCodeFullscreen() {
+    if (codeOverlay) {
+      codeOverlay.classList.remove('active');
+    }
+    activeCodeFullscreenBody = null;
+  }
+
+  function scrollCodeFullscreen(direction, delta = 80) {
+    if (!activeCodeFullscreenBody) return;
+    activeCodeFullscreenBody.scrollBy({
+      top: direction * delta,
+      behavior: 'smooth'
+    });
+  }
+
+  function initCodeCards() {
+    initCodeFullscreenOverlay();
+    const allCodeBlocks = document.querySelectorAll('pre.code-block, .code-container pre, .card pre');
+    allCodeBlocks.forEach((pre) => {
+      const card = pre.closest('.card') || pre.parentElement;
+      const parent = pre.parentElement;
+
+      if (card) {
+        card.style.cursor = 'pointer';
+        card.addEventListener('click', (e) => {
+          e.stopPropagation();
+          enterCodeFullscreen(pre);
+        });
+      }
+
+      if (parent && !parent.querySelector('.btn-code-zoom')) {
+        const btnZoom = document.createElement('button');
+        btnZoom.className = 'btn-code-zoom';
+        btnZoom.setAttribute('title', 'Expandir Código em Tela Cheia (Z / Clique)');
+        btnZoom.innerHTML = '⛶ Zoom';
+        btnZoom.addEventListener('click', (e) => {
+          e.stopPropagation();
+          enterCodeFullscreen(pre);
+        });
+
+        if (parent.classList.contains('code-container') || parent.classList.contains('card')) {
+          parent.style.position = 'relative';
+          parent.insertBefore(btnZoom, parent.firstChild);
+        } else {
+          pre.style.position = 'relative';
+          pre.appendChild(btnZoom);
+        }
+      }
+    });
+  }
+
+  function initUMLBoxes() {
+    document.querySelectorAll('.uml-box').forEach((umlBox) => {
+      umlBox.style.cursor = 'zoom-in';
+      umlBox.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const slide = umlBox.closest('.slide');
+        if (!slide) return;
+        const slideIndex = Array.from(slides).indexOf(slide);
+        if (slideIndex === -1) return;
+
+        const blocks = getSlideBlocks(slide);
+        const blockIndex = blocks.indexOf(umlBox);
+        if (blockIndex !== -1) {
+          if (currentSlideIndex === slideIndex && currentSubStep === blockIndex + 1) {
+            updateSlide(slideIndex, 0);
+          } else {
+            updateSlide(slideIndex, blockIndex + 1);
+          }
+        }
+      });
+    });
+  }
 
   // Global Keyboard Controls
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('.shortcuts-modal-overlay input, textarea, select')) return;
+
+    // Handle Code Fullscreen Mode navigation (Dongle-friendly line/page scrolling)
+    if (activeCodeFullscreenBody && codeOverlay && codeOverlay.classList.contains('active')) {
+      switch (e.key) {
+        case 'ArrowDown':
+        case 'ArrowRight':
+          e.preventDefault();
+          scrollCodeFullscreen(1, 75);
+          return;
+        case 'PageDown':
+        case ' ':
+          e.preventDefault();
+          scrollCodeFullscreen(1, 240);
+          return;
+        case 'ArrowUp':
+        case 'ArrowLeft':
+          e.preventDefault();
+          scrollCodeFullscreen(-1, 75);
+          return;
+        case 'PageUp':
+          e.preventDefault();
+          scrollCodeFullscreen(-1, 240);
+          return;
+        case 'Escape':
+        case 'z':
+        case 'Z':
+          e.preventDefault();
+          exitCodeFullscreen();
+          return;
+        default:
+          return;
+      }
+    }
 
     switch (e.key) {
       case 'ArrowRight':
@@ -737,6 +1009,16 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'F':
         e.preventDefault();
         toggleFullscreen();
+        break;
+
+      case 'z':
+      case 'Z':
+        e.preventDefault();
+        const activeSlide = slides[currentSlideIndex];
+        const codePre = activeSlide ? activeSlide.querySelector('pre') : null;
+        if (codePre) {
+          enterCodeFullscreen(codePre);
+        }
         break;
 
       case '.':
@@ -782,12 +1064,18 @@ document.addEventListener('DOMContentLoaded', () => {
       case 't':
       case 'T':
         e.preventDefault();
-        toggleTheme();
+        if (e.shiftKey) {
+          cycleTheme();
+        } else {
+          toggleThemeMode();
+        }
         break;
 
       case 'Escape':
         e.preventDefault();
-        if (lightboxModal && lightboxModal.classList.contains('active')) {
+        if (codeOverlay && codeOverlay.classList.contains('active')) {
+          exitCodeFullscreen();
+        } else if (lightboxModal && lightboxModal.classList.contains('active')) {
           closeImageLightbox();
         } else if (shortcutsOverlay.classList.contains('active')) {
           shortcutsOverlay.classList.remove('active');
@@ -825,8 +1113,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  initCodeCards();
+  initUMLBoxes();
   runOfflinePrism();
-
 
   // Initialize First Slide
   updateSlide(0, 0);

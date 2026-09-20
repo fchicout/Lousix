@@ -1,0 +1,122 @@
+/* ==========================================================================
+   THEME: SYNTHWAVE (80s Cyberpunk Neon & Retro Wave)
+   Vibrant neon pink, cyan, electric yellow and deep ultraviolet aesthetics.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Neon Cyberpunk Night)
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"],
+[data-theme="synthwave"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #18122B;
+  --bg-surface: #241442;
+  --bg-card: rgba(44, 25, 82, 0.75);
+  --bg-card-border: rgba(255, 42, 133, 0.30);
+  --bg-card-highlight: #391B6D;
+  --bg-card-hover: #391B6D;
+  --bg-topbar: rgba(24, 18, 43, 0.96);
+  --bg-bottombar: rgba(24, 18, 43, 0.96);
+  --bg-code: #120C22;
+  --bg-code-header: #241442;
+  --bg-table-header: rgba(255, 42, 133, 0.20);
+  --border-subtle: rgba(255, 42, 133, 0.15);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(255, 42, 133, 0.16); /* Neon Pink */
+  --bg-mesh-2: rgba(0, 240, 255, 0.12); /* Cyber Cyan */
+  --bg-mesh-3: rgba(157, 78, 221, 0.10); /* Electric Purple */
+
+  /* Accents & Brand */
+  --primary-teal: #00F0FF; /* Cyber Cyan */
+  --primary-teal-glow: rgba(0, 240, 255, 0.60);
+  --secondary-amber: #FFE600; /* Neon Amber */
+  --secondary-emerald: #05FFA1; /* Electric Green */
+  --accent-purple: #FF2A85; /* Neon Pink */
+  --danger-red: #FF0055;
+
+  --primary: #FF2A85;
+  --primary-glow: rgba(255, 42, 133, 0.60);
+  --accent: #00F0FF;
+
+  /* Typography & Text */
+  --text-main: #FFFFFF;
+  --text-muted: #E0C3FC;
+  --text-dim: #9D4EDD;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #FF0055;
+  --laser-glow: rgba(255, 0, 85, 0.9);
+  --drawing-color: #00F0FF;
+  --card-border-radius: 22px;
+  --slide-shadow: 0 30px 70px -10px rgba(255, 42, 133, 0.25), 0 20px 40px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #FF2A85, #9D4EDD, #00F0FF);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Outrun Daylight / Pastel Neon)
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"][data-theme-mode="light"],
+[data-theme="synthwave"] html.light-theme,
+[data-theme="synthwave"] body.light-theme {
+  --bg-dark: #FAF5FF;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-border: rgba(157, 78, 221, 0.20);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(250, 245, 255, 0.96);
+  --bg-bottombar: rgba(250, 245, 255, 0.96);
+  --bg-code: #F5EEFD;
+  --bg-code-header: #EBD9FC;
+  --bg-table-header: rgba(217, 17, 107, 0.12);
+  --border-subtle: rgba(157, 78, 221, 0.12);
+
+  --bg-mesh-1: rgba(217, 17, 107, 0.08);
+  --bg-mesh-2: rgba(8, 145, 178, 0.06);
+  --bg-mesh-3: rgba(147, 51, 234, 0.05);
+
+  --primary-teal: #0891B2;
+  --primary-teal-glow: rgba(8, 145, 178, 0.30);
+  --secondary-amber: #D97706;
+  --secondary-emerald: #059669;
+  --accent-purple: #D9116B;
+  --danger-red: #E11D48;
+
+  --primary: #D9116B;
+  --primary-glow: rgba(217, 17, 107, 0.30);
+  --accent: #0891B2;
+
+  --text-main: #2E1065;
+  --text-muted: #6B21A8;
+  --text-dim: #A855F7;
+
+  --laser-color: #E11D48;
+  --laser-glow: rgba(225, 29, 72, 0.7);
+  --drawing-color: #D9116B;
+  --slide-shadow: 0 20px 45px -8px rgba(157, 78, 221, 0.15);
+  --progress-gradient: linear-gradient(90deg, #D9116B, #9333EA, #0891B2);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Synthwave Theme
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"] .token.comment { color: #9D4EDD !important; font-style: italic; }
+[data-theme="synthwave"] .token.punctuation { color: #FFFFFF !important; }
+[data-theme="synthwave"] .token.property, [data-theme="synthwave"] .token.boolean, [data-theme="synthwave"] .token.number { color: #FFE600 !important; }
+[data-theme="synthwave"] .token.string, [data-theme="synthwave"] .token.char { color: #05FFA1 !important; }
+[data-theme="synthwave"] .token.operator, [data-theme="synthwave"] .token.keyword { color: #FF2A85 !important; font-weight: 700; text-shadow: 0 0 8px rgba(255, 42, 133, 0.6); }
+[data-theme="synthwave"] .token.function, [data-theme="synthwave"] .token.class-name { color: #00F0FF !important; font-weight: 600; text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
+[data-theme="synthwave"] .token.variable, [data-theme="synthwave"] .token.regex { color: #E0C3FC !important; }
+
+[data-theme="synthwave"][data-theme-mode="light"] .token.comment { color: #7E22CE !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.punctuation { color: #2E1065 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #D97706 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #059669 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #D9116B !important; font-weight: 700; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.function { color: #0891B2 !important; font-weight: 600; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.variable { color: #9333EA !important; }
