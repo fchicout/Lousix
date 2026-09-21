@@ -779,7 +779,107 @@ aside.notes {
 }
 
 /* --------------------------------------------------------------------------
-   12. Print / PDF Export Optimization Rules (1-Slide-per-Page)
+   12. Print Mode On-Screen Preview (Shortcut P) & Print Controls Overlay
+   -------------------------------------------------------------------------- */
+.print-controls-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  background: var(--bg-surface, #111827);
+  border-bottom: 2px solid var(--primary-teal, #0EA5E9);
+  padding: 0.75rem 2rem;
+  display: none;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  color: var(--text-main, #F8FAFC);
+  font-size: 0.9rem;
+}
+
+body.print-mode .print-controls-overlay {
+  display: flex !important;
+}
+
+body.print-mode {
+  overflow-y: auto !important;
+  height: auto !important;
+  background: var(--bg-dark, #090D16);
+  padding-top: 60px;
+}
+
+body.print-mode .presentation-container {
+  height: auto !important;
+  display: block !important;
+}
+
+body.print-mode .top-bar,
+body.print-mode .bottom-bar,
+body.print-mode .progress-container,
+body.print-mode .laser-dot,
+body.print-mode #drawing-canvas,
+body.print-mode .notes-panel,
+body.print-mode .notes-indicator-hint,
+body.print-mode .theme-toast-notify {
+  display: none !important;
+}
+
+body.print-mode .slide-viewport,
+body.print-mode .slides-deck {
+  height: auto !important;
+  display: block !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  perspective: none !important;
+}
+
+body.print-mode .slide {
+  position: relative !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 90vw !important;
+  max-width: 1200px !important;
+  height: auto !important;
+  min-height: 85vh !important;
+  max-height: none !important;
+  margin: 2rem auto !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: none !important;
+  filter: none !important;
+  transition: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 3rem !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  background: var(--bg-card, rgba(30, 41, 59, 0.75)) !important;
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12)) !important;
+}
+
+body.print-mode *,
+body.print-mode .card,
+body.print-mode .teams-code-box,
+body.print-mode .code-container,
+body.print-mode .matrix-table,
+body.print-mode .slide-header,
+body.print-mode .focused-target {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  transform: none !important;
+  transition: none !important;
+  animation: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. Native Print / PDF Export Optimization Rules (1-Slide-per-Page)
    -------------------------------------------------------------------------- */
 @media print {
   @page {
@@ -797,7 +897,7 @@ aside.notes {
   
   .bg-mesh, .progress-container, .top-bar, .bottom-bar,
   .laser-dot, #drawing-canvas, .notes-panel, .shortcuts-modal-overlay,
-  .theme-toast-notify {
+  .theme-toast-notify, .print-controls-overlay {
     display: none !important;
   }
   
