@@ -779,7 +779,69 @@ aside.notes {
 }
 
 /* --------------------------------------------------------------------------
-   12. Print Mode On-Screen Preview (Shortcut P) & Print Controls Overlay
+   12. SVG Diagrams & Directed Graphs (DAGs) Adaptive Theming
+   -------------------------------------------------------------------------- */
+svg .svg-node-root { fill: #0B1120; stroke: var(--primary-teal, #0EA5E9); stroke-width: 2.5; }
+svg .svg-node-mid { fill: #0B1120; stroke: var(--secondary-amber, #F59E0B); stroke-width: 2; }
+svg .svg-node-win { fill: #0B1120; stroke: var(--secondary-emerald, #10B981); stroke-width: 2.5; }
+svg .svg-node-danger { fill: #0B1120; stroke: var(--danger-red, #EF4444); stroke-width: 2; }
+
+/* In light mode (either data-theme-mode="light" or body.light-theme) */
+[data-theme-mode="light"] svg .svg-node-root,
+html.light-theme svg .svg-node-root,
+body.light-theme svg .svg-node-root { fill: #F0F9FF !important; stroke: var(--primary-teal, #0284C7) !important; }
+
+[data-theme-mode="light"] svg .svg-node-mid,
+html.light-theme svg .svg-node-mid,
+body.light-theme svg .svg-node-mid { fill: #FFFBEB !important; stroke: var(--secondary-amber, #D97706) !important; }
+
+[data-theme-mode="light"] svg .svg-node-win,
+html.light-theme svg .svg-node-win,
+body.light-theme svg .svg-node-win { fill: #ECFDF5 !important; stroke: var(--secondary-emerald, #059669) !important; }
+
+[data-theme-mode="light"] svg .svg-node-danger,
+html.light-theme svg .svg-node-danger,
+body.light-theme svg .svg-node-danger { fill: #FFF1F2 !important; stroke: var(--danger-red, #DC2626) !important; }
+
+/* SVG Texts and Labels Adaptation for High Contrast */
+[data-theme-mode="light"] svg text[fill="#38BDF8"],
+html.light-theme svg text[fill="#38BDF8"],
+body.light-theme svg text[fill="#38BDF8"],
+[data-theme-mode="light"] svg text.svg-text-primary,
+body.light-theme svg text.svg-text-primary { fill: #0284C7 !important; font-weight: 700 !important; }
+
+[data-theme-mode="light"] svg text[fill="#94A3B8"],
+html.light-theme svg text[fill="#94A3B8"],
+body.light-theme svg text[fill="#94A3B8"],
+[data-theme-mode="light"] svg text.svg-text-muted,
+body.light-theme svg text.svg-text-muted { fill: #475569 !important; font-weight: 600 !important; }
+
+[data-theme-mode="light"] svg text[fill="#FBBF24"],
+html.light-theme svg text[fill="#FBBF24"],
+body.light-theme svg text[fill="#FBBF24"],
+[data-theme-mode="light"] svg text.svg-text-amber,
+body.light-theme svg text.svg-text-amber { fill: #B45309 !important; font-weight: 700 !important; }
+
+[data-theme-mode="light"] svg text[fill="#34D399"],
+html.light-theme svg text[fill="#34D399"],
+body.light-theme svg text[fill="#34D399"],
+[data-theme-mode="light"] svg text.svg-text-emerald,
+body.light-theme svg text.svg-text-emerald { fill: #047857 !important; font-weight: 700 !important; }
+
+[data-theme-mode="light"] svg text[fill="#6EE7B7"],
+html.light-theme svg text[fill="#6EE7B7"],
+body.light-theme svg text[fill="#6EE7B7"],
+[data-theme-mode="light"] svg text.svg-text-win-sub,
+body.light-theme svg text.svg-text-win-sub { fill: #065F46 !important; font-weight: 600 !important; }
+
+[data-theme-mode="light"] svg text[fill="#FB7185"],
+html.light-theme svg text[fill="#FB7185"],
+body.light-theme svg text[fill="#FB7185"],
+[data-theme-mode="light"] svg text.svg-text-rose,
+body.light-theme svg text.svg-text-rose { fill: #BE123C !important; font-weight: 700 !important; }
+
+/* --------------------------------------------------------------------------
+   13. Print Mode On-Screen Preview (Shortcut P) & Print Controls Overlay
    -------------------------------------------------------------------------- */
 .print-controls-overlay {
   position: fixed;
@@ -798,6 +860,14 @@ aside.notes {
   font-size: 0.9rem;
 }
 
+body.light-theme .print-controls-overlay,
+[data-theme-mode="light"] .print-controls-overlay {
+  background: var(--bg-surface, #FFFFFF);
+  border-bottom-color: var(--primary-teal, #0284C7);
+  color: var(--text-main, #0F172A);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
 body.print-mode .print-controls-overlay {
   display: flex !important;
 }
@@ -805,13 +875,21 @@ body.print-mode .print-controls-overlay {
 body.print-mode {
   overflow-y: auto !important;
   height: auto !important;
-  background: var(--bg-dark, #090D16);
-  padding-top: 60px;
+  background: var(--bg-dark, #090D16) !important;
+  padding-top: 70px !important;
+  padding-bottom: 60px !important;
+}
+
+body.light-theme.print-mode,
+[data-theme-mode="light"] body.print-mode {
+  background: var(--bg-dark, #F1F5F9) !important;
 }
 
 body.print-mode .presentation-container {
   height: auto !important;
   display: block !important;
+  max-width: 1300px !important;
+  margin: 0 auto !important;
 }
 
 body.print-mode .top-bar,
@@ -821,7 +899,8 @@ body.print-mode .laser-dot,
 body.print-mode #drawing-canvas,
 body.print-mode .notes-panel,
 body.print-mode .notes-indicator-hint,
-body.print-mode .theme-toast-notify {
+body.print-mode .theme-toast-notify,
+body.print-mode .btn-code-zoom {
   display: none !important;
 }
 
@@ -845,7 +924,7 @@ body.print-mode .slide {
   height: auto !important;
   min-height: 85vh !important;
   max-height: none !important;
-  margin: 2rem auto !important;
+  margin: 3rem auto !important;
   opacity: 1 !important;
   visibility: visible !important;
   transform: none !important;
@@ -854,13 +933,78 @@ body.print-mode .slide {
   display: flex !important;
   flex-direction: column !important;
   justify-content: center !important;
-  padding: 3rem !important;
+  padding: 3.5rem !important;
   page-break-after: always !important;
   break-after: page !important;
   page-break-inside: avoid !important;
   break-inside: avoid !important;
   background: var(--bg-card, rgba(30, 41, 59, 0.75)) !important;
+  backdrop-filter: blur(20px) !important;
   border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12)) !important;
+  border-radius: var(--card-border-radius, 20px) !important;
+  box-shadow: var(--slide-shadow, 0 20px 40px -10px rgba(0, 0, 0, 0.5)) !important;
+  box-sizing: border-box !important;
+  color: var(--text-main, #F8FAFC) !important;
+}
+
+body.light-theme.print-mode .slide,
+[data-theme-mode="light"] body.print-mode .slide {
+  background: var(--bg-card, rgba(255, 255, 255, 0.95)) !important;
+  border: 1px solid var(--bg-card-border, rgba(0, 0, 0, 0.12)) !important;
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.12), 0 0 1px rgba(0, 0, 0, 0.15) !important;
+  color: var(--text-main, #0F172A) !important;
+}
+
+body.print-mode .card {
+  background: var(--bg-card, rgba(30, 41, 59, 0.75));
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+}
+
+body.light-theme.print-mode .card,
+[data-theme-mode="light"] body.print-mode .card {
+  background: var(--bg-card, #FFFFFF);
+  border: 1px solid var(--bg-card-border, rgba(0, 0, 0, 0.10));
+}
+
+body.print-mode .card.highlight {
+  background: var(--bg-card-highlight, rgba(15, 23, 42, 0.9));
+  border-color: var(--primary-teal, #0EA5E9);
+}
+
+body.light-theme.print-mode .card.highlight,
+[data-theme-mode="light"] body.print-mode .card.highlight {
+  background: var(--bg-card-highlight, #FFFFFF);
+  border-color: var(--primary-teal, #0284C7);
+}
+
+/* Ensure Code Blocks Preserve Distinct Colors & Themes in Print Mode */
+body.print-mode .code-container,
+body.print-mode .teams-code-box {
+  background: var(--bg-code, #090D16) !important;
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12)) !important;
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
+
+body.light-theme.print-mode .code-container,
+body.light-theme.print-mode .teams-code-box,
+[data-theme-mode="light"] body.print-mode .code-container,
+[data-theme-mode="light"] body.print-mode .teams-code-box {
+  background: var(--bg-code, #F8FAFC) !important;
+  border: 1px solid var(--bg-card-border, #CBD5E1) !important;
+}
+
+body.print-mode pre.code-block,
+body.print-mode pre[class*="language-"] {
+  background: transparent !important;
+}
+
+body.print-mode .token,
+@media print {
+  .token {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
 }
 
 body.print-mode *,
@@ -879,7 +1023,7 @@ body.print-mode .focused-target {
 }
 
 /* --------------------------------------------------------------------------
-   13. Native Print / PDF Export Optimization Rules (1-Slide-per-Page)
+   14. Native Print / PDF Export Optimization Rules (1-Slide-per-Page)
    -------------------------------------------------------------------------- */
 @media print {
   @page {
@@ -887,17 +1031,23 @@ body.print-mode .focused-target {
     margin: 0;
   }
   
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
   html, body {
     width: 100% !important;
     height: auto !important;
     overflow: visible !important;
-    background: #FFFFFF !important;
-    color: #0F172A !important;
+    background: var(--bg-dark, #FFFFFF) !important;
+    color: var(--text-main, #0F172A) !important;
   }
   
   .bg-mesh, .progress-container, .top-bar, .bottom-bar,
   .laser-dot, #drawing-canvas, .notes-panel, .shortcuts-modal-overlay,
-  .theme-toast-notify, .print-controls-overlay {
+  .theme-toast-notify, .print-controls-overlay, .btn-code-zoom {
     display: none !important;
   }
   
@@ -926,14 +1076,17 @@ body.print-mode .focused-target {
     padding: 3rem !important;
     page-break-after: always !important;
     break-after: page !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
     opacity: 1 !important;
     visibility: visible !important;
     transform: none !important;
     filter: none !important;
-    background: #FFFFFF !important;
-    color: #0F172A !important;
-    border: none !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
+    background: var(--bg-card, #FFFFFF) !important;
+    color: var(--text-main, #0F172A) !important;
+    border: 1px solid var(--bg-card-border, rgba(0, 0, 0, 0.1)) !important;
+    border-radius: var(--card-border-radius, 16px) !important;
+    box-sizing: border-box !important;
   }
 }
+
