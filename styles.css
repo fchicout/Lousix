@@ -1,17 +1,1424 @@
 /* ==========================================================================
    SENAC Presentation Library - Master Design System (v3.0.0 Multi-Theme Engine)
-   Modular Architecture: Invariant Core + Swappable Themes (Dark & Light)
+   Self-Contained Standalone & Modular Bundle
    ========================================================================== */
 
-/* 1. Core Structural Layout & Viewport Engine */
-@import url('./css/core.css');
+/* ==========================================================================
+   HTML SLIDE LIBRARY - CORE ARCHITECTURE & INVARIANT LAYOUT (v3.0.0)
+   Pure Layout, Viewport, 3D Prezi Transforms, Modals, Canvas, Controls & Print
+   All visual styling is strictly decoupled into semantic CSS variables.
+   ========================================================================== */
 
-/* 2. Swappable Theme Packs */
-@import url('./css/themes/theme-senac.css');
-@import url('./css/themes/theme-nord.css');
-@import url('./css/themes/theme-dracula.css');
-@import url('./css/themes/theme-academic.css');
-@import url('./css/themes/theme-synthwave.css');
+/* --------------------------------------------------------------------------
+   1. CSS Reset & Global Layout Baseline
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-dark, #090D16);
+  color: var(--text-main, #F8FAFC);
+  font-family: var(--font-body, 'Inter', -apple-system, sans-serif);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color var(--transition-fast, 0.25s ease), color var(--transition-fast, 0.25s ease);
+}
+
+/* --------------------------------------------------------------------------
+   2. Background Animated Mesh Layer
+   -------------------------------------------------------------------------- */
+.bg-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+  background: 
+    radial-gradient(circle at 15% 20%, var(--bg-mesh-1, rgba(14, 165, 233, 0.12)) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, var(--bg-mesh-2, rgba(139, 92, 246, 0.10)) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, var(--bg-mesh-3, rgba(16, 185, 129, 0.05)) 0%, transparent 60%);
+  transition: background var(--transition-smooth, 0.4s ease);
+}
+
+/* --------------------------------------------------------------------------
+   3. Top Progress Bar
+   -------------------------------------------------------------------------- */
+.progress-container {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--progress-gradient, linear-gradient(90deg, #0284c7, var(--primary-teal, #0EA5E9), var(--secondary-amber, #F59E0B)));
+  width: 0%;
+  transition: width 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   4. Main Presentation Container & Header/Footer Bars
+   -------------------------------------------------------------------------- */
+.presentation-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  z-index: 1;
+}
+
+/* Header Top Bar */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.85rem 2.5rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #94A3B8);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  background: var(--bg-topbar, rgba(9, 13, 22, 0.92));
+  backdrop-filter: blur(12px);
+  height: 55px;
+  z-index: 90;
+  transition: background var(--transition-fast, 0.25s ease), border-color var(--transition-fast, 0.25s ease);
+}
+
+.top-bar .logo {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text-main, #F8FAFC);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.top-bar .logo-accent {
+  color: var(--primary-teal, #0EA5E9);
+  font-weight: 800;
+}
+
+.top-bar .version-tag {
+  font-size: 0.7rem;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-muted, #94A3B8);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: var(--font-mono, monospace);
+}
+
+.top-bar .institution-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--primary-teal, #0EA5E9);
+  text-transform: uppercase;
+}
+
+.top-bar .badge-delivery {
+  background: var(--secondary-amber, #F59E0B);
+  color: #000;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+/* Footer Bottom Bar */
+.bottom-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 2.5rem;
+  border-top: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.08));
+  background: var(--bg-bottombar, rgba(9, 13, 22, 0.92));
+  backdrop-filter: blur(12px);
+  height: 55px;
+  z-index: 90;
+  transition: background var(--transition-fast, 0.25s ease), border-color var(--transition-fast, 0.25s ease);
+}
+
+.controls-left, .controls-right {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.slide-counter {
+  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted, #94A3B8);
+  min-width: 65px;
+  text-align: center;
+}
+
+.btn-ctrl {
+  background: var(--btn-bg, rgba(255, 255, 255, 0.05));
+  border: 1px solid var(--btn-border, rgba(255, 255, 255, 0.12));
+  color: var(--text-main, #F8FAFC);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all var(--transition-fast, 0.25s ease);
+}
+
+.btn-ctrl:hover {
+  background: var(--btn-hover-bg, rgba(255, 255, 255, 0.12));
+  border-color: var(--primary-teal, #0EA5E9);
+  color: var(--primary-teal, #0EA5E9);
+  transform: translateY(-1px);
+}
+
+.btn-circle {
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Slide Viewport & 3D Spatial Prezi Transition Mechanics
+   -------------------------------------------------------------------------- */
+.slide-viewport {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.slides-deck {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: auto;
+  width: calc(100% - 60px);
+  max-width: 1150px;
+  height: 85%;
+  max-height: 85%;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -800px) scale(0.3);
+  filter: blur(16px);
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.4, 1), 
+              opacity 0.7s cubic-bezier(0.25, 1, 0.4, 1), 
+              filter 0.7s cubic-bezier(0.25, 1, 0.4, 1),
+              visibility 0.8s;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 45px;
+  background: var(--bg-card, rgba(30, 41, 59, 0.75));
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--card-border-radius, 24px);
+  box-shadow: var(--slide-shadow, 0 30px 60px -12px rgba(0, 0, 0, 0.8));
+  overflow-y: auto;
+  backface-visibility: hidden;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.slide.zoom-mode {
+  overflow: visible !important;
+}
+
+.slide.exit-forward {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, 500px) scale(2.2);
+  filter: blur(18px);
+}
+
+.slide.exit-backward {
+  opacity: 0;
+  visibility: hidden;
+  transform: translate3d(0, 0, -800px) scale(0.3);
+  filter: blur(16px);
+}
+
+/* --------------------------------------------------------------------------
+   6. Prezi Spotlight & Focus Sub-Step Engine
+   -------------------------------------------------------------------------- */
+.slide.zoom-mode .card,
+.slide.zoom-mode .teams-code-box,
+.slide.zoom-mode .code-container,
+.slide.zoom-mode .matrix-table,
+.slide.zoom-mode .uml-box,
+.slide.zoom-mode .uml-relation {
+  opacity: 0.15;
+  filter: blur(6px) grayscale(60%);
+  transform: scale(0.92);
+  transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
+}
+
+.slide.zoom-mode .slide-header,
+.slide.zoom-mode p {
+  opacity: 0.25;
+  filter: blur(3px);
+  transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.slide.zoom-mode .focused-target,
+.slide.zoom-mode .card.focused-target,
+.slide.zoom-mode .teams-code-box.focused-target,
+.slide.zoom-mode .code-container.focused-target,
+.slide.zoom-mode .matrix-table.focused-target,
+.slide.zoom-mode .uml-box.focused-target,
+.slide.zoom-mode .flow-step.focused-target {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  visibility: visible !important;
+  z-index: 100 !important;
+  border-color: var(--primary-teal, #0EA5E9) !important;
+  box-shadow: 0 0 50px var(--primary-teal-glow, rgba(14, 165, 233, 0.45)), 0 25px 60px rgba(0, 0, 0, 0.5) !important;
+  background: var(--bg-surface, #111827) !important;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease,
+              background 0.4s ease;
+}
+
+.slide .focused-target,
+.slide .focused-target *,
+.slide.zoom-mode .focused-target * {
+  opacity: 1 !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  visibility: visible !important;
+}
+
+/* --------------------------------------------------------------------------
+   7. Typography, Headers & Badges
+   -------------------------------------------------------------------------- */
+.slide-header {
+  margin-bottom: 1.5rem;
+}
+
+.slide-header h2 {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--primary-teal, #0EA5E9);
+  margin-bottom: 0.4rem;
+  line-height: 1.2;
+}
+
+.slide-header .subtitle {
+  font-size: 1.05rem;
+  color: var(--text-muted, #94A3B8);
+}
+
+.sprint-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.6rem;
+  background: var(--badge-bg, rgba(14, 165, 233, 0.15));
+  color: var(--badge-color, var(--primary-teal, #0EA5E9));
+  border: 1px solid var(--badge-border, rgba(14, 165, 233, 0.3));
+}
+
+.badge-lec, .sprint-1 {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--primary-teal, #0EA5E9);
+  border-color: rgba(14, 165, 233, 0.3);
+}
+
+.badge-demo, .sprint-2 {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--secondary-amber, #F59E0B);
+  border-color: rgba(245, 158, 11, 0.3);
+}
+
+.badge-practice, .sprint-3 {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--secondary-emerald, #10B981);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* --------------------------------------------------------------------------
+   8. Structural Grid Utilities & Cards
+   -------------------------------------------------------------------------- */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  width: 100%;
+  align-items: center;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  width: 100%;
+  align-items: center;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  width: 100%;
+  align-items: center;
+}
+
+.card {
+  background: var(--bg-card, rgba(30, 41, 59, 0.7));
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+  border-radius: var(--card-border-radius, 16px);
+  padding: 1.4rem;
+  height: auto !important;
+  min-height: min-content;
+  box-sizing: border-box;
+  align-self: center;
+  transition: all var(--transition-fast, 0.25s ease);
+}
+
+.card:hover {
+  border-color: var(--primary-teal, #0EA5E9);
+  transform: translateY(-3px);
+}
+
+.card.highlight {
+  border-color: var(--primary-teal, #0EA5E9);
+  background: var(--bg-card-highlight, rgba(15, 23, 42, 0.9));
+}
+
+.card.accent-amber { border-left: 4px solid var(--secondary-amber, #F59E0B); }
+.card.accent-emerald, .card.card-cure { border-left: 4px solid var(--secondary-emerald, #10B981); }
+.card.accent-purple { border-left: 4px solid var(--accent-purple, #8B5CF6); }
+.card.accent-teal { border-left: 4px solid var(--primary-teal, #0EA5E9); }
+.card.accent-red, .card.card-pain { border-left: 4px solid var(--danger-red, #EF4444); }
+
+.card h3 {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-main, #F8FAFC);
+  margin-bottom: 0.6rem;
+}
+
+.card p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-muted, #94A3B8);
+}
+
+.step-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--primary-teal, #0EA5E9);
+  color: #000;
+  font-weight: 800;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Code Containers & Syntax Highlighting Wrapper
+   -------------------------------------------------------------------------- */
+.code-container, .teams-code-box {
+  background: var(--bg-code, #090D16);
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  overflow: hidden;
+  font-family: var(--font-mono, 'Fira Code', monospace);
+}
+
+.code-header {
+  background: var(--bg-code-header, rgba(255, 255, 255, 0.04));
+  padding: 0.5rem 1rem;
+  font-size: 0.78rem;
+  color: var(--text-muted, #94A3B8);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.08));
+}
+
+pre.code-block, pre[class*="language-"] {
+  padding: 1.1rem;
+  margin: 0;
+  overflow-x: auto;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  background: transparent !important;
+}
+
+code, kbd {
+  font-family: var(--font-mono, 'Fira Code', monospace);
+}
+
+kbd {
+  display: inline-block;
+  padding: 2px 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-main, #F8FAFC);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0,0,0,0.3);
+}
+
+/* --------------------------------------------------------------------------
+   10. Tables System (.matrix-table, .type-table, etc.)
+   -------------------------------------------------------------------------- */
+.matrix-table, .type-table, table:not(.shortcuts-table) {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin-top: 1rem;
+  background: var(--bg-card, rgba(30, 41, 59, 0.7));
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.matrix-table th, table:not(.shortcuts-table) th {
+  background: var(--bg-table-header, rgba(14, 165, 233, 0.15));
+  color: var(--primary-teal, #0EA5E9);
+  padding: 0.85rem 1.2rem;
+  text-align: left;
+  font-size: 0.88rem;
+  font-weight: 700;
+  border-bottom: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+}
+
+.matrix-table td, table:not(.shortcuts-table) td {
+  padding: 0.8rem 1.2rem;
+  font-size: 0.85rem;
+  color: var(--text-muted, #94A3B8);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.05));
+}
+
+.matrix-table tr:last-child td, table:not(.shortcuts-table) tr:last-child td {
+  border-bottom: none;
+}
+
+/* --------------------------------------------------------------------------
+   11. Overlays: Speaker Notes, Laser Pointer, Drawing Canvas, Help Modal
+   -------------------------------------------------------------------------- */
+/* Speaker Notes Drawer */
+.notes-panel {
+  position: fixed;
+  bottom: 60px;
+  right: 25px;
+  width: 380px;
+  max-height: 420px;
+  background: var(--bg-surface, #111827);
+  border: 1px solid var(--primary-teal, #0EA5E9);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+  padding: 1.2rem;
+  z-index: 200;
+  display: none;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.notes-panel.active { display: flex; }
+
+.notes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+}
+
+.notes-header h4 {
+  font-size: 0.95rem;
+  color: var(--primary-teal, #0EA5E9);
+}
+
+.notes-content {
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-muted, #94A3B8);
+}
+
+.notes-indicator-hint {
+  position: fixed;
+  bottom: 65px;
+  left: 25px;
+  background: rgba(14, 165, 233, 0.2);
+  border: 1px solid var(--primary-teal, #0EA5E9);
+  color: var(--primary-teal, #0EA5E9);
+  padding: 4px 8px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  z-index: 100;
+  display: none;
+  cursor: pointer;
+}
+
+.notes-indicator-hint.visible { display: inline-flex; }
+
+/* Laser Pointer Layer */
+.laser-dot {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--laser-color, #EF4444);
+  box-shadow: 0 0 16px var(--laser-glow, #EF4444), 0 0 24px var(--laser-glow, #EF4444);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  display: none;
+}
+
+.laser-dot.active { display: block; }
+
+/* Drawing Canvas Layer */
+#drawing-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 500;
+  pointer-events: none;
+}
+
+#drawing-canvas.active {
+  pointer-events: auto;
+  cursor: crosshair;
+}
+
+/* Modals & Overlays */
+.shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(12px);
+  z-index: 1000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.shortcuts-modal-overlay.active, .black-screen-overlay.active, .code-fullscreen-overlay.active {
+  display: flex;
+}
+
+.shortcuts-modal-card {
+  background: var(--bg-surface, #111827);
+  border: 1px solid var(--primary-teal, #0EA5E9);
+  border-radius: 20px;
+  padding: 2rem;
+  max-width: 650px;
+  width: 90%;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+}
+
+.shortcuts-modal-card h3 {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 1.5rem;
+  color: var(--primary-teal, #0EA5E9);
+  margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.shortcuts-table td {
+  padding: 0.5rem 0;
+  font-size: 0.85rem;
+  color: var(--text-muted, #94A3B8);
+  border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.06));
+}
+
+.shortcuts-table td:last-child {
+  text-align: right;
+}
+
+/* Floating Toast Notification for Theme Switching */
+.theme-toast-notify {
+  position: fixed;
+  top: 20px;
+  right: 25px;
+  background: var(--bg-surface, #111827);
+  border: 1px solid var(--primary-teal, #0EA5E9);
+  color: var(--text-main, #F8FAFC);
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+.theme-toast-notify.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   12. Print / PDF Export Optimization Rules (1-Slide-per-Page)
+   -------------------------------------------------------------------------- */
+@media print {
+  @page {
+    size: 16in 9in landscape;
+    margin: 0;
+  }
+  
+  html, body {
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+  }
+  
+  .bg-mesh, .progress-container, .top-bar, .bottom-bar,
+  .laser-dot, #drawing-canvas, .notes-panel, .shortcuts-modal-overlay,
+  .theme-toast-notify {
+    display: none !important;
+  }
+  
+  .presentation-container {
+    height: auto !important;
+    display: block !important;
+  }
+  
+  .slides-deck {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+  }
+  
+  .slide {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100vw !important;
+    max-width: 100vw !important;
+    height: 100vh !important;
+    max-height: 100vh !important;
+    margin: 0 !important;
+    padding: 3rem !important;
+    page-break-after: always !important;
+    break-after: page !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: none !important;
+    filter: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+}
+
+
+
+/* ==========================================================================
+   THEME: SENAC (Cyber Navy / Tech Teal / Amber Glow)
+   Default flagship design system for SENAC academic slides.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Default)
+   -------------------------------------------------------------------------- */
+:root,
+:root[data-theme="senac"],
+[data-theme="senac"][data-theme-mode="dark"],
+[data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #090D16;
+  --bg-surface: #111827;
+  --bg-card: rgba(30, 41, 59, 0.75);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-highlight: rgba(15, 23, 42, 0.95);
+  --bg-card-hover: rgba(30, 41, 59, 0.95);
+  --bg-topbar: rgba(9, 13, 22, 0.92);
+  --bg-bottombar: rgba(9, 13, 22, 0.92);
+  --bg-code: #090D16;
+  --bg-code-header: rgba(255, 255, 255, 0.04);
+  --bg-table-header: rgba(14, 165, 233, 0.15);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(14, 165, 233, 0.12);
+  --bg-mesh-2: rgba(139, 92, 246, 0.10);
+  --bg-mesh-3: rgba(16, 185, 129, 0.05);
+
+  /* Accents & Brand */
+  --primary-teal: #0EA5E9;
+  --primary-teal-glow: rgba(14, 165, 233, 0.45);
+  --secondary-amber: #F59E0B;
+  --secondary-emerald: #10B981;
+  --accent-purple: #8B5CF6;
+  --danger-red: #EF4444;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-dim: #64748B;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #EF4444;
+  --laser-glow: rgba(239, 68, 68, 0.8);
+  --drawing-color: #F59E0B;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #0EA5E9, #F59E0B);
+  
+  --transition-fast: 0.25s ease;
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Toggled via 'T' / data-theme-mode="light" / .light-theme)
+   -------------------------------------------------------------------------- */
+:root[data-theme="senac"][data-theme-mode="light"],
+[data-theme-mode="light"],
+html.light-theme,
+body.light-theme {
+  --bg-dark: #F1F5F9;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-border: rgba(0, 0, 0, 0.10);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(255, 255, 255, 0.95);
+  --bg-bottombar: rgba(255, 255, 255, 0.95);
+  --bg-code: #F8FAFC;
+  --bg-code-header: #E2E8F0;
+  --bg-table-header: rgba(2, 132, 199, 0.10);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  --bg-mesh-1: rgba(2, 132, 199, 0.08);
+  --bg-mesh-2: rgba(124, 58, 237, 0.06);
+  --bg-mesh-3: rgba(5, 150, 105, 0.04);
+
+  --primary-teal: #0284C7;
+  --primary-teal-glow: rgba(2, 132, 199, 0.25);
+  --secondary-amber: #D97706;
+  --secondary-emerald: #059669;
+  --accent-purple: #7C3AED;
+  --danger-red: #DC2626;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #0F172A;
+  --text-muted: #475569;
+  --text-dim: #94A3B8;
+
+  --laser-color: #DC2626;
+  --laser-glow: rgba(220, 38, 38, 0.7);
+  --drawing-color: #0284C7;
+  --slide-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
+  --progress-gradient: linear-gradient(90deg, #0284C7, #38BDF8, #D97706);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Senac Theme
+   -------------------------------------------------------------------------- */
+/* Dark Mode Syntax */
+.token.comment, .token.prolog, .token.doctype, .token.cdata { color: #64748B !important; font-style: italic; }
+.token.punctuation { color: #94A3B8 !important; }
+.token.property, .token.tag, .token.boolean, .token.number, .token.constant, .token.symbol { color: #EF4444 !important; }
+.token.selector, .token.attr-name, .token.string, .token.char, .token.builtin { color: #10B981 !important; }
+.token.operator, .token.entity, .token.url, .token.keyword { color: #F59E0B !important; font-weight: 700; }
+.token.function, .token.class-name { color: #0EA5E9 !important; font-weight: 600; }
+.token.regex, .token.important, .token.variable { color: #8B5CF6 !important; }
+
+/* Light Mode Syntax */
+[data-theme-mode="light"] .token.comment, html.light-theme .token.comment { color: #64748B !important; font-style: italic; }
+[data-theme-mode="light"] .token.punctuation, html.light-theme .token.punctuation { color: #475569 !important; }
+[data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number { color: #DC2626 !important; }
+[data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string { color: #059669 !important; }
+[data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
+[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
+[data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable { color: #7C3AED !important; }
+
+/* ==========================================================================
+   THEME: NORD (Arctic Polar Night & Frost Aurora)
+   Clean, cool Scandinavian aesthetic for elegant technical presentations.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Polar Night)
+   -------------------------------------------------------------------------- */
+[data-theme="nord"],
+[data-theme="nord"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #2E3440;
+  --bg-surface: #3B4252;
+  --bg-card: rgba(46, 52, 64, 0.85);
+  --bg-card-border: rgba(216, 222, 233, 0.15);
+  --bg-card-highlight: #434C5E;
+  --bg-card-hover: #434C5E;
+  --bg-topbar: rgba(46, 52, 64, 0.94);
+  --bg-bottombar: rgba(46, 52, 64, 0.94);
+  --bg-code: #242933;
+  --bg-code-header: #2E3440;
+  --bg-table-header: rgba(136, 192, 208, 0.20);
+  --border-subtle: rgba(216, 222, 233, 0.10);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(136, 192, 208, 0.12); /* Frost Teal */
+  --bg-mesh-2: rgba(180, 142, 173, 0.10); /* Aurora Purple */
+  --bg-mesh-3: rgba(163, 190, 140, 0.08); /* Aurora Green */
+
+  /* Accents & Brand (Nord Palette) */
+  --primary-teal: #88C0D0; /* Frost */
+  --primary-teal-glow: rgba(136, 192, 208, 0.45);
+  --secondary-amber: #EBCB8B; /* Aurora Yellow */
+  --secondary-emerald: #A3BE8C; /* Aurora Green */
+  --accent-purple: #B48EAD; /* Aurora Purple */
+  --danger-red: #BF616A; /* Aurora Red */
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #ECEFF4;
+  --text-muted: #D8DEE9;
+  --text-dim: #929DAC;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #BF616A;
+  --laser-glow: rgba(191, 97, 106, 0.85);
+  --drawing-color: #88C0D0;
+  --card-border-radius: 18px;
+  --slide-shadow: 0 30px 60px -12px rgba(15, 17, 23, 0.7);
+  --progress-gradient: linear-gradient(90deg, #5E81AC, #88C0D0, #EBCB8B);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Snow Storm)
+   -------------------------------------------------------------------------- */
+[data-theme="nord"][data-theme-mode="light"],
+[data-theme="nord"] html.light-theme,
+[data-theme="nord"] body.light-theme {
+  --bg-dark: #ECEFF4;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.92);
+  --bg-card-border: rgba(46, 52, 64, 0.12);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(236, 239, 244, 0.95);
+  --bg-bottombar: rgba(236, 239, 244, 0.95);
+  --bg-code: #F4F6FB;
+  --bg-code-header: #E5E9F0;
+  --bg-table-header: rgba(94, 129, 172, 0.15);
+  --border-subtle: rgba(46, 52, 64, 0.08);
+
+  --bg-mesh-1: rgba(94, 129, 172, 0.10);
+  --bg-mesh-2: rgba(180, 142, 173, 0.08);
+  --bg-mesh-3: rgba(163, 190, 140, 0.06);
+
+  --primary-teal: #5E81AC; /* Deep Frost Blue */
+  --primary-teal-glow: rgba(94, 129, 172, 0.30);
+  --secondary-amber: #D08770; /* Aurora Orange */
+  --secondary-emerald: #4C9A2A;
+  --accent-purple: #9A6B90;
+  --danger-red: #C53B49;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #2E3440;
+  --text-muted: #4C566A;
+  --text-dim: #7B88A1;
+
+  --laser-color: #C53B49;
+  --laser-glow: rgba(197, 59, 73, 0.7);
+  --drawing-color: #5E81AC;
+  --slide-shadow: 0 20px 40px -10px rgba(46, 52, 64, 0.15);
+  --progress-gradient: linear-gradient(90deg, #5E81AC, #81A1C1, #D08770);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Nord Theme
+   -------------------------------------------------------------------------- */
+[data-theme="nord"] .token.comment { color: #616E88 !important; font-style: italic; }
+[data-theme="nord"] .token.punctuation { color: #ECEFF4 !important; }
+[data-theme="nord"] .token.property, [data-theme="nord"] .token.boolean, [data-theme="nord"] .token.number { color: #B48EAD !important; }
+[data-theme="nord"] .token.string, [data-theme="nord"] .token.char { color: #A3BE8C !important; }
+[data-theme="nord"] .token.operator, [data-theme="nord"] .token.keyword { color: #81A1C1 !important; font-weight: 700; }
+[data-theme="nord"] .token.function, [data-theme="nord"] .token.class-name { color: #88C0D0 !important; font-weight: 600; }
+[data-theme="nord"] .token.variable, [data-theme="nord"] .token.regex { color: #EBCB8B !important; }
+
+[data-theme="nord"][data-theme-mode="light"] .token.comment { color: #7B88A1 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.punctuation { color: #3B4252 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.property, [data-theme="nord"][data-theme-mode="light"] .token.number { color: #9A6B90 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.string { color: #4C9A2A !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.keyword { color: #5E81AC !important; font-weight: 700; }
+[data-theme="nord"][data-theme-mode="light"] .token.function { color: #2B6CB0 !important; font-weight: 600; }
+[data-theme="nord"][data-theme-mode="light"] .token.variable { color: #C05621 !important; }
+
+/* ==========================================================================
+   THEME: DRACULA (Iconic High-Contrast Vampire Palette & Dracula Day)
+   Famous aesthetic with saturated purples, pinks, cyans and yellows.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Classic Dracula)
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"],
+[data-theme="dracula"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #282a36;
+  --bg-surface: #21222c;
+  --bg-card: rgba(40, 42, 54, 0.85);
+  --bg-card-border: rgba(98, 114, 164, 0.35);
+  --bg-card-highlight: #343746;
+  --bg-card-hover: #343746;
+  --bg-topbar: rgba(33, 34, 44, 0.95);
+  --bg-bottombar: rgba(33, 34, 44, 0.95);
+  --bg-code: #1e1f29;
+  --bg-code-header: #282a36;
+  --bg-table-header: rgba(189, 147, 249, 0.20);
+  --border-subtle: rgba(98, 114, 164, 0.20);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(189, 147, 249, 0.14); /* Purple */
+  --bg-mesh-2: rgba(255, 121, 198, 0.10); /* Pink */
+  --bg-mesh-3: rgba(139, 233, 253, 0.08); /* Cyan */
+
+  /* Accents & Brand */
+  --primary-teal: #8be9fd; /* Dracula Cyan */
+  --primary-teal-glow: rgba(139, 233, 253, 0.50);
+  --secondary-amber: #f1fa8c; /* Dracula Yellow */
+  --secondary-emerald: #50fa7b; /* Dracula Green */
+  --accent-purple: #bd93f9; /* Dracula Purple */
+  --danger-red: #ff5555; /* Dracula Red */
+
+  --primary: var(--accent-purple);
+  --primary-glow: rgba(189, 147, 249, 0.50);
+  --accent: #ff79c6; /* Dracula Pink */
+
+  /* Typography & Text */
+  --text-main: #f8f8f2;
+  --text-muted: #bfbfb8;
+  --text-dim: #6272a4;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #ff5555;
+  --laser-glow: rgba(255, 85, 85, 0.85);
+  --drawing-color: #50fa7b;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(10, 10, 15, 0.8);
+  --progress-gradient: linear-gradient(90deg, #bd93f9, #ff79c6, #f1fa8c);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Dracula Day / Alucard Clean)
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"][data-theme-mode="light"],
+[data-theme="dracula"] html.light-theme,
+[data-theme="dracula"] body.light-theme {
+  --bg-dark: #f8f8f2;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.95);
+  --bg-card-border: rgba(40, 42, 54, 0.15);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(248, 248, 242, 0.96);
+  --bg-bottombar: rgba(248, 248, 242, 0.96);
+  --bg-code: #f1f1eb;
+  --bg-code-header: #e6e6dc;
+  --bg-table-header: rgba(124, 58, 237, 0.12);
+  --border-subtle: rgba(40, 42, 54, 0.10);
+
+  --bg-mesh-1: rgba(124, 58, 237, 0.08);
+  --bg-mesh-2: rgba(219, 39, 119, 0.06);
+  --bg-mesh-3: rgba(13, 148, 136, 0.05);
+
+  --primary-teal: #0891b2;
+  --primary-teal-glow: rgba(8, 145, 178, 0.30);
+  --secondary-amber: #d97706;
+  --secondary-emerald: #16a34a;
+  --accent-purple: #7c3aed;
+  --danger-red: #dc2626;
+
+  --primary: var(--accent-purple);
+  --primary-glow: rgba(124, 58, 237, 0.30);
+  --accent: #d11a7a;
+
+  --text-main: #282a36;
+  --text-muted: #6272a4;
+  --text-dim: #8b9bb4;
+
+  --laser-color: #dc2626;
+  --laser-glow: rgba(220, 38, 38, 0.7);
+  --drawing-color: #7c3aed;
+  --slide-shadow: 0 20px 40px -10px rgba(40, 42, 54, 0.15);
+  --progress-gradient: linear-gradient(90deg, #7c3aed, #d11a7a, #d97706);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Dracula Theme
+   -------------------------------------------------------------------------- */
+[data-theme="dracula"] .token.comment { color: #6272a4 !important; font-style: italic; }
+[data-theme="dracula"] .token.punctuation { color: #f8f8f2 !important; }
+[data-theme="dracula"] .token.property, [data-theme="dracula"] .token.boolean, [data-theme="dracula"] .token.number { color: #bd93f9 !important; }
+[data-theme="dracula"] .token.string, [data-theme="dracula"] .token.char { color: #f1fa8c !important; }
+[data-theme="dracula"] .token.operator, [data-theme="dracula"] .token.keyword { color: #ff79c6 !important; font-weight: 700; }
+[data-theme="dracula"] .token.function, [data-theme="dracula"] .token.class-name { color: #50fa7b !important; font-weight: 600; }
+[data-theme="dracula"] .token.variable, [data-theme="dracula"] .token.regex { color: #8be9fd !important; }
+
+[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #6272a4 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.punctuation { color: #282a36 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #b45309 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #d11a7a !important; font-weight: 700; }
+[data-theme="dracula"][data-theme-mode="light"] .token.function { color: #16a34a !important; font-weight: 600; }
+[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #0891b2 !important; }
+
+/* ==========================================================================
+   THEME: ACADEMIC (Oxford Navy / Gold / Sage Paper Clean)
+   Minimalist LaTeX-inspired aesthetic for scientific and formal presentations.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Academic Slate)
+   -------------------------------------------------------------------------- */
+[data-theme="academic"],
+[data-theme="academic"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #0f172a;
+  --bg-surface: #1e293b;
+  --bg-card: rgba(30, 41, 59, 0.85);
+  --bg-card-border: rgba(148, 163, 184, 0.20);
+  --bg-card-highlight: #334155;
+  --bg-card-hover: #334155;
+  --bg-topbar: rgba(15, 23, 42, 0.96);
+  --bg-bottombar: rgba(15, 23, 42, 0.96);
+  --bg-code: #0b1120;
+  --bg-code-header: #1e293b;
+  --bg-table-header: rgba(56, 189, 248, 0.15);
+  --border-subtle: rgba(148, 163, 184, 0.12);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(56, 189, 248, 0.10); /* Soft Sky */
+  --bg-mesh-2: rgba(251, 191, 36, 0.08); /* Amber Gold */
+  --bg-mesh-3: rgba(52, 211, 153, 0.06); /* Sage */
+
+  /* Accents & Brand */
+  --primary-teal: #38bdf8; /* Oxford Sky */
+  --primary-teal-glow: rgba(56, 189, 248, 0.40);
+  --secondary-amber: #fbbf24; /* Academic Gold */
+  --secondary-emerald: #34d399; /* Sage */
+  --accent-purple: #a78bfa;
+  --danger-red: #f87171;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #f8fafc;
+  --text-muted: #cbd5e1;
+  --text-dim: #94a3b8;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #f87171;
+  --laser-glow: rgba(248, 113, 113, 0.85);
+  --drawing-color: #38bdf8;
+  --card-border-radius: 14px;
+  --slide-shadow: 0 30px 60px -12px rgba(2, 6, 23, 0.8);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #38bdf8, #fbbf24);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Ivory Paper White)
+   -------------------------------------------------------------------------- */
+[data-theme="academic"][data-theme-mode="light"],
+[data-theme="academic"] html.light-theme,
+[data-theme="academic"] body.light-theme {
+  --bg-dark: #fbfbfd;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.98);
+  --bg-card-border: #e2e8f0;
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(251, 251, 253, 0.96);
+  --bg-bottombar: rgba(251, 251, 253, 0.96);
+  --bg-code: #f8fafc;
+  --bg-code-header: #f1f5f9;
+  --bg-table-header: rgba(30, 58, 138, 0.08);
+  --border-subtle: #e2e8f0;
+
+  --bg-mesh-1: rgba(30, 58, 138, 0.05);
+  --bg-mesh-2: rgba(180, 83, 9, 0.04);
+  --bg-mesh-3: rgba(4, 120, 87, 0.03);
+
+  --primary-teal: #1e3a8a; /* Deep Oxford Navy */
+  --primary-teal-glow: rgba(30, 58, 138, 0.20);
+  --secondary-amber: #b45309; /* Bronze Gold */
+  --secondary-emerald: #047857; /* Forest Sage */
+  --accent-purple: #6d28d9;
+  --danger-red: #b91c1c;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #0f172a;
+  --text-muted: #334155;
+  --text-dim: #64748b;
+
+  --laser-color: #b91c1c;
+  --laser-glow: rgba(185, 28, 28, 0.7);
+  --drawing-color: #1e3a8a;
+  --slide-shadow: 0 15px 35px -8px rgba(15, 23, 42, 0.10);
+  --progress-gradient: linear-gradient(90deg, #1e3a8a, #0284c7, #b45309);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Academic Theme
+   -------------------------------------------------------------------------- */
+[data-theme="academic"] .token.comment { color: #64748b !important; font-style: italic; }
+[data-theme="academic"] .token.punctuation { color: #cbd5e1 !important; }
+[data-theme="academic"] .token.property, [data-theme="academic"] .token.boolean, [data-theme="academic"] .token.number { color: #f87171 !important; }
+[data-theme="academic"] .token.string, [data-theme="academic"] .token.char { color: #34d399 !important; }
+[data-theme="academic"] .token.operator, [data-theme="academic"] .token.keyword { color: #fbbf24 !important; font-weight: 700; }
+[data-theme="academic"] .token.function, [data-theme="academic"] .token.class-name { color: #38bdf8 !important; font-weight: 600; }
+[data-theme="academic"] .token.variable, [data-theme="academic"] .token.regex { color: #a78bfa !important; }
+
+[data-theme="academic"][data-theme-mode="light"] .token.comment { color: #64748b !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.punctuation { color: #334155 !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.property, [data-theme="academic"][data-theme-mode="light"] .token.number { color: #b91c1c !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.string { color: #047857 !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #b45309 !important; font-weight: 700; }
+[data-theme="academic"][data-theme-mode="light"] .token.function { color: #1e3a8a !important; font-weight: 600; }
+[data-theme="academic"][data-theme-mode="light"] .token.variable { color: #6d28d9 !important; }
+
+/* ==========================================================================
+   THEME: SYNTHWAVE (80s Cyberpunk Neon & Retro Wave)
+   Vibrant neon pink, cyan, electric yellow and deep ultraviolet aesthetics.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Neon Cyberpunk Night)
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"],
+[data-theme="synthwave"][data-theme-mode="dark"] {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #18122B;
+  --bg-surface: #241442;
+  --bg-card: rgba(44, 25, 82, 0.75);
+  --bg-card-border: rgba(255, 42, 133, 0.30);
+  --bg-card-highlight: #391B6D;
+  --bg-card-hover: #391B6D;
+  --bg-topbar: rgba(24, 18, 43, 0.96);
+  --bg-bottombar: rgba(24, 18, 43, 0.96);
+  --bg-code: #120C22;
+  --bg-code-header: #241442;
+  --bg-table-header: rgba(255, 42, 133, 0.20);
+  --border-subtle: rgba(255, 42, 133, 0.15);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(255, 42, 133, 0.16); /* Neon Pink */
+  --bg-mesh-2: rgba(0, 240, 255, 0.12); /* Cyber Cyan */
+  --bg-mesh-3: rgba(157, 78, 221, 0.10); /* Electric Purple */
+
+  /* Accents & Brand */
+  --primary-teal: #00F0FF; /* Cyber Cyan */
+  --primary-teal-glow: rgba(0, 240, 255, 0.60);
+  --secondary-amber: #FFE600; /* Neon Amber */
+  --secondary-emerald: #05FFA1; /* Electric Green */
+  --accent-purple: #FF2A85; /* Neon Pink */
+  --danger-red: #FF0055;
+
+  --primary: #FF2A85;
+  --primary-glow: rgba(255, 42, 133, 0.60);
+  --accent: #00F0FF;
+
+  /* Typography & Text */
+  --text-main: #FFFFFF;
+  --text-muted: #E0C3FC;
+  --text-dim: #9D4EDD;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #FF0055;
+  --laser-glow: rgba(255, 0, 85, 0.9);
+  --drawing-color: #00F0FF;
+  --card-border-radius: 22px;
+  --slide-shadow: 0 30px 70px -10px rgba(255, 42, 133, 0.25), 0 20px 40px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #FF2A85, #9D4EDD, #00F0FF);
+}
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Outrun Daylight / Pastel Neon)
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"][data-theme-mode="light"],
+[data-theme="synthwave"] html.light-theme,
+[data-theme="synthwave"] body.light-theme {
+  --bg-dark: #FAF5FF;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-border: rgba(157, 78, 221, 0.20);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(250, 245, 255, 0.96);
+  --bg-bottombar: rgba(250, 245, 255, 0.96);
+  --bg-code: #F5EEFD;
+  --bg-code-header: #EBD9FC;
+  --bg-table-header: rgba(217, 17, 107, 0.12);
+  --border-subtle: rgba(157, 78, 221, 0.12);
+
+  --bg-mesh-1: rgba(217, 17, 107, 0.08);
+  --bg-mesh-2: rgba(8, 145, 178, 0.06);
+  --bg-mesh-3: rgba(147, 51, 234, 0.05);
+
+  --primary-teal: #0891B2;
+  --primary-teal-glow: rgba(8, 145, 178, 0.30);
+  --secondary-amber: #D97706;
+  --secondary-emerald: #059669;
+  --accent-purple: #D9116B;
+  --danger-red: #E11D48;
+
+  --primary: #D9116B;
+  --primary-glow: rgba(217, 17, 107, 0.30);
+  --accent: #0891B2;
+
+  --text-main: #2E1065;
+  --text-muted: #6B21A8;
+  --text-dim: #A855F7;
+
+  --laser-color: #E11D48;
+  --laser-glow: rgba(225, 29, 72, 0.7);
+  --drawing-color: #D9116B;
+  --slide-shadow: 0 20px 45px -8px rgba(157, 78, 221, 0.15);
+  --progress-gradient: linear-gradient(90deg, #D9116B, #9333EA, #0891B2);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for Synthwave Theme
+   -------------------------------------------------------------------------- */
+[data-theme="synthwave"] .token.comment { color: #9D4EDD !important; font-style: italic; }
+[data-theme="synthwave"] .token.punctuation { color: #FFFFFF !important; }
+[data-theme="synthwave"] .token.property, [data-theme="synthwave"] .token.boolean, [data-theme="synthwave"] .token.number { color: #FFE600 !important; }
+[data-theme="synthwave"] .token.string, [data-theme="synthwave"] .token.char { color: #05FFA1 !important; }
+[data-theme="synthwave"] .token.operator, [data-theme="synthwave"] .token.keyword { color: #FF2A85 !important; font-weight: 700; text-shadow: 0 0 8px rgba(255, 42, 133, 0.6); }
+[data-theme="synthwave"] .token.function, [data-theme="synthwave"] .token.class-name { color: #00F0FF !important; font-weight: 600; text-shadow: 0 0 8px rgba(0, 240, 255, 0.6); }
+[data-theme="synthwave"] .token.variable, [data-theme="synthwave"] .token.regex { color: #E0C3FC !important; }
+
+[data-theme="synthwave"][data-theme-mode="light"] .token.comment { color: #7E22CE !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.punctuation { color: #2E1065 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #D97706 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #059669 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #D9116B !important; font-weight: 700; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.function { color: #0891B2 !important; font-weight: 600; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.variable { color: #9333EA !important; }
+
+
 
 /* ==========================================================================
    UML Class Diagram Box System (Core Components)
@@ -99,3 +1506,4 @@ html.light-theme .uml-section {
   color: var(--text-main, #0F172A);
   border-bottom-color: rgba(0, 0, 0, 0.08);
 }
+
