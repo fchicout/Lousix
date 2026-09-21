@@ -810,18 +810,20 @@ document.addEventListener('DOMContentLoaded', () => {
       codeOverlay.id = 'code-fullscreen-overlay';
       codeOverlay.className = 'code-fullscreen-overlay';
       codeOverlay.innerHTML = `
-        <div class="code-fullscreen-header">
-          <div class="code-fullscreen-title">
-            <span class="code-lang-tag">☕ CÓDIGO FONTE (TELA CHEIA)</span>
-            <span class="code-file-name" id="code-fs-title">Visualização de Código</span>
+        <div class="code-fullscreen-modal">
+          <div class="code-fullscreen-header">
+            <div class="code-fullscreen-title">
+              <span class="code-lang-tag" id="code-fs-lang-tag">☕ CÓDIGO FONTE (TELA CHEIA)</span>
+              <span class="code-file-name" id="code-fs-title">Visualização de Código</span>
+            </div>
+            <div class="code-fullscreen-hint">
+              <span class="code-fs-kbd-hint">⌨️ Use o Passador (PgDn/PgUp/Setas) para rolar linha a linha</span>
+              <button class="btn-close-code-fs" id="btn-close-code-fs" title="Fechar (Esc / Z)">✕ Fechar (Esc)</button>
+            </div>
           </div>
-          <div class="code-fullscreen-hint">
-            <span>⌨️ Use o Passador (PgDn/PgUp/Setas) para rolar linha a linha</span>
-            <button class="btn-close-code-fs" id="btn-close-code-fs" title="Fechar (Esc / Z)">✕ Fechar (Esc)</button>
+          <div class="code-fullscreen-body" id="code-fullscreen-body">
+            <pre class="code-fullscreen-pre"><code id="code-fullscreen-content" class="language-java"></code></pre>
           </div>
-        </div>
-        <div class="code-fullscreen-body" id="code-fullscreen-body">
-          <pre class="code-fullscreen-pre"><code id="code-fullscreen-content" class="language-java"></code></pre>
         </div>
       `;
       document.body.appendChild(codeOverlay);
@@ -843,8 +845,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!preElem) return;
     initCodeFullscreenOverlay();
 
-    const card = preElem.closest('.card') || preElem.closest('.slide') || preElem.parentElement;
-    const titleElem = card ? card.querySelector('h3, h4, .card-title, h2') : null;
+    const card = preElem.closest('.card') || preElem.closest('.code-container') || preElem.closest('.slide') || preElem.parentElement;
+    const titleElem = card ? card.querySelector('h3, h4, .card-title, h2, .code-header span') : null;
     const titleText = titleElem ? titleElem.textContent.trim() : 'Código Fonte';
 
     const codeElem = preElem.querySelector('code') || preElem;
@@ -854,6 +856,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (fsTitle) fsTitle.textContent = titleText;
     if (fsCode) {
+      const origClass = codeElem.getAttribute('class') || preElem.getAttribute('class') || '';
+      const langMatch = origClass.match(/language-[\w-]+/);
+      fsCode.className = langMatch ? langMatch[0] : 'language-java';
+
       fsCode.innerHTML = codeElem.innerHTML;
       if (window.Prism) {
         Prism.highlightElement(fsCode);

@@ -121,10 +121,10 @@ body.light-theme {
 .token.regex, .token.important, .token.variable { color: #8B5CF6 !important; }
 
 /* Light Mode Syntax */
-[data-theme-mode="light"] .token.comment, html.light-theme .token.comment { color: #64748B !important; font-style: italic; }
-[data-theme-mode="light"] .token.punctuation, html.light-theme .token.punctuation { color: #475569 !important; }
-[data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number { color: #DC2626 !important; }
-[data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string { color: #059669 !important; }
-[data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
-[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
-[data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable { color: #7C3AED !important; }
+[data-theme-mode="light"] .token.comment, html.light-theme .token.comment, body.light-theme .token.comment { color: #64748B !important; font-style: italic; }
+[data-theme-mode="light"] .token.punctuation, html.light-theme .token.punctuation, body.light-theme .token.punctuation { color: #475569 !important; }
+[data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number, body.light-theme .token.number { color: #DC2626 !important; }
+[data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string, body.light-theme .token.string { color: #059669 !important; }
+[data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword, body.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
+[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function, body.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
+[data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable, body.light-theme .token.variable { color: #7C3AED !important; }
