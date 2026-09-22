@@ -458,7 +458,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
-  // Fullscreen Image Lightbox Engine (Click on Image to Zoom)
+  // Fullscreen Figure & SVG Lightbox Engine (Click on Image / SVG to Zoom)
   // --------------------------------------------------------------------------
   let lightboxModal = document.querySelector('.image-lightbox-modal');
   if (!lightboxModal) {
@@ -466,21 +466,19 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxModal.className = 'image-lightbox-modal';
     lightboxModal.innerHTML = `
       <button class="lightbox-close" id="btn-close-lightbox" title="Fechar (Esc / Clique fora)">&times;</button>
-      <div class="lightbox-content">
-        <img src="" alt="Fullscreen Figure Preview" id="lightbox-img">
-      </div>
+      <div class="lightbox-content" id="lightbox-content"></div>
       <div class="lightbox-caption" id="lightbox-caption"></div>
     `;
     document.body.appendChild(lightboxModal);
   }
 
-  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxContent = document.getElementById('lightbox-content');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const btnCloseLightbox = document.getElementById('btn-close-lightbox');
 
   function openImageLightbox(src, alt) {
-    if (!lightboxModal || !lightboxImg) return;
-    lightboxImg.src = src;
+    if (!lightboxModal || !lightboxContent) return;
+    lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}">`;
     if (lightboxCaption) {
       lightboxCaption.textContent = alt || '';
       lightboxCaption.style.display = alt ? 'block' : 'none';
@@ -488,9 +486,24 @@ document.addEventListener('DOMContentLoaded', () => {
     lightboxModal.classList.add('active');
   }
 
+  function openSvgLightbox(svgElem, captionText) {
+    if (!lightboxModal || !lightboxContent || !svgElem) return;
+    const clone = svgElem.cloneNode(true);
+    clone.removeAttribute('style');
+    clone.setAttribute('style', 'max-width: 90vw; max-height: 80vh; width: auto; height: auto;');
+    lightboxContent.innerHTML = '';
+    lightboxContent.appendChild(clone);
+    if (lightboxCaption) {
+      lightboxCaption.textContent = captionText || '';
+      lightboxCaption.style.display = captionText ? 'block' : 'none';
+    }
+    lightboxModal.classList.add('active');
+  }
+
   function closeImageLightbox() {
     if (!lightboxModal) return;
     lightboxModal.classList.remove('active');
+    if (lightboxContent) lightboxContent.innerHTML = '';
   }
 
   if (btnCloseLightbox) {
@@ -499,18 +512,35 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (lightboxModal) {
     lightboxModal.addEventListener('click', (e) => {
-      if (e.target === lightboxModal || e.target === btnCloseLightbox || e.target === lightboxImg) {
+      if (e.target === lightboxModal || e.target === btnCloseLightbox) {
         closeImageLightbox();
       }
     });
   }
 
-  // Delegate click for all images in slides
+  // Delegate click for images and SVGs in slides
   document.addEventListener('click', (e) => {
-    const targetImg = e.target.closest('.slide img, img.zoomable, [data-zoomable]');
-    if (targetImg && !document.body.classList.contains('drawing-mode') && !document.body.classList.contains('laser-active')) {
+    if (document.body.classList.contains('drawing-mode') || document.body.classList.contains('laser-active')) return;
+
+    // Ignore clicks on code zoom, interactive buttons, or modals
+    if (e.target.closest('.btn-code-zoom, .code-container, .card pre, .controls-left, .controls-right, .top-bar, .bottom-bar, .code-fullscreen-overlay')) return;
+
+    const targetImg = e.target.closest('.slide img, img.zoomable');
+    if (targetImg) {
       e.stopPropagation();
       openImageLightbox(targetImg.src, targetImg.alt);
+      return;
+    }
+
+    const targetFig = e.target.closest('.slide .figure-container, .slide figure, .slide svg[viewBox], [data-zoomable]');
+    if (targetFig) {
+      const svg = targetFig.tagName.toLowerCase() === 'svg' ? targetFig : targetFig.querySelector('svg');
+      if (svg) {
+        e.stopPropagation();
+        const figcaption = targetFig.closest('figure, .figure-container') ? targetFig.closest('figure, .figure-container').querySelector('figcaption, .figure-caption') : null;
+        const captionText = figcaption ? figcaption.textContent.trim() : '';
+        openSvgLightbox(svg, captionText);
+      }
     }
   });
 
