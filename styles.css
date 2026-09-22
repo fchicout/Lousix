@@ -1250,9 +1250,11 @@ body.light-theme .code-fullscreen-pre {
 
 .lightbox-content {
   position: relative;
-  max-width: 92vw;
+  max-width: 94vw;
   max-height: 85vh;
+  width: auto;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   animation: codeModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
@@ -1270,10 +1272,11 @@ body.light-theme .code-fullscreen-pre {
 }
 
 .lightbox-content svg {
-  max-width: 90vw;
-  max-height: 82vh;
-  width: auto;
-  height: auto;
+  width: min(88vw, 1200px) !important;
+  max-height: 78vh !important;
+  height: auto !important;
+  display: block !important;
+  overflow: visible !important;
   filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
 }
 

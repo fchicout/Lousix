@@ -489,8 +489,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function openSvgLightbox(svgElem, captionText) {
     if (!lightboxModal || !lightboxContent || !svgElem) return;
     const clone = svgElem.cloneNode(true);
-    clone.removeAttribute('style');
-    clone.setAttribute('style', 'max-width: 90vw; max-height: 80vh; width: auto; height: auto;');
+    clone.setAttribute('width', '100%');
+    clone.setAttribute('height', '100%');
+    clone.style.width = 'min(88vw, 1200px)';
+    clone.style.maxHeight = '78vh';
+    clone.style.height = 'auto';
+    clone.style.overflow = 'visible';
+    clone.style.display = 'block';
+
     lightboxContent.innerHTML = '';
     lightboxContent.appendChild(clone);
     if (lightboxCaption) {
@@ -532,12 +538,22 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
 
-    const targetFig = e.target.closest('.slide .figure-container, .slide figure, .slide svg[viewBox], [data-zoomable]');
+    const targetSvg = e.target.closest('svg');
+    if (targetSvg && targetSvg.closest('.slide') && !targetSvg.closest('.btn-ctrl, .top-bar, .bottom-bar')) {
+      e.stopPropagation();
+      const fig = targetSvg.closest('figure, .figure-container');
+      const figcaption = fig ? fig.querySelector('figcaption, .figure-caption') : null;
+      const captionText = figcaption ? figcaption.textContent.trim() : '';
+      openSvgLightbox(targetSvg, captionText);
+      return;
+    }
+
+    const targetFig = e.target.closest('.slide .figure-container, .slide figure, [data-zoomable]');
     if (targetFig) {
-      const svg = targetFig.tagName.toLowerCase() === 'svg' ? targetFig : targetFig.querySelector('svg');
+      const svg = targetFig.querySelector('svg');
       if (svg) {
         e.stopPropagation();
-        const figcaption = targetFig.closest('figure, .figure-container') ? targetFig.closest('figure, .figure-container').querySelector('figcaption, .figure-caption') : null;
+        const figcaption = targetFig.querySelector('figcaption, .figure-caption');
         const captionText = figcaption ? figcaption.textContent.trim() : '';
         openSvgLightbox(svg, captionText);
       }
