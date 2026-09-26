@@ -1255,7 +1255,7 @@ body.light-theme .code-fullscreen-pre {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(4, 7, 14, 0.92);
+  background: rgba(4, 7, 14, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   z-index: 10000;
@@ -1263,7 +1263,7 @@ body.light-theme .code-fullscreen-pre {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 0.75rem 1rem 0.5rem 1rem;
   box-sizing: border-box;
   opacity: 0;
   transition: opacity var(--transition-fast, 0.25s ease);
@@ -1276,9 +1276,9 @@ body.light-theme .code-fullscreen-pre {
 
 .lightbox-content {
   position: relative;
-  max-width: 94vw;
-  max-height: 85vh;
-  width: auto;
+  max-width: 98vw;
+  max-height: 92vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1286,41 +1286,43 @@ body.light-theme .code-fullscreen-pre {
   animation: codeModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.lightbox-content img {
-  max-width: 94vw;
-  max-height: 84vh;
+.lightbox-content img,
+.lightbox-content .lightbox-img-fullscreen {
+  max-width: 98vw;
+  max-height: 89vh;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 12px;
   background: #FFFFFF;
-  padding: 10px;
+  padding: 6px;
   box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
   border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.15));
+  display: block;
 }
 
 .lightbox-content svg {
-  width: min(94vw, 1380px) !important;
-  max-height: 84vh !important;
+  width: min(98vw, 1850px) !important;
+  max-height: 89vh !important;
   height: auto !important;
   display: block !important;
   overflow: visible !important;
   border-radius: 12px;
   background: #FFFFFF !important;
-  padding: 14px;
+  padding: 8px;
   box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
 }
 
 .lightbox-caption {
-  margin-top: 1rem;
-  font-size: 0.95rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
   color: var(--text-main, #F8FAFC);
   font-family: var(--font-heading, 'Outfit', sans-serif);
   font-weight: 600;
   text-align: center;
-  max-width: 800px;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 6px 16px;
+  max-width: 900px;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 3px 14px;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
 }
@@ -1330,13 +1332,13 @@ body.light-theme .code-fullscreen-pre {
    -------------------------------------------------------------------------- */
 .magnifier-lens {
   position: fixed;
-  width: 240px;
-  height: 240px;
+  width: 480px;
+  height: 480px;
   border-radius: 50%;
   pointer-events: none;
   overflow: hidden;
-  border: 3px solid var(--primary-teal, #0EA5E9);
-  box-shadow: 0 0 35px rgba(14, 165, 233, 0.45), 0 20px 50px rgba(0, 0, 0, 0.75);
+  border: 3.5px solid var(--primary-teal, #0EA5E9);
+  box-shadow: 0 0 45px rgba(14, 165, 233, 0.5), 0 25px 60px rgba(0, 0, 0, 0.8);
   z-index: 10005;
   transform: translate(-50%, -50%);
   display: none;
@@ -1355,9 +1357,15 @@ body.light-theme .code-fullscreen-pre {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
   transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--primary-teal, #0EA5E9);
+  opacity: 0.45;
+  box-shadow: 0 0 10px var(--primary-teal, #0EA5E9);
+  pointer-events: none;
+}
   border-radius: 50%;
   background: var(--primary-teal, #0EA5E9);
   opacity: 0.45;

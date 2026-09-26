@@ -543,8 +543,8 @@ document.addEventListener('DOMContentLoaded', () => {
         magnifierPreview.style.width = `${previewWidth}px`;
         magnifierPreview.style.height = `${previewHeight}px`;
 
-        // Center on the 240px circular lens center (120px radius)
-        const lensRadius = 120;
+        // Center on the 480px circular lens center (240px radius)
+        const lensRadius = 240;
         const posX = lensRadius - (rx * previewWidth);
         const posY = lensRadius - (ry * previewHeight);
 
@@ -606,14 +606,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const clone = svgElem.cloneNode(true);
     clone.setAttribute('width', '100%');
     clone.setAttribute('height', '100%');
-    clone.style.width = 'min(92vw, 1300px)';
-    clone.style.maxHeight = '80vh';
+    clone.style.width = 'min(98vw, 1850px)';
+    clone.style.maxHeight = '89vh';
     clone.style.height = 'auto';
     clone.style.overflow = 'visible';
     clone.style.display = 'block';
     clone.style.borderRadius = '12px';
     clone.style.background = '#FFFFFF';
-    clone.style.padding = '14px';
+    clone.style.padding = '8px';
     clone.style.boxShadow = '0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25))';
 
     lightboxContent.innerHTML = '';
