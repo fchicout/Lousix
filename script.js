@@ -96,12 +96,12 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>.</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Zoom em Figura (Tela Cheia)</td>
-            <td class="shortcut-keys"><kbd>Clique na Imagem</kbd></td>
+            <td class="shortcut-desc">Zoom em Figura / Código (Tela Cheia)</td>
+            <td class="shortcut-keys"><kbd>Z</kbd><kbd>Clique</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Código em Tela Cheia / Scroll Passador</td>
-            <td class="shortcut-keys"><kbd>Z</kbd><kbd>⛶ Zoom</kbd></td>
+            <td class="shortcut-desc">Lupa Circular de Ampliação na Figura</td>
+            <td class="shortcut-keys"><kbd>Mouse</kbd><kbd>Scroll</kbd><kbd>M</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
@@ -473,6 +473,10 @@ document.addEventListener('DOMContentLoaded', () => {
       <button class="lightbox-close" id="btn-close-lightbox" title="Fechar (Esc / Clique fora)">&times;</button>
       <div class="lightbox-content" id="lightbox-content"></div>
       <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="magnifier-lens" id="magnifier-lens">
+        <div class="magnifier-preview" id="magnifier-preview"></div>
+        <div class="magnifier-badge" id="magnifier-badge">2.5×</div>
+      </div>
     `;
     document.body.appendChild(lightboxModal);
   }
@@ -480,6 +484,105 @@ document.addEventListener('DOMContentLoaded', () => {
   const lightboxContent = document.getElementById('lightbox-content');
   const lightboxCaption = document.getElementById('lightbox-caption');
   const btnCloseLightbox = document.getElementById('btn-close-lightbox');
+  const magnifierLens = document.getElementById('magnifier-lens');
+  const magnifierPreview = document.getElementById('magnifier-preview');
+  const magnifierBadge = document.getElementById('magnifier-badge');
+
+  let magnifierZoom = 2.5;
+  let magnifierEnabled = true;
+
+  function updateMagnifierBadge() {
+    if (magnifierBadge) {
+      magnifierBadge.textContent = `${magnifierZoom.toFixed(1)}×`;
+    }
+  }
+
+  function setupMagnifierPreview(sourceElem) {
+    if (!magnifierPreview || !sourceElem) return;
+    magnifierPreview.innerHTML = '';
+    const clone = sourceElem.cloneNode(true);
+    clone.style.margin = '0';
+    clone.style.padding = '0';
+    clone.style.border = 'none';
+    clone.style.boxShadow = 'none';
+    clone.style.background = '#FFFFFF';
+    magnifierPreview.appendChild(clone);
+  }
+
+  function hideMagnifier() {
+    if (magnifierLens) {
+      magnifierLens.classList.remove('active');
+    }
+  }
+
+  function updateMagnifier(e) {
+    if (!magnifierEnabled || !lightboxModal || !lightboxModal.classList.contains('active')) {
+      hideMagnifier();
+      return;
+    }
+
+    const target = lightboxContent ? lightboxContent.querySelector('img, svg') : null;
+    if (!target) {
+      hideMagnifier();
+      return;
+    }
+
+    const rect = target.getBoundingClientRect();
+    const x = e.clientX;
+    const y = e.clientY;
+
+    // Check if cursor is over the image bounds (with 5px boundary tolerance)
+    if (x >= rect.left - 5 && x <= rect.right + 5 && y >= rect.top - 5 && y <= rect.bottom + 5) {
+      const rx = Math.max(0, Math.min(1, (x - rect.left) / rect.width));
+      const ry = Math.max(0, Math.min(1, (y - rect.top) / rect.height));
+
+      const previewWidth = rect.width * magnifierZoom;
+      const previewHeight = rect.height * magnifierZoom;
+
+      if (magnifierPreview) {
+        magnifierPreview.style.width = `${previewWidth}px`;
+        magnifierPreview.style.height = `${previewHeight}px`;
+
+        // Center on the 240px circular lens center (120px radius)
+        const lensRadius = 120;
+        const posX = lensRadius - (rx * previewWidth);
+        const posY = lensRadius - (ry * previewHeight);
+
+        magnifierPreview.style.transform = `translate3d(${posX}px, ${posY}px, 0)`;
+      }
+
+      magnifierLens.style.left = `${x}px`;
+      magnifierLens.style.top = `${y}px`;
+      magnifierLens.classList.add('active');
+    } else {
+      hideMagnifier();
+    }
+  }
+
+  // Wheel zoom adjustment over lightbox figure
+  document.addEventListener('wheel', (e) => {
+    if (lightboxModal && lightboxModal.classList.contains('active')) {
+      const target = lightboxContent ? lightboxContent.querySelector('img, svg') : null;
+      if (target) {
+        const rect = target.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          e.preventDefault();
+          const step = e.deltaY < 0 ? 0.25 : -0.25;
+          magnifierZoom = Math.min(4.5, Math.max(1.5, magnifierZoom + step));
+          updateMagnifierBadge();
+          updateMagnifier(e);
+        }
+      }
+    }
+  }, { passive: false });
+
+  document.addEventListener('mousemove', (e) => {
+    if (lightboxModal && lightboxModal.classList.contains('active')) {
+      requestAnimationFrame(() => updateMagnifier(e));
+    } else {
+      hideMagnifier();
+    }
+  });
 
   function openImageLightbox(src, alt) {
     if (!lightboxModal || !lightboxContent || !src) return;
@@ -494,6 +597,8 @@ document.addEventListener('DOMContentLoaded', () => {
     img.className = 'lightbox-img-fullscreen';
     lightboxContent.appendChild(img);
     lightboxModal.classList.add('active');
+
+    setupMagnifierPreview(img);
   }
 
   function openSvgLightbox(svgElem, captionText) {
@@ -518,12 +623,15 @@ document.addEventListener('DOMContentLoaded', () => {
       lightboxCaption.style.display = captionText ? 'block' : 'none';
     }
     lightboxModal.classList.add('active');
+
+    setupMagnifierPreview(clone);
   }
 
   function closeImageLightbox() {
     if (!lightboxModal) return;
     lightboxModal.classList.remove('active');
     if (lightboxContent) lightboxContent.innerHTML = '';
+    hideMagnifier();
   }
 
   if (btnCloseLightbox) {
@@ -1143,6 +1251,17 @@ document.addEventListener('DOMContentLoaded', () => {
         if (codePre) {
           enterCodeFullscreen(codePre);
           return;
+        }
+        break;
+
+      case 'm':
+      case 'M':
+        e.preventDefault();
+        if (lightboxModal && lightboxModal.classList.contains('active')) {
+          magnifierEnabled = !magnifierEnabled;
+          if (!magnifierEnabled) {
+            hideMagnifier();
+          }
         }
         break;
 
