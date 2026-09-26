@@ -488,31 +488,12 @@ document.addEventListener('DOMContentLoaded', () => {
       lightboxCaption.textContent = alt || '';
       lightboxCaption.style.display = alt ? 'block' : 'none';
     }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = alt || 'Figura';
+    img.className = 'lightbox-img-fullscreen';
+    lightboxContent.appendChild(img);
     lightboxModal.classList.add('active');
-
-    // If source is an SVG vector, fetch and parse it to ensure true vector scaling & white backdrop
-    if (src.endsWith('.svg') || src.includes('.svg?') || src.includes('.svg#')) {
-      fetch(src)
-        .then((res) => {
-          if (!res.ok) throw new Error('SVG fetch failed');
-          return res.text();
-        })
-        .then((svgText) => {
-          const parser = new DOMParser();
-          const doc = parser.parseFromString(svgText, 'image/svg+xml');
-          const svgElem = doc.querySelector('svg');
-          if (svgElem) {
-            openSvgLightbox(svgElem, alt);
-          } else {
-            lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}" style="max-width:92vw; max-height:82vh; width:auto; height:auto; background:#ffffff; border-radius:12px; padding:12px; box-shadow:0 25px 65px rgba(0,0,0,0.8);">`;
-          }
-        })
-        .catch(() => {
-          lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}" style="max-width:92vw; max-height:82vh; width:auto; height:auto; background:#ffffff; border-radius:12px; padding:12px; box-shadow:0 25px 65px rgba(0,0,0,0.8);">`;
-        });
-    } else {
-      lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}">`;
-    }
   }
 
   function openSvgLightbox(svgElem, captionText) {
