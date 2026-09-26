@@ -288,7 +288,10 @@ html, body {
 .slide.zoom-mode .code-container,
 .slide.zoom-mode .matrix-table,
 .slide.zoom-mode .uml-box,
-.slide.zoom-mode .uml-relation {
+.slide.zoom-mode .uml-relation,
+.slide.zoom-mode .figure-container,
+.slide.zoom-mode figure,
+.slide.zoom-mode [data-zoomable] {
   opacity: 0.15;
   filter: blur(6px) grayscale(60%);
   transform: scale(0.92);
@@ -308,7 +311,10 @@ html, body {
 .slide.zoom-mode .code-container.focused-target,
 .slide.zoom-mode .matrix-table.focused-target,
 .slide.zoom-mode .uml-box.focused-target,
-.slide.zoom-mode .flow-step.focused-target {
+.slide.zoom-mode .flow-step.focused-target,
+.slide.zoom-mode .figure-container.focused-target,
+.slide.zoom-mode figure.focused-target,
+.slide.zoom-mode [data-zoomable].focused-target {
   opacity: 1 !important;
   filter: none !important;
   -webkit-filter: none !important;
@@ -323,11 +329,31 @@ html, body {
               background 0.4s ease;
 }
 
+.slide.zoom-mode .figure-container.focused-target,
+.slide.zoom-mode figure.focused-target {
+  background: #FFFFFF !important;
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid var(--primary-teal, #0EA5E9) !important;
+}
+
+[data-theme-mode="dark"] .slide.zoom-mode .figure-container.focused-target,
+body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target {
+  background: #FFFFFF !important;
+}
+
 .slide .focused-target,
 .slide .focused-target *,
 .slide.zoom-mode .focused-target * {
   opacity: 1 !important;
   filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  visibility: visible !important;
+}
   -webkit-filter: none !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
@@ -1388,57 +1414,71 @@ svg .svg-node-mid { fill: #0B1120; stroke: var(--secondary-amber, #F59E0B); stro
 svg .svg-node-win { fill: #0B1120; stroke: var(--secondary-emerald, #10B981); stroke-width: 2.5; }
 svg .svg-node-danger { fill: #0B1120; stroke: var(--danger-red, #EF4444); stroke-width: 2; }
 
-/* In light mode (either data-theme-mode="light" or body.light-theme) */
+/* In light mode (either data-theme-mode="light", body.light-theme, or print-mode light) */
 [data-theme-mode="light"] svg .svg-node-root,
 html.light-theme svg .svg-node-root,
-body.light-theme svg .svg-node-root { fill: #F0F9FF !important; stroke: var(--primary-teal, #0284C7) !important; }
+body.light-theme svg .svg-node-root,
+body.light-theme.print-mode svg .svg-node-root,
+[data-theme-mode="light"] body.print-mode svg .svg-node-root { fill: #F0F9FF !important; stroke: var(--primary-teal, #0284C7) !important; }
 
 [data-theme-mode="light"] svg .svg-node-mid,
 html.light-theme svg .svg-node-mid,
-body.light-theme svg .svg-node-mid { fill: #FFFBEB !important; stroke: var(--secondary-amber, #D97706) !important; }
+body.light-theme svg .svg-node-mid,
+body.light-theme.print-mode svg .svg-node-mid,
+[data-theme-mode="light"] body.print-mode svg .svg-node-mid { fill: #FFFBEB !important; stroke: var(--secondary-amber, #D97706) !important; }
 
 [data-theme-mode="light"] svg .svg-node-win,
 html.light-theme svg .svg-node-win,
-body.light-theme svg .svg-node-win { fill: #ECFDF5 !important; stroke: var(--secondary-emerald, #059669) !important; }
+body.light-theme svg .svg-node-win,
+body.light-theme.print-mode svg .svg-node-win,
+[data-theme-mode="light"] body.print-mode svg .svg-node-win { fill: #ECFDF5 !important; stroke: var(--secondary-emerald, #059669) !important; }
 
 [data-theme-mode="light"] svg .svg-node-danger,
 html.light-theme svg .svg-node-danger,
-body.light-theme svg .svg-node-danger { fill: #FFF1F2 !important; stroke: var(--danger-red, #DC2626) !important; }
+body.light-theme svg .svg-node-danger,
+body.light-theme.print-mode svg .svg-node-danger,
+[data-theme-mode="light"] body.print-mode svg .svg-node-danger { fill: #FFF1F2 !important; stroke: var(--danger-red, #DC2626) !important; }
 
 /* SVG Texts and Labels Adaptation for High Contrast */
 [data-theme-mode="light"] svg text[fill="#38BDF8"],
 html.light-theme svg text[fill="#38BDF8"],
 body.light-theme svg text[fill="#38BDF8"],
+body.light-theme.print-mode svg text[fill="#38BDF8"],
 [data-theme-mode="light"] svg text.svg-text-primary,
 body.light-theme svg text.svg-text-primary { fill: #0284C7 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#94A3B8"],
 html.light-theme svg text[fill="#94A3B8"],
 body.light-theme svg text[fill="#94A3B8"],
+body.light-theme.print-mode svg text[fill="#94A3B8"],
 [data-theme-mode="light"] svg text.svg-text-muted,
 body.light-theme svg text.svg-text-muted { fill: #475569 !important; font-weight: 600 !important; }
 
 [data-theme-mode="light"] svg text[fill="#FBBF24"],
 html.light-theme svg text[fill="#FBBF24"],
 body.light-theme svg text[fill="#FBBF24"],
+body.light-theme.print-mode svg text[fill="#FBBF24"],
 [data-theme-mode="light"] svg text.svg-text-amber,
 body.light-theme svg text.svg-text-amber { fill: #B45309 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#34D399"],
 html.light-theme svg text[fill="#34D399"],
 body.light-theme svg text[fill="#34D399"],
+body.light-theme.print-mode svg text[fill="#34D399"],
 [data-theme-mode="light"] svg text.svg-text-emerald,
 body.light-theme svg text.svg-text-emerald { fill: #047857 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#6EE7B7"],
 html.light-theme svg text[fill="#6EE7B7"],
 body.light-theme svg text[fill="#6EE7B7"],
+body.light-theme.print-mode svg text[fill="#6EE7B7"],
 [data-theme-mode="light"] svg text.svg-text-win-sub,
 body.light-theme svg text.svg-text-win-sub { fill: #065F46 !important; font-weight: 600 !important; }
 
 [data-theme-mode="light"] svg text[fill="#FB7185"],
 html.light-theme svg text[fill="#FB7185"],
 body.light-theme svg text[fill="#FB7185"],
+body.light-theme.print-mode svg text[fill="#FB7185"],
 [data-theme-mode="light"] svg text.svg-text-rose,
 body.light-theme svg text.svg-text-rose { fill: #BE123C !important; font-weight: 700 !important; }
 
@@ -1649,8 +1689,7 @@ body.print-mode .uml-relation {
 /* Ensure Figures and SVGs Are Fully Visible in Print Preview */
 body.print-mode .figure-container,
 body.print-mode figure,
-body.print-mode img,
-body.print-mode svg {
+body.print-mode img {
   opacity: 1 !important;
   visibility: visible !important;
   filter: none !important;
@@ -1659,17 +1698,11 @@ body.print-mode svg {
   max-width: 100% !important;
 }
 
-body.print-mode *,
 body.print-mode .card,
 body.print-mode .teams-code-box,
 body.print-mode .code-container,
 body.print-mode .matrix-table,
 body.print-mode .slide-header,
-body.print-mode .uml-container,
-body.print-mode .uml-box,
-body.print-mode .uml-relation,
-body.print-mode .figure-container,
-body.print-mode figure,
 body.print-mode .focused-target {
   opacity: 1 !important;
   filter: none !important;
@@ -1677,6 +1710,17 @@ body.print-mode .focused-target {
   transform: none !important;
   transition: none !important;
   animation: none !important;
+}
+
+/* Crucial: Preserve SVG native transforms and positioning during print preview */
+body.print-mode svg,
+body.print-mode svg *,
+@media print svg,
+@media print svg * {
+  transform: revert !important;
+  -webkit-transform: revert !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1777,13 +1821,32 @@ body.print-mode .focused-target {
     flex-direction: column !important;
   }
 
-  .figure-container, figure, img, svg {
+  .figure-container, figure, img {
     opacity: 1 !important;
     visibility: visible !important;
     filter: none !important;
     transform: none !important;
     max-width: 100% !important;
   }
+
+  svg {
+    opacity: 1 !important;
+    visibility: visible !important;
+    max-width: 100% !important;
+  }
+
+  svg .svg-node-root { fill: #F0F9FF !important; stroke: #0284C7 !important; }
+  svg .svg-node-mid { fill: #FFFBEB !important; stroke: #D97706 !important; }
+  svg .svg-node-win { fill: #ECFDF5 !important; stroke: #059669 !important; }
+  svg .svg-node-danger { fill: #FFF1F2 !important; stroke: #DC2626 !important; }
+  svg text.svg-text-primary { fill: #0F172A !important; font-weight: 700 !important; }
+  svg text[fill="#F8FAFC"] { fill: #0F172A !important; }
+  svg text[fill="#94A3B8"] { fill: #475569 !important; }
+  svg text[fill="#38BDF8"] { fill: #0284C7 !important; }
+  svg text[fill="#FBBF24"] { fill: #B45309 !important; }
+  svg text[fill="#34D399"] { fill: #047857 !important; }
+  svg text[fill="#F87171"] { fill: #B91C1C !important; }
+  svg text[fill="#A78BFA"] { fill: #6D28D9 !important; }
 }
 
 

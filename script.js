@@ -238,10 +238,10 @@ document.addEventListener('DOMContentLoaded', () => {
     shortcutsOverlay.classList.toggle('active');
   }
 
-  // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box, .uml-box)
+  // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box, .uml-box, .figure-container, figure, [data-zoomable])
   function getSlideBlocks(slide) {
     if (!slide) return [];
-    const all = Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box, .uml-box'));
+    const all = Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box, .uml-box, .figure-container, figure, [data-zoomable]'));
     return all.filter((el, idx, arr) => {
       return !arr.some((other) => other !== el && other.contains(el));
     });
@@ -299,8 +299,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (blockOffset.width <= 0 || blockOffset.height <= 0) return;
 
       const isUML = targetBlock.classList.contains('uml-box');
-      const marginY = isUML ? 15 : 25;
-      const marginX = isUML ? 20 : 35;
+      const isFig = targetBlock.classList.contains('figure-container') || targetBlock.tagName === 'FIGURE' || targetBlock.hasAttribute('data-zoomable');
+      const marginY = isUML ? 15 : (isFig ? 20 : 25);
+      const marginX = isUML ? 20 : (isFig ? 25 : 35);
 
       const naturalWidth = Math.max(targetBlock.scrollWidth || 0, blockOffset.width);
       const naturalHeight = Math.max(targetBlock.scrollHeight || 0, blockOffset.height);
@@ -318,6 +319,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // Generously enlarge UML classes so all methods, parameters and attributes are fully and easily readable
         scaleFactor = Math.min(2.1, widthScale * 0.96, heightScale * 0.96);
         scaleFactor = Math.max(1.25, scaleFactor);
+      } else if (isFig) {
+        // Generously scale figures and architectural diagrams to fit slide viewport
+        scaleFactor = Math.min(1.7, widthScale * 0.98, heightScale * 0.98);
+        scaleFactor = Math.max(1.05, scaleFactor);
       } else {
         scaleFactor = Math.min(scaleFactor, widthScale, heightScale);
         if (targetBlock.classList.contains('matrix-table')) {
@@ -477,13 +482,37 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnCloseLightbox = document.getElementById('btn-close-lightbox');
 
   function openImageLightbox(src, alt) {
-    if (!lightboxModal || !lightboxContent) return;
-    lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}">`;
+    if (!lightboxModal || !lightboxContent || !src) return;
+    lightboxContent.innerHTML = '';
     if (lightboxCaption) {
       lightboxCaption.textContent = alt || '';
       lightboxCaption.style.display = alt ? 'block' : 'none';
     }
     lightboxModal.classList.add('active');
+
+    // If source is an SVG vector, fetch and parse it to ensure true vector scaling & white backdrop
+    if (src.endsWith('.svg') || src.includes('.svg?') || src.includes('.svg#')) {
+      fetch(src)
+        .then((res) => {
+          if (!res.ok) throw new Error('SVG fetch failed');
+          return res.text();
+        })
+        .then((svgText) => {
+          const parser = new DOMParser();
+          const doc = parser.parseFromString(svgText, 'image/svg+xml');
+          const svgElem = doc.querySelector('svg');
+          if (svgElem) {
+            openSvgLightbox(svgElem, alt);
+          } else {
+            lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}" style="max-width:92vw; max-height:82vh; width:auto; height:auto; background:#ffffff; border-radius:12px; padding:12px; box-shadow:0 25px 65px rgba(0,0,0,0.8);">`;
+          }
+        })
+        .catch(() => {
+          lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}" style="max-width:92vw; max-height:82vh; width:auto; height:auto; background:#ffffff; border-radius:12px; padding:12px; box-shadow:0 25px 65px rgba(0,0,0,0.8);">`;
+        });
+    } else {
+      lightboxContent.innerHTML = `<img src="${src}" alt="${alt || 'Figura'}">`;
+    }
   }
 
   function openSvgLightbox(svgElem, captionText) {
@@ -491,11 +520,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const clone = svgElem.cloneNode(true);
     clone.setAttribute('width', '100%');
     clone.setAttribute('height', '100%');
-    clone.style.width = 'min(88vw, 1200px)';
-    clone.style.maxHeight = '78vh';
+    clone.style.width = 'min(92vw, 1300px)';
+    clone.style.maxHeight = '80vh';
     clone.style.height = 'auto';
     clone.style.overflow = 'visible';
     clone.style.display = 'block';
+    clone.style.borderRadius = '12px';
+    clone.style.background = '#FFFFFF';
+    clone.style.padding = '14px';
+    clone.style.boxShadow = '0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25))';
 
     lightboxContent.innerHTML = '';
     lightboxContent.appendChild(clone);
@@ -529,7 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.body.classList.contains('drawing-mode') || document.body.classList.contains('laser-active')) return;
 
     // Ignore clicks on code zoom, interactive buttons, or modals
-    if (e.target.closest('.btn-code-zoom, .code-container, .card pre, .controls-left, .controls-right, .top-bar, .bottom-bar, .code-fullscreen-overlay')) return;
+    if (e.target.closest('.btn-code-zoom, .code-container, .card pre, .controls-left, .controls-right, .top-bar, .bottom-bar, .code-fullscreen-overlay, .shortcuts-modal, .notes-panel')) return;
 
     const targetImg = e.target.closest('.slide img, img.zoomable');
     if (targetImg) {
@@ -539,7 +572,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const targetSvg = e.target.closest('svg');
-    if (targetSvg && targetSvg.closest('.slide') && !targetSvg.closest('.btn-ctrl, .top-bar, .bottom-bar')) {
+    if (targetSvg && targetSvg.closest('.slide') && !targetSvg.closest('.btn-ctrl, .top-bar, .bottom-bar, .shortcuts-modal, .code-fullscreen-modal')) {
       e.stopPropagation();
       const fig = targetSvg.closest('figure, .figure-container');
       const figcaption = fig ? fig.querySelector('figcaption, .figure-caption') : null;
@@ -550,6 +583,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const targetFig = e.target.closest('.slide .figure-container, .slide figure, [data-zoomable]');
     if (targetFig) {
+      const img = targetFig.querySelector('img');
+      if (img) {
+        e.stopPropagation();
+        openImageLightbox(img.src, img.alt);
+        return;
+      }
       const svg = targetFig.querySelector('svg');
       if (svg) {
         e.stopPropagation();
@@ -1066,10 +1105,33 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'z':
       case 'Z':
         e.preventDefault();
+        if (codeOverlay && codeOverlay.classList.contains('active')) {
+          exitCodeFullscreen();
+          return;
+        }
+        if (lightboxModal && lightboxModal.classList.contains('active')) {
+          closeImageLightbox();
+          return;
+        }
         const activeSlide = slides[currentSlideIndex];
-        const codePre = activeSlide ? activeSlide.querySelector('pre') : null;
+        if (!activeSlide) return;
+        const codePre = activeSlide.querySelector('pre');
         if (codePre) {
           enterCodeFullscreen(codePre);
+          return;
+        }
+        const figImg = activeSlide.querySelector('.figure-container img, figure img, img.zoomable, img');
+        if (figImg) {
+          openImageLightbox(figImg.src, figImg.alt);
+          return;
+        }
+        const figSvg = activeSlide.querySelector('.figure-container svg, figure svg, svg[viewBox]');
+        if (figSvg && !figSvg.closest('.btn-ctrl, .top-bar, .bottom-bar, .shortcuts-modal, .code-fullscreen-modal')) {
+          const fig = figSvg.closest('figure, .figure-container');
+          const figcaption = fig ? fig.querySelector('figcaption, .figure-caption') : null;
+          const captionText = figcaption ? figcaption.textContent.trim() : '';
+          openSvgLightbox(figSvg, captionText);
+          return;
         }
         break;
 
