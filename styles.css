@@ -1287,23 +1287,28 @@ body.light-theme .code-fullscreen-pre {
 }
 
 .lightbox-content img {
-  max-width: 90vw;
-  max-height: 82vh;
+  max-width: 94vw;
+  max-height: 84vh;
   width: auto;
   height: auto;
   object-fit: contain;
   border-radius: 12px;
+  background: #FFFFFF;
+  padding: 10px;
   box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
   border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.15));
 }
 
 .lightbox-content svg {
-  width: min(88vw, 1200px) !important;
-  max-height: 78vh !important;
+  width: min(94vw, 1380px) !important;
+  max-height: 84vh !important;
   height: auto !important;
   display: block !important;
   overflow: visible !important;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
+  border-radius: 12px;
+  background: #FFFFFF !important;
+  padding: 14px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
 }
 
 .lightbox-caption {

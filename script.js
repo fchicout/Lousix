@@ -1105,32 +1105,62 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'z':
       case 'Z':
         e.preventDefault();
+        // 1. If code fullscreen overlay is active, close it
         if (codeOverlay && codeOverlay.classList.contains('active')) {
           exitCodeFullscreen();
           return;
         }
+        // 2. If figure lightbox modal is active, close it
         if (lightboxModal && lightboxModal.classList.contains('active')) {
           closeImageLightbox();
           return;
         }
+
         const activeSlide = slides[currentSlideIndex];
         if (!activeSlide) return;
-        const codePre = activeSlide.querySelector('pre');
-        if (codePre) {
-          enterCodeFullscreen(codePre);
-          return;
+
+        // 3. Priority A: If a specific block is currently focused in sub-step zoom mode
+        const focusedBlock = activeSlide.querySelector('.focused-target');
+        if (focusedBlock) {
+          const focusedImg = focusedBlock.tagName === 'IMG' ? focusedBlock : focusedBlock.querySelector('img');
+          if (focusedImg) {
+            openImageLightbox(focusedImg.src, focusedImg.alt);
+            return;
+          }
+          const focusedSvg = focusedBlock.tagName.toLowerCase() === 'svg' ? focusedBlock : focusedBlock.querySelector('svg');
+          if (focusedSvg && !focusedSvg.closest('.btn-ctrl, .top-bar, .bottom-bar, .shortcuts-modal, .code-fullscreen-modal')) {
+            const figcaption = focusedBlock.querySelector('figcaption, .figure-caption');
+            const captionText = figcaption ? figcaption.textContent.trim() : '';
+            openSvgLightbox(focusedSvg, captionText);
+            return;
+          }
+          const focusedPre = focusedBlock.querySelector('pre') || (focusedBlock.tagName === 'PRE' ? focusedBlock : null);
+          if (focusedPre) {
+            enterCodeFullscreen(focusedPre);
+            return;
+          }
         }
-        const figImg = activeSlide.querySelector('.figure-container img, figure img, img.zoomable, img');
+
+        // 4. Priority B: No sub-step focused target, but slide has a figure/image
+        const figImg = activeSlide.querySelector('.figure-container img, figure img, img.zoomable, img:not(.logo):not(.icon)');
         if (figImg) {
           openImageLightbox(figImg.src, figImg.alt);
           return;
         }
+
         const figSvg = activeSlide.querySelector('.figure-container svg, figure svg, svg[viewBox]');
         if (figSvg && !figSvg.closest('.btn-ctrl, .top-bar, .bottom-bar, .shortcuts-modal, .code-fullscreen-modal')) {
           const fig = figSvg.closest('figure, .figure-container');
           const figcaption = fig ? fig.querySelector('figcaption, .figure-caption') : null;
           const captionText = figcaption ? figcaption.textContent.trim() : '';
           openSvgLightbox(figSvg, captionText);
+          return;
+        }
+
+        // 5. Priority C: Slide has a code block
+        const codePre = activeSlide.querySelector('pre');
+        if (codePre) {
+          enterCodeFullscreen(codePre);
           return;
         }
         break;
