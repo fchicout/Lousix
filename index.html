@@ -8,7 +8,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Master Design System Styles (Core Layout + Swappable Themes) -->
   <link rel="stylesheet" href="styles.css">
@@ -46,7 +46,7 @@
         <div class="grid-3">
           <div class="card highlight">
             <h3>🎨 Temas Desacoplados</h3>
-            <p>Alterne entre <strong>Senac, Nord, Dracula, Academic e Synthwave</strong> via <kbd>Shift + T</kbd>, com suporte a Dark e Light Mode em todos.</p>
+            <p>Alterne entre <strong>Senac, Nord, Dracula, Academic, Synthwave e CISSA</strong> via <kbd>Shift + T</kbd>, com suporte a Dark e Light Mode em todos.</p>
           </div>
           <div class="card accent-amber">
             <h3>🔬 Foco Prezi 3D</h3>
@@ -62,7 +62,7 @@
           <h4>🎙️ Notas do Apresentador — Slide 1</h4>
           <ul>
             <li>Demonstrar a nova arquitetura multi-tema com atalhos de teclado.</li>
-            <li>Pressione <strong>Shift + T</strong> para alternar entre os 5 temas em tempo real.</li>
+            <li>Pressione <strong>Shift + T</strong> para alternar entre os 6 temas em tempo real.</li>
             <li>Pressione <strong>T</strong> para alternar entre Dark e Light mode no tema atual.</li>
           </ul>
         </aside>
@@ -143,7 +143,7 @@
             <div class="code-header"><span>ThemeManager.js</span></div>
             <pre class="code-block"><code class="language-javascript">class ThemeManager {
     constructor() {
-        this.themes = ['senac', 'nord', 'dracula', 'academic', 'synthwave'];
+        this.themes = ['senac', 'nord', 'dracula', 'academic', 'synthwave', 'cissa'];
         this.currentTheme = 'senac';
         this.mode = 'dark';
     }
@@ -163,7 +163,7 @@
 
           <div class="card highlight">
             <h3>Cores Semânticas de Tokens</h3>
-            <p>Cada tema (Senac, Nord, Dracula, Academic, Synthwave) define seus próprios tokens de sintaxe para palavras-chave, funções, strings e comentários em Dark e Light Mode.</p>
+            <p>Cada tema (Senac, Nord, Dracula, Academic, Synthwave, CISSA) define seus próprios tokens de sintaxe para palavras-chave, funções, strings e comentários em Dark e Light Mode.</p>
           </div>
         </div>
 
@@ -221,6 +221,12 @@
               <td>Cyberpunk Night Glow</td>
               <td>Pastel Neon Outrun</td>
             </tr>
+            <tr>
+              <td><strong>CISSA</strong></td>
+              <td>Laranja &amp; Azul / Café &amp; Marinho</td>
+              <td>Café Profundo + Azul</td>
+              <td>Cinza Claro &amp; Laranja</td>
+            </tr>
           </tbody>
         </table>
 
@@ -249,7 +255,7 @@
           <div class="card highlight">
             <h3>🎨 Temas &amp; Ferramentas</h3>
             <p><strong>Modo Claro/Escuro:</strong> <kbd>T</kbd> (Alternar)</p>
-            <p><strong>Trocar Tema:</strong> <kbd>Shift + T</kbd> (Senac, Nord, Dracula, Academic, Synthwave)</p>
+            <p><strong>Trocar Tema:</strong> <kbd>Shift + T</kbd> (Senac, Nord, Dracula, Academic, Synthwave, CISSA)</p>
             <p><strong>Apresentador:</strong> <kbd>N</kbd> (Notas) | <kbd>L</kbd> (Laser) | <kbd>D</kbd>/<kbd>C</kbd> (Caneta/Limpar)</p>
             <p><strong>Exportar PDF:</strong> <kbd>P</kbd> (Modo Impressão 1-Slide/Página)</p>
           </div>

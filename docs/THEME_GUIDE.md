@@ -22,6 +22,7 @@ html-slide-library/
 │       ├── theme-dracula.css     # Dracula Vampire & Day
 │       ├── theme-academic.css    # Oxford Navy & Ivory Paper
 │       ├── theme-synthwave.css   # 80s Cyberpunk Neon
+│       ├── theme-cissa.css       # CISSA Laranja & Azul (Light como padrão)
 │       └── theme-[seu-tema].css  # SEU NOVO TEMA AQUI 🚀
 └── docs/
     └── THEME_GUIDE.md            # Este manual de referência
@@ -203,6 +204,7 @@ Abra o arquivo `styles.css` e adicione o `@import` correspondente:
 @import url('./css/themes/theme-dracula.css');
 @import url('./css/themes/theme-academic.css');
 @import url('./css/themes/theme-synthwave.css');
+@import url('./css/themes/theme-cissa.css');
 @import url('./css/themes/theme-emerald.css'); /* <- Seu novo tema */
 ```
 
