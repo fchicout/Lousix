@@ -231,7 +231,7 @@ html, body {
   right: 0;
   margin: auto;
   width: calc(100% - 60px);
-  max-width: 1150px;
+  max-width: var(--slide-max-width, 1150px);
   height: 85%;
   max-height: 85%;
   opacity: 0;
@@ -253,6 +253,27 @@ html, body {
   box-shadow: var(--slide-shadow, 0 30px 60px -12px rgba(0, 0, 0, 0.8));
   overflow-y: auto;
   backface-visibility: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   5.1 Proporção Fixa do Slide (Tecla A: Livre → 4:3 → 16:10 → 16:9)
+   Sem data-aspect, o slide acompanha a tela (comportamento original).
+   Com data-aspect no <html>, o cartão mantém a proporção e cabe na área
+   disponível, até --slide-max-width (1150px). 4:3 atende datashows antigos.
+   -------------------------------------------------------------------------- */
+.slides-deck {
+  container-type: size;
+}
+
+[data-aspect="4:3"]   { --slide-aspect: 1.3333; }
+[data-aspect="16:10"] { --slide-aspect: 1.6; }
+[data-aspect="16:9"]  { --slide-aspect: 1.7778; }
+
+[data-aspect] .slide {
+  width: min(100cqw - 60px, 85cqh * var(--slide-aspect), var(--slide-max-width, 1150px));
+  height: min(85cqh, (100cqw - 60px) / var(--slide-aspect), var(--slide-max-width, 1150px) / var(--slide-aspect));
+  max-width: none;
+  max-height: none;
 }
 
 .slide.active {
