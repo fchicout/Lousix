@@ -22,6 +22,7 @@ html-slide-library/
 │       ├── theme-dracula.css     # Dracula Vampire & Day
 │       ├── theme-academic.css    # Oxford Navy & Ivory Paper
 │       ├── theme-synthwave.css   # 80s Cyberpunk Neon
+│       ├── theme-cissaers.css    # CISSAERS Laranja & Azul (Light como padrão)
 │       └── theme-[seu-tema].css  # SEU NOVO TEMA AQUI 🚀
 └── docs/
     └── THEME_GUIDE.md            # Este manual de referência
@@ -55,6 +56,8 @@ Cada novo tema **deve obrigatoriamente** implementar as variáveis CSS abaixo pa
 | **Mesh Gradients** | `--bg-mesh-1` | Gradiente radial superior esquerdo do fundo |
 | | `--bg-mesh-2` | Gradiente radial inferior direito do fundo |
 | | `--bg-mesh-3` | Gradiente radial central do fundo |
+| | `--bg-mesh-image` | (Opcional) Substitui os três gradientes por uma imagem própria, ex.: `url("data:image/svg+xml,...")` |
+| | `--bg-mesh-filter` / `--bg-mesh-opacity` / `--bg-mesh-transform` | (Opcionais) Filtro, opacidade e transformação do fundo; padrão `none`, `1` e `none` |
 | **Paleta & Destaques**| `--primary-teal` | Cor primária principal da identidade |
 | | `--primary-teal-glow`| Sombra de brilho suave para foco Spotlight |
 | | `--secondary-amber` | Cor secundária (atenção, avisos, passos) |
@@ -208,6 +211,7 @@ Abra o arquivo `styles.css` e adicione o `@import` correspondente:
 @import url('./css/themes/theme-dracula.css');
 @import url('./css/themes/theme-academic.css');
 @import url('./css/themes/theme-synthwave.css');
+@import url('./css/themes/theme-cissaers.css');
 @import url('./css/themes/theme-emerald.css'); /* <- Seu novo tema */
 ```
 

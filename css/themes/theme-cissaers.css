@@ -1,0 +1,158 @@
+/* ==========================================================================
+   THEME: CISSAERS (Laranja & Azul / Café & Marinho)
+   Identidade visual do CISSAERS: cinza claro, laranja #F05500, azul #0F6FBF,
+   marinho #001F46 e café #1F160F, com degradês café → azul e arcos e
+   quartos de círculo no fundo da página. Fontes Geist e Geist Mono.
+   Laranja como texto sobre claro é #C24400 (4,8:1); sobre escuro, #FF6A1A.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Cinza Claro & Laranja) — modo de referência da identidade
+   -------------------------------------------------------------------------- */
+[data-theme="cissaers"],
+[data-theme="cissaers"][data-theme-mode="light"],
+[data-theme="cissaers"] html.light-theme,
+[data-theme="cissaers"] body.light-theme {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #EEEEEE;
+  --bg-surface: #FFFFFF;
+  --bg-card: #F9F9F9;
+  --bg-card-border: #DDDDDD;
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(238, 238, 238, 0.96);
+  --bg-bottombar: rgba(238, 238, 238, 0.96);
+  --bg-code: #F7F3EF;
+  --bg-code-header: #EFE8E1;
+  --bg-table-header: #F4F4F4;
+  --border-subtle: #E4E4E4;
+
+  /* Background Mesh Colors (fallback; o fundo usa a composição abaixo) */
+  --bg-mesh-1: rgba(240, 85, 0, 0.10);
+  --bg-mesh-2: rgba(15, 111, 191, 0.08);
+  --bg-mesh-3: rgba(240, 85, 0, 0.04);
+
+  /* Accents & Brand */
+  --primary-teal: #C24400; /* Laranja CISSAERS para texto */
+  --primary-teal-glow: rgba(240, 85, 0, 0.30);
+  --secondary-amber: #F05500; /* Laranja CISSAERS */
+  --secondary-emerald: #0F6FBF; /* Azul CISSAERS */
+  --accent-purple: #001F46; /* Marinho */
+  --danger-red: #C24400;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #1F160F; /* Café */
+  --text-muted: #3A332D;
+  --text-dim: #6B635C;
+
+  --font-heading: 'Geist', 'Inter', Arial, sans-serif;
+  --font-body: 'Geist', 'Inter', Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'Fira Code', 'Courier New', monospace;
+
+  --badge-bg: transparent;
+  --badge-color: #C24400;
+  --badge-border: transparent;
+
+  /* UI Accoutrements */
+  --laser-color: #F05500;
+  --laser-glow: rgba(240, 85, 0, 0.85);
+  --drawing-color: #F05500;
+  --card-border-radius: 10px;
+  --slide-shadow: 0 24px 48px -16px rgba(31, 22, 15, 0.22);
+  --progress-gradient: linear-gradient(90deg, #F05500, #0F6FBF);
+
+  /* Badges: o laranja da marca não tem contraste como texto sobre claro.
+     Fundo e borda acompanham a cor do texto. */
+  --badge-lec-text: #A33900;
+  --badge-lec-bg: rgba(194, 68, 0, 0.08);
+  --badge-lec-border: rgba(194, 68, 0, 0.30);
+  --badge-demo-text: #A33900;
+  --badge-demo-bg: rgba(240, 85, 0, 0.08);
+  --badge-demo-border: rgba(240, 85, 0, 0.30);
+  --badge-practice-text: #0B5A9C;
+  --badge-practice-bg: rgba(15, 111, 191, 0.08);
+  --badge-practice-border: rgba(15, 111, 191, 0.30);
+
+  /* Fundo da página: composição de arcos da identidade, desfocada para virar
+     manchas de cor sem disputar atenção com o slide. O scale evita halo claro
+     nas bordas do desfoque. */
+  --bg-mesh-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='laranja-marinho' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5B00'/%3E%3Cstop offset='0.55' stop-color='%2300509E'/%3E%3Cstop offset='1' stop-color='%23001F46'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3ClinearGradient id='azul-cafe' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230F6FBF'/%3E%3Cstop offset='1' stop-color='%231F160F'/%3E%3C/linearGradient%3E%3ClinearGradient id='marinho-laranja' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23001F46'/%3E%3Cstop offset='0.45' stop-color='%233A1A08'/%3E%3Cstop offset='1' stop-color='%23FF5B00'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul-diag' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M330 0 L0 0 A330 330 0 0 0 330 330 Z' fill='url%28%23laranja-marinho%29'/%3E%3Cpath d='M724 0 A310 310 0 0 0 1344 0 Z' fill='url%28%23cafe-azul%29'/%3E%3Cpath d='M1380 540 A540 540 0 0 1 1920 0 L1920 270 A270 270 0 0 0 1650 540 Z' fill='url%28%23azul-cafe%29'/%3E%3Cpath d='M1920 540 A540 540 0 0 1 1380 1080 L1380 810 A270 270 0 0 0 1650 540 Z' fill='%23F05500'/%3E%3Cpath d='M0 1080 L0 590 A490 490 0 0 1 490 1080 Z' fill='url%28%23marinho-laranja%29'/%3E%3Cpath d='M548 1080 A386 386 0 0 1 934 694 L934 886 A194 194 0 0 0 740 1080 Z' fill='%23F05500'/%3E%3Cpath d='M934 694 A386 386 0 0 1 1320 1080 L1128 1080 A194 194 0 0 0 934 886 Z' fill='url%28%23cafe-azul-diag%29'/%3E%3Cg%3E%3Ccircle cx='458' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='586' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='714' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='842' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='970' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='1098' cy='490' r='38' fill='%23FF5001'/%3E%3C/g%3E%3C/svg%3E");
+  --bg-mesh-filter: blur(56px) saturate(1.25);
+  --bg-mesh-opacity: 0.55;
+  --bg-mesh-transform: scale(1.12);
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Café Profundo & Azul)
+   -------------------------------------------------------------------------- */
+[data-theme="cissaers"][data-theme-mode="dark"] {
+  --bg-dark: #0E0A07;
+  --bg-surface: #241B14;
+  --bg-card: #1A130E;
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-highlight: #241B14;
+  --bg-card-hover: #241B14;
+  --bg-topbar: rgba(14, 10, 7, 0.96);
+  --bg-bottombar: rgba(14, 10, 7, 0.96);
+  --bg-code: #120D09;
+  --bg-code-header: #1F160F;
+  --bg-table-header: #241B14;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --bg-mesh-1: rgba(240, 85, 0, 0.12);
+  --bg-mesh-2: rgba(76, 155, 224, 0.08);
+  --bg-mesh-3: rgba(240, 85, 0, 0.05);
+
+  --primary-teal: #FF6A1A;
+  --primary-teal-glow: rgba(255, 106, 26, 0.40);
+  --secondary-amber: #F05500;
+  --secondary-emerald: #4C9BE0;
+  --accent-purple: #A1968C;
+  --danger-red: #FF6A1A;
+
+  --text-main: #F2EEEA;
+  --text-muted: #CFC6BE;
+  --text-dim: #A1968C;
+
+  --badge-color: #FF6A1A;
+
+  --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #F05500, #4C9BE0);
+  --laser-color: #FF6A1A;
+  --laser-glow: rgba(255, 106, 26, 0.85);
+  --drawing-color: #FF6A1A;
+
+  --bg-mesh-opacity: 0.5;
+  --badge-lec-text: var(--primary-teal);
+  --badge-lec-bg: rgba(255, 106, 26, 0.12);
+  --badge-lec-border: rgba(255, 106, 26, 0.35);
+  --badge-demo-text: #FF8A4D;
+  --badge-demo-bg: rgba(240, 85, 0, 0.12);
+  --badge-demo-border: rgba(240, 85, 0, 0.35);
+  --badge-practice-text: var(--secondary-emerald);
+  --badge-practice-bg: rgba(76, 155, 224, 0.12);
+  --badge-practice-border: rgba(76, 155, 224, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for CISSAERS Theme
+   -------------------------------------------------------------------------- */
+[data-theme="cissaers"] .token.comment { color: #A1968C !important; font-style: italic; }
+[data-theme="cissaers"] .token.punctuation { color: #F2EEEA !important; }
+[data-theme="cissaers"] .token.property, [data-theme="cissaers"] .token.boolean, [data-theme="cissaers"] .token.number { color: #FF8C52 !important; }
+[data-theme="cissaers"] .token.string, [data-theme="cissaers"] .token.char { color: #8EC1EE !important; }
+[data-theme="cissaers"] .token.operator, [data-theme="cissaers"] .token.keyword { color: #FF6A1A !important; font-weight: 700; }
+[data-theme="cissaers"] .token.function, [data-theme="cissaers"] .token.class-name { color: #4C9BE0 !important; font-weight: 600; }
+[data-theme="cissaers"] .token.variable, [data-theme="cissaers"] .token.regex { color: #CFC6BE !important; }
+
+[data-theme="cissaers"][data-theme-mode="light"] .token.comment { color: #6B635C !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.punctuation { color: #3A332D !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #C24400 !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.string, [data-theme="cissaers"][data-theme-mode="light"] .token.char { color: #0B5C9E !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.function, [data-theme="cissaers"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.variable, [data-theme="cissaers"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }
