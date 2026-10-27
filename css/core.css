@@ -902,7 +902,7 @@ aside.notes {
 .notes-indicator-hint.visible { display: inline-flex; }
 
 /* Laser Pointer Layer */
-.laser-dot {
+.laser-pointer {
   position: fixed;
   width: 12px;
   height: 12px;
@@ -915,10 +915,10 @@ aside.notes {
   display: none;
 }
 
-.laser-dot.active { display: block; }
+body.laser-active .laser-pointer { display: block; }
 
 /* Drawing Canvas Layer */
-#drawing-canvas {
+.annotation-canvas {
   position: fixed;
   top: 0;
   left: 0;
@@ -928,7 +928,7 @@ aside.notes {
   pointer-events: none;
 }
 
-#drawing-canvas.active {
+body.drawing-mode .annotation-canvas {
   pointer-events: auto;
   cursor: crosshair;
 }
@@ -1649,8 +1649,8 @@ body.print-mode .presentation-container {
 body.print-mode .top-bar,
 body.print-mode .bottom-bar,
 body.print-mode .progress-container,
-body.print-mode .laser-dot,
-body.print-mode #drawing-canvas,
+body.print-mode .laser-pointer,
+body.print-mode .annotation-canvas,
 body.print-mode .notes-panel,
 body.print-mode .notes-indicator-hint,
 body.print-mode .theme-toast-notify,
@@ -1859,7 +1859,7 @@ body.print-mode svg *,
   }
   
   .bg-mesh, .progress-container, .top-bar, .bottom-bar,
-  .laser-dot, #drawing-canvas, .notes-panel, .shortcuts-modal-overlay,
+  .laser-pointer, .annotation-canvas, .notes-panel, .shortcuts-modal-overlay,
   .theme-toast-notify, .print-controls-overlay, .btn-code-zoom {
     display: none !important;
   }
