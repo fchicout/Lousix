@@ -2151,6 +2151,158 @@ body.print-mode svg *,
 
 
 /* ==========================================================================
+   THEME: CESARIUS (Laranja CESAR #FF6000 / Creme #FFF6EF)
+   Cores da CESAR School, com o modo claro como padrão. Como texto, o laranja
+   da marca não tem contraste sobre o creme; títulos e textos usam laranja
+   escurecido, e o laranja puro fica na barra de progresso, no fundo e nas
+   badges.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Default)
+   -------------------------------------------------------------------------- */
+[data-theme="cesarius"],
+[data-theme="cesarius"][data-theme-mode="light"],
+[data-theme="cesarius"] html.light-theme,
+[data-theme="cesarius"] body.light-theme {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #FFF6EF; /* Creme CESAR */
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-border: rgba(255, 96, 0, 0.18);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(255, 255, 255, 0.95);
+  --bg-bottombar: rgba(255, 255, 255, 0.95);
+  --bg-code: #FFFAF5;
+  --bg-code-header: #F6EBDF;
+  --bg-table-header: rgba(255, 96, 0, 0.08);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(255, 96, 0, 0.14);
+  --bg-mesh-2: rgba(251, 250, 230, 0.80); /* Creme claro CESAR #FBFAE6 */
+  --bg-mesh-3: rgba(255, 96, 0, 0.06);
+
+  /* Accents & Brand */
+  --primary-teal: #A83C00; /* Laranja CESAR escurecido para títulos */
+  --primary-teal-glow: rgba(255, 96, 0, 0.25);
+  --secondary-amber: #B84200; /* Laranja CESAR escurecido para texto */
+  --secondary-emerald: #1F5E7A;
+  --accent-purple: #6B4FA0;
+  --danger-red: #B3261E;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #2A2420;
+  --text-muted: #5C524A;
+  --text-dim: #8A8077;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #B3261E;
+  --laser-glow: rgba(179, 38, 30, 0.7);
+  --drawing-color: #FF6000;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 20px 40px -10px rgba(42, 36, 32, 0.16);
+  --progress-gradient: linear-gradient(90deg, #FF6000, #FF9A57); /* Laranja CESAR puro */
+
+  /* Badges (variáveis do core; sem efeito enquanto o core não as lê) */
+  --badge-lec-text: #A83C00;
+  --badge-lec-bg: rgba(255, 96, 0, 0.10);
+  --badge-lec-border: rgba(255, 96, 0, 0.35);
+  --badge-demo-text: #5C524A;
+  --badge-demo-bg: rgba(42, 36, 32, 0.06);
+  --badge-demo-border: rgba(42, 36, 32, 0.22);
+  --badge-practice-text: #1F5E7A;
+  --badge-practice-bg: rgba(31, 94, 122, 0.08);
+  --badge-practice-border: rgba(31, 94, 122, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Toggled via 'T' / data-theme-mode="dark")
+   -------------------------------------------------------------------------- */
+[data-theme="cesarius"][data-theme-mode="dark"] {
+  --bg-dark: #15110E;
+  --bg-surface: #221B16;
+  --bg-card: rgba(34, 27, 22, 0.82);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-highlight: rgba(21, 17, 14, 0.95);
+  --bg-card-hover: rgba(34, 27, 22, 0.95);
+  --bg-topbar: rgba(21, 17, 14, 0.92);
+  --bg-bottombar: rgba(21, 17, 14, 0.92);
+  --bg-code: #15110E;
+  --bg-code-header: rgba(255, 255, 255, 0.04);
+  --bg-table-header: rgba(255, 96, 0, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --bg-mesh-1: rgba(255, 96, 0, 0.16);
+  --bg-mesh-2: rgba(255, 154, 87, 0.06);
+  --bg-mesh-3: rgba(255, 96, 0, 0.05);
+
+  --primary-teal: #FF9A57;
+  --primary-teal-glow: rgba(255, 96, 0, 0.40);
+  --secondary-amber: #FF7A26;
+  --secondary-emerald: #6FB7D6;
+  --accent-purple: #B39DFA;
+  --danger-red: #F28B82;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #F5EEE6;
+  --text-muted: #B8ADA2;
+  --text-dim: #8A8077;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --laser-color: #F28B82;
+  --laser-glow: rgba(242, 139, 130, 0.8);
+  --drawing-color: #FF6000;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #FF6000, #FF9A57);
+
+  --badge-lec-text: #FF7A26;
+  --badge-lec-bg: rgba(255, 96, 0, 0.12);
+  --badge-lec-border: rgba(255, 96, 0, 0.35);
+  --badge-demo-text: #B8ADA2;
+  --badge-demo-bg: rgba(255, 255, 255, 0.06);
+  --badge-demo-border: rgba(255, 255, 255, 0.18);
+  --badge-practice-text: #6FB7D6;
+  --badge-practice-bg: rgba(111, 183, 214, 0.12);
+  --badge-practice-border: rgba(111, 183, 214, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for CESARIUS Theme
+   -------------------------------------------------------------------------- */
+[data-theme="cesarius"] .token.comment { color: #8A8077 !important; font-style: italic; }
+[data-theme="cesarius"] .token.punctuation { color: #B8ADA2 !important; }
+[data-theme="cesarius"] .token.property, [data-theme="cesarius"] .token.boolean, [data-theme="cesarius"] .token.number { color: #F28B82 !important; }
+[data-theme="cesarius"] .token.string, [data-theme="cesarius"] .token.char { color: #5CC59A !important; }
+[data-theme="cesarius"] .token.operator, [data-theme="cesarius"] .token.keyword { color: #FF7A26 !important; font-weight: 700; }
+[data-theme="cesarius"] .token.function, [data-theme="cesarius"] .token.class-name { color: #6FB7D6 !important; font-weight: 600; }
+[data-theme="cesarius"] .token.variable, [data-theme="cesarius"] .token.regex { color: #B39DFA !important; }
+
+[data-theme="cesarius"][data-theme-mode="light"] .token.comment { color: #7A7067 !important; font-style: italic; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.punctuation { color: #5C524A !important; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.property, [data-theme="cesarius"][data-theme-mode="light"] .token.boolean, [data-theme="cesarius"][data-theme-mode="light"] .token.number { color: #B3261E !important; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.string, [data-theme="cesarius"][data-theme-mode="light"] .token.char { color: #2E7D5B !important; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.operator, [data-theme="cesarius"][data-theme-mode="light"] .token.keyword { color: #B84200 !important; font-weight: 700; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.function, [data-theme="cesarius"][data-theme-mode="light"] .token.class-name { color: #1F5E7A !important; font-weight: 600; }
+[data-theme="cesarius"][data-theme-mode="light"] .token.variable, [data-theme="cesarius"][data-theme-mode="light"] .token.regex { color: #6B4FA0 !important; }
+
+/* ==========================================================================
    THEME: CISSAERS (Laranja & Azul / Café & Marinho)
    Identidade visual do CISSAERS: cinza claro, laranja #F05500, azul #0F6FBF,
    marinho #001F46 e café #1F160F, com degradês café → azul e arcos e
