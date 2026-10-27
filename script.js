@@ -1329,6 +1329,8 @@ document.addEventListener('DOMContentLoaded', () => {
           blackScreenOverlay.classList.remove('active');
         } else if (document.body.classList.contains('print-mode')) {
           togglePrintMode();
+        } else if (document.body.classList.contains('laser-active') || document.body.classList.contains('drawing-mode')) {
+          document.body.classList.remove('laser-active', 'drawing-mode');
         } else if (currentSubStep > 0) {
           const activeSlide = slides[currentSlideIndex];
           resetSlideZoom(activeSlide);
