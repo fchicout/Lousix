@@ -286,7 +286,10 @@ html, body {
 .slide.zoom-mode .code-container,
 .slide.zoom-mode .matrix-table,
 .slide.zoom-mode .uml-box,
-.slide.zoom-mode .uml-relation {
+.slide.zoom-mode .uml-relation,
+.slide.zoom-mode .figure-container,
+.slide.zoom-mode figure,
+.slide.zoom-mode [data-zoomable] {
   opacity: 0.15;
   filter: blur(6px) grayscale(60%);
   transform: scale(0.92);
@@ -306,7 +309,10 @@ html, body {
 .slide.zoom-mode .code-container.focused-target,
 .slide.zoom-mode .matrix-table.focused-target,
 .slide.zoom-mode .uml-box.focused-target,
-.slide.zoom-mode .flow-step.focused-target {
+.slide.zoom-mode .flow-step.focused-target,
+.slide.zoom-mode .figure-container.focused-target,
+.slide.zoom-mode figure.focused-target,
+.slide.zoom-mode [data-zoomable].focused-target {
   opacity: 1 !important;
   filter: none !important;
   -webkit-filter: none !important;
@@ -321,11 +327,31 @@ html, body {
               background 0.4s ease;
 }
 
+.slide.zoom-mode .figure-container.focused-target,
+.slide.zoom-mode figure.focused-target {
+  background: #FFFFFF !important;
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid var(--primary-teal, #0EA5E9) !important;
+}
+
+[data-theme-mode="dark"] .slide.zoom-mode .figure-container.focused-target,
+body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target {
+  background: #FFFFFF !important;
+}
+
 .slide .focused-target,
 .slide .focused-target *,
 .slide.zoom-mode .focused-target * {
   opacity: 1 !important;
   filter: none !important;
+  -webkit-filter: none !important;
+  -webkit-font-smoothing: antialiased !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  visibility: visible !important;
+}
   -webkit-filter: none !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
@@ -1227,7 +1253,7 @@ body.light-theme .code-fullscreen-pre {
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background: rgba(4, 7, 14, 0.92);
+  background: rgba(4, 7, 14, 0.94);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   z-index: 10000;
@@ -1235,7 +1261,7 @@ body.light-theme .code-fullscreen-pre {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 2rem;
+  padding: 0.75rem 1rem 0.5rem 1rem;
   box-sizing: border-box;
   opacity: 0;
   transition: opacity var(--transition-fast, 0.25s ease);
@@ -1248,9 +1274,9 @@ body.light-theme .code-fullscreen-pre {
 
 .lightbox-content {
   position: relative;
-  max-width: 94vw;
-  max-height: 85vh;
-  width: auto;
+  max-width: 98vw;
+  max-height: 92vh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1258,38 +1284,152 @@ body.light-theme .code-fullscreen-pre {
   animation: codeModalPop 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
-.lightbox-content img {
-  max-width: 90vw;
-  max-height: 82vh;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+.lightbox-content img,
+.lightbox-content .lightbox-img-fullscreen {
+  width: 95vw !important;
+  max-width: 96vw !important;
+  height: 86vh !important;
+  max-height: 88vh !important;
+  object-fit: contain !important;
   border-radius: 12px;
-  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.8), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
+  background: #FFFFFF;
+  padding: 8px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
   border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.15));
+  display: block;
 }
 
 .lightbox-content svg {
-  width: min(88vw, 1200px) !important;
-  max-height: 78vh !important;
-  height: auto !important;
+  width: 95vw !important;
+  max-width: 96vw !important;
+  height: 86vh !important;
+  max-height: 88vh !important;
   display: block !important;
   overflow: visible !important;
-  filter: drop-shadow(0 20px 40px rgba(0,0,0,0.8));
+  border-radius: 12px;
+  background: #FFFFFF !important;
+  padding: 8px;
+  box-shadow: 0 25px 65px rgba(0, 0, 0, 0.85), 0 0 30px var(--primary-teal-glow, rgba(14, 165, 233, 0.25));
 }
 
 .lightbox-caption {
-  margin-top: 1rem;
-  font-size: 0.95rem;
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
   color: var(--text-main, #F8FAFC);
   font-family: var(--font-heading, 'Outfit', sans-serif);
   font-weight: 600;
   text-align: center;
-  max-width: 800px;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 6px 16px;
+  max-width: 900px;
+  background: rgba(0, 0, 0, 0.65);
+  padding: 4px 16px;
   border-radius: 9999px;
   border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+}
+
+/* --------------------------------------------------------------------------
+   15.1 Circular Magnifier Loupe Lens (Fullscreen Zoom Mode)
+   -------------------------------------------------------------------------- */
+.magnifier-lens {
+  position: fixed;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  pointer-events: none;
+  overflow: hidden;
+  border: 3.5px solid var(--primary-teal, #0EA5E9);
+  box-shadow: 0 0 45px rgba(14, 165, 233, 0.5), 0 25px 60px rgba(0, 0, 0, 0.8);
+  z-index: 10005;
+  transform: translate(-50%, -50%);
+  display: none;
+  background: #FFFFFF;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+.magnifier-lens.active {
+  display: block;
+  opacity: 1;
+}
+
+.magnifier-lens::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--primary-teal, #0EA5E9);
+  opacity: 0.45;
+  box-shadow: 0 0 10px var(--primary-teal, #0EA5E9);
+  pointer-events: none;
+}
+  border-radius: 50%;
+  background: var(--primary-teal, #0EA5E9);
+  opacity: 0.45;
+  box-shadow: 0 0 8px var(--primary-teal, #0EA5E9);
+  pointer-events: none;
+}
+
+.magnifier-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  will-change: transform;
+  pointer-events: none;
+  background: #FFFFFF;
+}
+
+.magnifier-preview img,
+.magnifier-preview svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  background: #FFFFFF !important;
+  border: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.magnifier-badge {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 13, 22, 0.88);
+  color: var(--primary-teal, #38BDF8);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 12px;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  letter-spacing: 0.05em;
+  z-index: 2;
+}
+
+/* Light Theme overrides for Magnifier */
+[data-theme-mode="light"] .magnifier-lens,
+html.light-theme .magnifier-lens,
+body.light-theme .magnifier-lens {
+  box-shadow: 0 0 30px rgba(2, 132, 199, 0.35), 0 15px 40px rgba(0, 0, 0, 0.25);
+  border-color: var(--primary-teal, #0284C7);
+}
+
+[data-theme-mode="light"] .magnifier-badge,
+html.light-theme .magnifier-badge,
+body.light-theme .magnifier-badge {
+  background: rgba(255, 255, 255, 0.9);
+  color: #0284C7;
+  border-color: rgba(2, 132, 199, 0.3);
 }
 
 .lightbox-close {
@@ -1386,57 +1526,71 @@ svg .svg-node-mid { fill: #0B1120; stroke: var(--secondary-amber, #F59E0B); stro
 svg .svg-node-win { fill: #0B1120; stroke: var(--secondary-emerald, #10B981); stroke-width: 2.5; }
 svg .svg-node-danger { fill: #0B1120; stroke: var(--danger-red, #EF4444); stroke-width: 2; }
 
-/* In light mode (either data-theme-mode="light" or body.light-theme) */
+/* In light mode (either data-theme-mode="light", body.light-theme, or print-mode light) */
 [data-theme-mode="light"] svg .svg-node-root,
 html.light-theme svg .svg-node-root,
-body.light-theme svg .svg-node-root { fill: #F0F9FF !important; stroke: var(--primary-teal, #0284C7) !important; }
+body.light-theme svg .svg-node-root,
+body.light-theme.print-mode svg .svg-node-root,
+[data-theme-mode="light"] body.print-mode svg .svg-node-root { fill: #F0F9FF !important; stroke: var(--primary-teal, #0284C7) !important; }
 
 [data-theme-mode="light"] svg .svg-node-mid,
 html.light-theme svg .svg-node-mid,
-body.light-theme svg .svg-node-mid { fill: #FFFBEB !important; stroke: var(--secondary-amber, #D97706) !important; }
+body.light-theme svg .svg-node-mid,
+body.light-theme.print-mode svg .svg-node-mid,
+[data-theme-mode="light"] body.print-mode svg .svg-node-mid { fill: #FFFBEB !important; stroke: var(--secondary-amber, #D97706) !important; }
 
 [data-theme-mode="light"] svg .svg-node-win,
 html.light-theme svg .svg-node-win,
-body.light-theme svg .svg-node-win { fill: #ECFDF5 !important; stroke: var(--secondary-emerald, #059669) !important; }
+body.light-theme svg .svg-node-win,
+body.light-theme.print-mode svg .svg-node-win,
+[data-theme-mode="light"] body.print-mode svg .svg-node-win { fill: #ECFDF5 !important; stroke: var(--secondary-emerald, #059669) !important; }
 
 [data-theme-mode="light"] svg .svg-node-danger,
 html.light-theme svg .svg-node-danger,
-body.light-theme svg .svg-node-danger { fill: #FFF1F2 !important; stroke: var(--danger-red, #DC2626) !important; }
+body.light-theme svg .svg-node-danger,
+body.light-theme.print-mode svg .svg-node-danger,
+[data-theme-mode="light"] body.print-mode svg .svg-node-danger { fill: #FFF1F2 !important; stroke: var(--danger-red, #DC2626) !important; }
 
 /* SVG Texts and Labels Adaptation for High Contrast */
 [data-theme-mode="light"] svg text[fill="#38BDF8"],
 html.light-theme svg text[fill="#38BDF8"],
 body.light-theme svg text[fill="#38BDF8"],
+body.light-theme.print-mode svg text[fill="#38BDF8"],
 [data-theme-mode="light"] svg text.svg-text-primary,
 body.light-theme svg text.svg-text-primary { fill: #0284C7 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#94A3B8"],
 html.light-theme svg text[fill="#94A3B8"],
 body.light-theme svg text[fill="#94A3B8"],
+body.light-theme.print-mode svg text[fill="#94A3B8"],
 [data-theme-mode="light"] svg text.svg-text-muted,
 body.light-theme svg text.svg-text-muted { fill: #475569 !important; font-weight: 600 !important; }
 
 [data-theme-mode="light"] svg text[fill="#FBBF24"],
 html.light-theme svg text[fill="#FBBF24"],
 body.light-theme svg text[fill="#FBBF24"],
+body.light-theme.print-mode svg text[fill="#FBBF24"],
 [data-theme-mode="light"] svg text.svg-text-amber,
 body.light-theme svg text.svg-text-amber { fill: #B45309 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#34D399"],
 html.light-theme svg text[fill="#34D399"],
 body.light-theme svg text[fill="#34D399"],
+body.light-theme.print-mode svg text[fill="#34D399"],
 [data-theme-mode="light"] svg text.svg-text-emerald,
 body.light-theme svg text.svg-text-emerald { fill: #047857 !important; font-weight: 700 !important; }
 
 [data-theme-mode="light"] svg text[fill="#6EE7B7"],
 html.light-theme svg text[fill="#6EE7B7"],
 body.light-theme svg text[fill="#6EE7B7"],
+body.light-theme.print-mode svg text[fill="#6EE7B7"],
 [data-theme-mode="light"] svg text.svg-text-win-sub,
 body.light-theme svg text.svg-text-win-sub { fill: #065F46 !important; font-weight: 600 !important; }
 
 [data-theme-mode="light"] svg text[fill="#FB7185"],
 html.light-theme svg text[fill="#FB7185"],
 body.light-theme svg text[fill="#FB7185"],
+body.light-theme.print-mode svg text[fill="#FB7185"],
 [data-theme-mode="light"] svg text.svg-text-rose,
 body.light-theme svg text.svg-text-rose { fill: #BE123C !important; font-weight: 700 !important; }
 
@@ -1647,8 +1801,7 @@ body.print-mode .uml-relation {
 /* Ensure Figures and SVGs Are Fully Visible in Print Preview */
 body.print-mode .figure-container,
 body.print-mode figure,
-body.print-mode img,
-body.print-mode svg {
+body.print-mode img {
   opacity: 1 !important;
   visibility: visible !important;
   filter: none !important;
@@ -1657,17 +1810,11 @@ body.print-mode svg {
   max-width: 100% !important;
 }
 
-body.print-mode *,
 body.print-mode .card,
 body.print-mode .teams-code-box,
 body.print-mode .code-container,
 body.print-mode .matrix-table,
 body.print-mode .slide-header,
-body.print-mode .uml-container,
-body.print-mode .uml-box,
-body.print-mode .uml-relation,
-body.print-mode .figure-container,
-body.print-mode figure,
 body.print-mode .focused-target {
   opacity: 1 !important;
   filter: none !important;
@@ -1675,6 +1822,17 @@ body.print-mode .focused-target {
   transform: none !important;
   transition: none !important;
   animation: none !important;
+}
+
+/* Crucial: Preserve SVG native transforms and positioning during print preview */
+body.print-mode svg,
+body.print-mode svg *,
+@media print svg,
+@media print svg * {
+  transform: revert !important;
+  -webkit-transform: revert !important;
+  opacity: 1 !important;
+  visibility: visible !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -1775,12 +1933,30 @@ body.print-mode .focused-target {
     flex-direction: column !important;
   }
 
-  .figure-container, figure, img, svg {
+  .figure-container, figure, img {
     opacity: 1 !important;
     visibility: visible !important;
     filter: none !important;
     transform: none !important;
     max-width: 100% !important;
   }
-}
 
+  svg {
+    opacity: 1 !important;
+    visibility: visible !important;
+    max-width: 100% !important;
+  }
+
+  svg .svg-node-root { fill: #F0F9FF !important; stroke: #0284C7 !important; }
+  svg .svg-node-mid { fill: #FFFBEB !important; stroke: #D97706 !important; }
+  svg .svg-node-win { fill: #ECFDF5 !important; stroke: #059669 !important; }
+  svg .svg-node-danger { fill: #FFF1F2 !important; stroke: #DC2626 !important; }
+  svg text.svg-text-primary { fill: #0F172A !important; font-weight: 700 !important; }
+  svg text[fill="#F8FAFC"] { fill: #0F172A !important; }
+  svg text[fill="#94A3B8"] { fill: #475569 !important; }
+  svg text[fill="#38BDF8"] { fill: #0284C7 !important; }
+  svg text[fill="#FBBF24"] { fill: #B45309 !important; }
+  svg text[fill="#34D399"] { fill: #047857 !important; }
+  svg text[fill="#F87171"] { fill: #B91C1C !important; }
+  svg text[fill="#A78BFA"] { fill: #6D28D9 !important; }
+}
