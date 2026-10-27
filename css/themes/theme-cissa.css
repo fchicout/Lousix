@@ -65,6 +65,18 @@
   --slide-shadow: 0 24px 48px -16px rgba(31, 22, 15, 0.22);
   --progress-gradient: linear-gradient(90deg, #F05500, #0F6FBF);
 
+  /* Badges: o laranja da marca não tem contraste como texto sobre claro.
+     Fundo e borda acompanham a cor do texto. */
+  --badge-lec-text: #A33900;
+  --badge-lec-bg: rgba(194, 68, 0, 0.08);
+  --badge-lec-border: rgba(194, 68, 0, 0.30);
+  --badge-demo-text: #A33900;
+  --badge-demo-bg: rgba(240, 85, 0, 0.08);
+  --badge-demo-border: rgba(240, 85, 0, 0.30);
+  --badge-practice-text: #0B5A9C;
+  --badge-practice-bg: rgba(15, 111, 191, 0.08);
+  --badge-practice-border: rgba(15, 111, 191, 0.30);
+
   /* Fundo da página: composição de arcos da identidade, desfocada para virar
      manchas de cor sem disputar atenção com o slide. O scale evita halo claro
      nas bordas do desfoque. */
@@ -112,6 +124,15 @@
   --progress-gradient: linear-gradient(90deg, #F05500, #4C9BE0);
 
   --bg-mesh-opacity: 0.5;
+  --badge-lec-text: var(--primary-teal);
+  --badge-lec-bg: rgba(255, 106, 26, 0.12);
+  --badge-lec-border: rgba(255, 106, 26, 0.35);
+  --badge-demo-text: #FF8A4D;
+  --badge-demo-bg: rgba(240, 85, 0, 0.12);
+  --badge-demo-border: rgba(240, 85, 0, 0.35);
+  --badge-practice-text: var(--secondary-emerald);
+  --badge-practice-bg: rgba(76, 155, 224, 0.12);
+  --badge-practice-border: rgba(76, 155, 224, 0.35);
 }
 
 /* --------------------------------------------------------------------------
