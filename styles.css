@@ -2561,6 +2561,157 @@ body.print-mode svg *,
 
 
 /* ==========================================================================
+   THEME: ESUDUS (Verde ESUDA #78B174 / Laranja #D98C3F / Verde-Escuro #32663F)
+   Cores da Faculdade ESUDA, com o modo claro como padrão. Como texto, o
+   verde e o laranja do logo não têm contraste sobre claro; títulos usam o
+   verde-escuro do logo e o laranja de texto é escurecido.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   LIGHT MODE (Default)
+   -------------------------------------------------------------------------- */
+[data-theme="esudus"],
+[data-theme="esudus"][data-theme-mode="light"],
+[data-theme="esudus"] html.light-theme,
+[data-theme="esudus"] body.light-theme {
+  /* Surfaces & Backgrounds */
+  --bg-dark: #F2F6F1;
+  --bg-surface: #FFFFFF;
+  --bg-card: rgba(255, 255, 255, 0.94);
+  --bg-card-border: rgba(50, 102, 63, 0.16);
+  --bg-card-highlight: #FFFFFF;
+  --bg-card-hover: #FFFFFF;
+  --bg-topbar: rgba(255, 255, 255, 0.95);
+  --bg-bottombar: rgba(255, 255, 255, 0.95);
+  --bg-code: #F5F8F4;
+  --bg-code-header: #E4ECE3;
+  --bg-table-header: rgba(120, 177, 116, 0.14);
+  --border-subtle: rgba(0, 0, 0, 0.08);
+
+  /* Background Mesh Colors */
+  --bg-mesh-1: rgba(120, 177, 116, 0.16);
+  --bg-mesh-2: rgba(217, 140, 63, 0.12);
+  --bg-mesh-3: rgba(50, 102, 63, 0.06);
+
+  /* Accents & Brand */
+  --primary-teal: #32663F; /* Verde-escuro ESUDA */
+  --primary-teal-glow: rgba(50, 102, 63, 0.22);
+  --secondary-amber: #9A5A1C; /* Laranja ESUDA escurecido para texto */
+  --secondary-emerald: #2B5F8C;
+  --accent-purple: #6B4FA0;
+  --danger-red: #B23A3A;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  /* Typography & Text */
+  --text-main: #16291B;
+  --text-muted: #4A5A4E;
+  --text-dim: #7E8C80;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  /* UI Accoutrements */
+  --laser-color: #B23A3A;
+  --laser-glow: rgba(178, 58, 58, 0.7);
+  --drawing-color: #32663F;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 20px 40px -10px rgba(22, 41, 27, 0.16);
+  --progress-gradient: linear-gradient(90deg, #32663F, #78B174, #D98C3F);
+
+  /* Badges (variáveis do core; sem efeito enquanto o core não as lê) */
+  --badge-lec-text: #32663F;
+  --badge-lec-bg: rgba(120, 177, 116, 0.14);
+  --badge-lec-border: rgba(50, 102, 63, 0.30);
+  --badge-demo-text: #8C5218;
+  --badge-demo-bg: rgba(217, 140, 63, 0.12);
+  --badge-demo-border: rgba(217, 140, 63, 0.40);
+  --badge-practice-text: #2B5F8C;
+  --badge-practice-bg: rgba(43, 95, 140, 0.08);
+  --badge-practice-border: rgba(43, 95, 140, 0.28);
+}
+
+/* --------------------------------------------------------------------------
+   DARK MODE (Toggled via 'T' / data-theme-mode="dark")
+   -------------------------------------------------------------------------- */
+[data-theme="esudus"][data-theme-mode="dark"] {
+  --bg-dark: #0C1A10;
+  --bg-surface: #132A1A;
+  --bg-card: rgba(19, 42, 26, 0.80);
+  --bg-card-border: rgba(255, 255, 255, 0.12);
+  --bg-card-highlight: rgba(12, 26, 16, 0.95);
+  --bg-card-hover: rgba(19, 42, 26, 0.95);
+  --bg-topbar: rgba(12, 26, 16, 0.92);
+  --bg-bottombar: rgba(12, 26, 16, 0.92);
+  --bg-code: #0C1A10;
+  --bg-code-header: rgba(255, 255, 255, 0.04);
+  --bg-table-header: rgba(120, 177, 116, 0.14);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  --bg-mesh-1: rgba(120, 177, 116, 0.16);
+  --bg-mesh-2: rgba(217, 140, 63, 0.08);
+  --bg-mesh-3: rgba(50, 102, 63, 0.25);
+
+  --primary-teal: #8FC48B;
+  --primary-teal-glow: rgba(143, 196, 139, 0.40);
+  --secondary-amber: #E8A25E;
+  --secondary-emerald: #7FB3E0;
+  --accent-purple: #B39DFA;
+  --danger-red: #F08A8A;
+
+  --primary: var(--primary-teal);
+  --primary-glow: var(--primary-teal-glow);
+  --accent: var(--secondary-amber);
+
+  --text-main: #EEF4EE;
+  --text-muted: #A9BDAC;
+  --text-dim: #6F8574;
+
+  --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
+  --font-body: 'Inter', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+
+  --laser-color: #F08A8A;
+  --laser-glow: rgba(240, 138, 138, 0.8);
+  --drawing-color: #E8A25E;
+  --card-border-radius: 20px;
+  --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
+  --progress-gradient: linear-gradient(90deg, #78B174, #D98C3F);
+
+  --badge-lec-text: #8FC48B;
+  --badge-lec-bg: rgba(143, 196, 139, 0.12);
+  --badge-lec-border: rgba(143, 196, 139, 0.35);
+  --badge-demo-text: #E8A25E;
+  --badge-demo-bg: rgba(217, 140, 63, 0.12);
+  --badge-demo-border: rgba(217, 140, 63, 0.35);
+  --badge-practice-text: #7FB3E0;
+  --badge-practice-bg: rgba(127, 179, 224, 0.12);
+  --badge-practice-border: rgba(127, 179, 224, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   Syntax Highlighting Tokens for ESUDUS Theme
+   -------------------------------------------------------------------------- */
+[data-theme="esudus"] .token.comment { color: #6F8574 !important; font-style: italic; }
+[data-theme="esudus"] .token.punctuation { color: #A9BDAC !important; }
+[data-theme="esudus"] .token.property, [data-theme="esudus"] .token.boolean, [data-theme="esudus"] .token.number { color: #F08A8A !important; }
+[data-theme="esudus"] .token.string, [data-theme="esudus"] .token.char { color: #8FC48B !important; }
+[data-theme="esudus"] .token.operator, [data-theme="esudus"] .token.keyword { color: #E8A25E !important; font-weight: 700; }
+[data-theme="esudus"] .token.function, [data-theme="esudus"] .token.class-name { color: #7FB3E0 !important; font-weight: 600; }
+[data-theme="esudus"] .token.variable, [data-theme="esudus"] .token.regex { color: #B39DFA !important; }
+
+[data-theme="esudus"][data-theme-mode="light"] .token.comment { color: #66766A !important; font-style: italic; }
+[data-theme="esudus"][data-theme-mode="light"] .token.punctuation { color: #4A5A4E !important; }
+[data-theme="esudus"][data-theme-mode="light"] .token.property, [data-theme="esudus"][data-theme-mode="light"] .token.boolean, [data-theme="esudus"][data-theme-mode="light"] .token.number { color: #B23A3A !important; }
+[data-theme="esudus"][data-theme-mode="light"] .token.string, [data-theme="esudus"][data-theme-mode="light"] .token.char { color: #32663F !important; }
+[data-theme="esudus"][data-theme-mode="light"] .token.operator, [data-theme="esudus"][data-theme-mode="light"] .token.keyword { color: #9A5A1C !important; font-weight: 700; }
+[data-theme="esudus"][data-theme-mode="light"] .token.function, [data-theme="esudus"][data-theme-mode="light"] .token.class-name { color: #2B5F8C !important; font-weight: 600; }
+[data-theme="esudus"][data-theme-mode="light"] .token.variable, [data-theme="esudus"][data-theme-mode="light"] .token.regex { color: #6B4FA0 !important; }
+
+/* ==========================================================================
    THEME: NORD (Arctic Polar Night & Frost Aurora)
    Clean, cool Scandinavian aesthetic for elegant technical presentations.
    ========================================================================== */

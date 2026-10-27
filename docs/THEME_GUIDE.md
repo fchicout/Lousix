@@ -24,6 +24,7 @@ html-slide-library/
 │       ├── theme-academic.css    # Oxford Navy & Ivory Paper
 │       ├── theme-synthwave.css   # 80s Cyberpunk Neon
 │       ├── theme-cissaers.css    # CISSAERS Laranja & Azul (Light como padrão)
+│       ├── theme-esudus.css      # ESUDUS Verde & Laranja (Light como padrão)
 │       └── theme-[seu-tema].css  # SEU NOVO TEMA AQUI 🚀
 └── docs/
     └── THEME_GUIDE.md            # Este manual de referência

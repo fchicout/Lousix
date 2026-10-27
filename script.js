@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>T</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Trocar Tema Visual (Senac, Cyber Navy, Nord, Dracula, Academic, Synthwave, CISSAERS)</td>
+            <td class="shortcut-desc">Trocar Tema Visual (Senac, Cyber Navy, Nord, Dracula, Academic, Synthwave, CISSAERS, ESUDUS)</td>
             <td class="shortcut-keys"><kbd>Shift + T</kbd></td>
           </tr>
           <tr>
@@ -133,7 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // Multi-Theme & Dark/Light Mode Engine (Keyboard shortcuts: T and Shift+T)
   // --------------------------------------------------------------------------
-  const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers'];
+  const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers', 'esudus'];
   const THEME_LABELS = {
     senac: 'SENAC',
     cyber: 'Cyber Navy',
@@ -141,7 +141,8 @@ document.addEventListener('DOMContentLoaded', () => {
     dracula: 'Dracula Vampire',
     academic: 'Academic Oxford',
     synthwave: 'Synthwave 80s Neon',
-    cissaers: 'CISSAERS'
+    cissaers: 'CISSAERS',
+    esudus: 'ESUDUS'
   };
 
   let currentThemeName = 'senac';
