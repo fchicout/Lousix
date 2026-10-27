@@ -131,7 +131,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers'];
   const THEME_LABELS = {
-    senac: 'SENAC Azul & Laranja',
+    senac: 'SENAC',
     cyber: 'Cyber Navy',
     nord: 'Nord Arctic Frost',
     dracula: 'Dracula Vampire',

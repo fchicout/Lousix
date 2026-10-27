@@ -221,7 +221,7 @@ No arquivo `script.js`, adicione o identificador ao array `THEMES` e defina seu 
 const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'emerald'];
 
 const THEME_LABELS = {
-  senac: 'SENAC Azul & Laranja',
+  senac: 'SENAC',
   cyber: 'Cyber Navy',
   nord: 'Nord Arctic Frost',
   dracula: 'Dracula Vampire',
