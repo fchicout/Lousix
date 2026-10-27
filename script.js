@@ -469,8 +469,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
+    window.scrollTo(0, 0);
+    document.body.scrollTop = 0;
+    document.documentElement.scrollTop = 0;
     const activeSlide = slides[currentSlideIndex];
     if (activeSlide) {
+      activeSlide.scrollTop = 0;
       applyBlockFocus(activeSlide, currentSubStep - 1);
     }
 
@@ -486,6 +490,10 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     updatePresenterNotes(activeSlide);
+
+    if (history.replaceState && !document.body.classList.contains('print-mode')) {
+      history.replaceState(null, '', `#${currentSlideIndex + 1}`);
+    }
   }
 
   // --------------------------------------------------------------------------
@@ -1439,8 +1447,32 @@ document.addEventListener('DOMContentLoaded', () => {
   initUMLBoxes();
   runOfflinePrism();
 
-  // Initialize First Slide
-  updateSlide(0, 0);
+  // Prevent browser native anchor jumping
+  if ('scrollRestoration' in history) {
+    history.scrollRestoration = 'manual';
+  }
+
+  // Initialize Slide based on URL hash or default to first slide
+  function getSlideIndexFromHash() {
+    const hash = window.location.hash;
+    if (hash) {
+      const match = hash.match(/(?:#|\/|slide-?)(\d+)/i);
+      if (match) {
+        const idx = parseInt(match[1], 10) - 1;
+        if (idx >= 0 && idx < totalSlides) return idx;
+      }
+    }
+    return 0;
+  }
+
+  updateSlide(getSlideIndexFromHash(), 0);
+
+  window.addEventListener('hashchange', () => {
+    const targetIdx = getSlideIndexFromHash();
+    if (targetIdx !== currentSlideIndex) {
+      updateSlide(targetIdx, 0);
+    }
+  });
 });
 
 

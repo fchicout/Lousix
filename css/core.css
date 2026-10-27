@@ -611,6 +611,109 @@ kbd {
   box-shadow: 0 2px 0 rgba(0,0,0,0.3);
 }
 
+.callout.callout-emerald {
+  border-left: 4px solid var(--secondary-emerald, #10B981);
+}
+[data-theme-mode="light"] .callout.callout-emerald,
+html.light-theme .callout.callout-emerald,
+body.light-theme .callout.callout-emerald {
+  border-left-color: var(--secondary-emerald, #059669);
+  background: #F0FDF4;
+  border-color: #BBF7D0;
+  border-left: 4px solid #059669;
+}
+
+.callout.callout-amber {
+  border-left: 4px solid var(--secondary-amber, #F59E0B);
+}
+[data-theme-mode="light"] .callout.callout-amber,
+html.light-theme .callout.callout-amber,
+body.light-theme .callout.callout-amber {
+  border-left-color: var(--secondary-amber, #D97706);
+  background: #FFFBEB;
+  border-color: #FDE68A;
+  border-left: 4px solid #D97706;
+}
+
+.callout.callout-teal {
+  border-left: 4px solid var(--primary-teal, #0EA5E9);
+}
+[data-theme-mode="light"] .callout.callout-teal,
+html.light-theme .callout.callout-teal,
+body.light-theme .callout.callout-teal {
+  border-left-color: var(--primary-teal, #0284C7);
+  background: #F0F9FF;
+  border-color: #BAE6FD;
+  border-left: 4px solid #0284C7;
+}
+
+.callout.callout-red {
+  border-left: 4px solid var(--danger-red, #EF4444);
+}
+[data-theme-mode="light"] .callout.callout-red,
+html.light-theme .callout.callout-red,
+body.light-theme .callout.callout-red {
+  border-left-color: var(--danger-red, #DC2626);
+  background: #FEF2F2;
+  border-color: #FECACA;
+  border-left: 4px solid #DC2626;
+}
+
+.btn-demo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--primary-teal, #0EA5E9);
+  border: 1px solid var(--primary-teal, #0EA5E9);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all var(--transition-fast, 0.25s ease);
+}
+
+.btn-demo-link:hover {
+  background: var(--primary-teal, #0EA5E9);
+  color: #090D16;
+  box-shadow: 0 0 12px var(--primary-glow, rgba(14, 165, 233, 0.35));
+}
+
+[data-theme-mode="light"] .btn-demo-link,
+html.light-theme .btn-demo-link,
+body.light-theme .btn-demo-link {
+  background: rgba(2, 132, 199, 0.1);
+  color: #0284C7;
+  border-color: #0284C7;
+}
+
+[data-theme-mode="light"] .btn-demo-link:hover,
+html.light-theme .btn-demo-link:hover,
+body.light-theme .btn-demo-link:hover {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+[data-theme-mode="light"] .code-container,
+[data-theme-mode="light"] .teams-code-box,
+html.light-theme .code-container,
+html.light-theme .teams-code-box,
+body.light-theme .code-container,
+body.light-theme .teams-code-box {
+  background: var(--bg-code, #F8FAFC);
+  border: 1px solid var(--bg-card-border, #CBD5E1);
+  color: var(--text-main, #0F172A);
+}
+
+[data-theme-mode="light"] pre.code-block,
+html.light-theme pre.code-block,
+body.light-theme pre.code-block {
+  color: var(--text-main, #0F172A);
+}
+
+
+
 /* --------------------------------------------------------------------------
    10. Tables System (.matrix-table, .type-table, etc.)
    -------------------------------------------------------------------------- */
@@ -1789,6 +1892,46 @@ body.light-theme.print-mode .card.highlight,
   background: var(--bg-card-highlight, #FFFFFF);
   border-color: var(--primary-teal, #0284C7);
 }
+
+/* Presenter Notes Display in Print Preview Mode (Shortcut P) */
+body.print-mode .slide .notes,
+body.print-mode .slide aside.notes,
+body.print-mode .slide div.notes {
+  display: block !important;
+  margin-top: 1.5rem !important;
+  padding: 1rem 1.25rem !important;
+  background: var(--bg-card-highlight, rgba(15, 23, 42, 0.85)) !important;
+  border-left: 4px solid var(--primary-teal, #0EA5E9) !important;
+  border-radius: 8px !important;
+  color: var(--text-main, #F8FAFC) !important;
+  font-size: 0.84rem !important;
+  line-height: 1.5 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15) !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+}
+
+body.print-mode .slide aside.notes h4,
+body.print-mode .slide .notes h4 {
+  font-family: var(--font-heading, 'Outfit', sans-serif) !important;
+  font-size: 0.92rem !important;
+  font-weight: 700 !important;
+  color: var(--secondary-amber, #F59E0B) !important;
+  margin-bottom: 0.4rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.4rem !important;
+}
+
+body.light-theme.print-mode .slide .notes,
+body.light-theme.print-mode .slide aside.notes,
+[data-theme-mode="light"] body.print-mode .slide .notes,
+[data-theme-mode="light"] body.print-mode .slide aside.notes {
+  background: #F0F9FF !important;
+  border-left-color: #0284C7 !important;
+  color: #0F172A !important;
+}
+
 
 /* Ensure Code Blocks Preserve Distinct Colors & Themes in Print Mode */
 body.print-mode .code-container,
