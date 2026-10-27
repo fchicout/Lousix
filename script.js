@@ -138,7 +138,7 @@ document.addEventListener('DOMContentLoaded', () => {
     academic: 'Academic Oxford',
     synthwave: 'Synthwave 80s Neon',
     cissaers: 'CISSAERS',
-    esudus: 'ESUDUS Verde & Laranja'
+    esudus: 'ESUDUS'
   };
 
   let currentThemeName = 'senac';
