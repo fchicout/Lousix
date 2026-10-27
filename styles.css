@@ -1495,7 +1495,7 @@ body.light-theme .lightbox-caption {
 /* Floating Toast Notification for Theme Switching */
 .theme-toast-notify {
   position: fixed;
-  top: 20px;
+  top: 67px; /* just below the 55px top bar */
   right: 25px;
   background: var(--bg-surface, #111827);
   border: 1px solid var(--primary-teal, #0EA5E9);
