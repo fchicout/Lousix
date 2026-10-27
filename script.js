@@ -139,7 +139,7 @@ document.addEventListener('DOMContentLoaded', () => {
     synthwave: 'Synthwave 80s Neon',
     cissaers: 'CISSAERS',
     esudus: 'ESUDUS',
-    cesarius: 'CESARIUS Laranja & Creme'
+    cesarius: 'CESARIUS'
   };
 
   let currentThemeName = 'senac';
