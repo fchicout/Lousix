@@ -17,7 +17,8 @@ html-slide-library/
 ├── css/
 │   ├── core.css                  # Layout, Viewport 3D, Modais, Cards e Impressão
 │   └── themes/                   # Temas Intercambiáveis (Dark & Light)
-│       ├── theme-senac.css       # Padrão SENAC Cyber Navy
+│       ├── theme-senac.css       # Padrão SENAC Azul & Laranja (base; Light como padrão)
+│       ├── theme-cyber.css       # Cyber Navy (antigo padrão senac)
 │       ├── theme-nord.css        # Arctic Polar Night & Snow Storm
 │       ├── theme-dracula.css     # Dracula Vampire & Day
 │       ├── theme-academic.css    # Oxford Navy & Ivory Paper
@@ -202,6 +203,7 @@ Abra o arquivo `styles.css` e adicione o `@import` correspondente:
 @import url('./css/core.css');
 
 @import url('./css/themes/theme-senac.css');
+@import url('./css/themes/theme-cyber.css');
 @import url('./css/themes/theme-nord.css');
 @import url('./css/themes/theme-dracula.css');
 @import url('./css/themes/theme-academic.css');
@@ -216,10 +218,11 @@ Abra o arquivo `styles.css` e adicione o `@import` correspondente:
 No arquivo `script.js`, adicione o identificador ao array `THEMES` e defina seu nome amigável no objeto `THEME_LABELS`:
 
 ```javascript
-const THEMES = ['senac', 'nord', 'dracula', 'academic', 'synthwave', 'emerald'];
+const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'emerald'];
 
 const THEME_LABELS = {
-  senac: 'SENAC Cyber Navy',
+  senac: 'SENAC Azul & Laranja',
+  cyber: 'Cyber Navy',
   nord: 'Nord Arctic Frost',
   dracula: 'Dracula Vampire',
   academic: 'Academic Oxford',
