@@ -954,7 +954,7 @@ body.drawing-mode .annotation-canvas {
   display: flex;
 }
 
-.shortcuts-modal-card {
+.shortcuts-modal {
   background: var(--bg-surface, #111827);
   border: 1px solid var(--primary-teal, #0EA5E9);
   border-radius: 20px;
@@ -964,7 +964,7 @@ body.drawing-mode .annotation-canvas {
   box-shadow: 0 25px 60px rgba(0,0,0,0.8);
 }
 
-.shortcuts-modal-card h3 {
+.shortcuts-modal h3 {
   font-family: var(--font-heading, 'Outfit', sans-serif);
   font-size: 1.5rem;
   color: var(--primary-teal, #0EA5E9);
@@ -991,17 +991,17 @@ body.drawing-mode .annotation-canvas {
 }
 
 /* Light Theme Shortcuts Modal */
-[data-theme-mode="light"] .shortcuts-modal-card,
-html.light-theme .shortcuts-modal-card,
-body.light-theme .shortcuts-modal-card {
+[data-theme-mode="light"] .shortcuts-modal,
+html.light-theme .shortcuts-modal,
+body.light-theme .shortcuts-modal {
   background: #FFFFFF !important;
   border-color: var(--primary-teal, #0284C7) !important;
   box-shadow: 0 25px 60px rgba(0,0,0,0.15) !important;
 }
 
-[data-theme-mode="light"] .shortcuts-modal-card h3,
-html.light-theme .shortcuts-modal-card h3,
-body.light-theme .shortcuts-modal-card h3 {
+[data-theme-mode="light"] .shortcuts-modal h3,
+html.light-theme .shortcuts-modal h3,
+body.light-theme .shortcuts-modal h3 {
   color: var(--primary-teal, #0284C7) !important;
 }
 
