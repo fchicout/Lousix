@@ -64,6 +64,14 @@
   --card-border-radius: 10px;
   --slide-shadow: 0 24px 48px -16px rgba(31, 22, 15, 0.22);
   --progress-gradient: linear-gradient(90deg, #F05500, #0F6FBF);
+
+  /* Fundo da página: composição de arcos da identidade, desfocada para virar
+     manchas de cor sem disputar atenção com o slide. O scale evita halo claro
+     nas bordas do desfoque. */
+  --bg-mesh-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='laranja-marinho' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5B00'/%3E%3Cstop offset='0.55' stop-color='%2300509E'/%3E%3Cstop offset='1' stop-color='%23001F46'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3ClinearGradient id='azul-cafe' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230F6FBF'/%3E%3Cstop offset='1' stop-color='%231F160F'/%3E%3C/linearGradient%3E%3ClinearGradient id='marinho-laranja' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23001F46'/%3E%3Cstop offset='0.45' stop-color='%233A1A08'/%3E%3Cstop offset='1' stop-color='%23FF5B00'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul-diag' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M330 0 L0 0 A330 330 0 0 0 330 330 Z' fill='url%28%23laranja-marinho%29'/%3E%3Cpath d='M724 0 A310 310 0 0 0 1344 0 Z' fill='url%28%23cafe-azul%29'/%3E%3Cpath d='M1380 540 A540 540 0 0 1 1920 0 L1920 270 A270 270 0 0 0 1650 540 Z' fill='url%28%23azul-cafe%29'/%3E%3Cpath d='M1920 540 A540 540 0 0 1 1380 1080 L1380 810 A270 270 0 0 0 1650 540 Z' fill='%23F05500'/%3E%3Cpath d='M0 1080 L0 590 A490 490 0 0 1 490 1080 Z' fill='url%28%23marinho-laranja%29'/%3E%3Cpath d='M548 1080 A386 386 0 0 1 934 694 L934 886 A194 194 0 0 0 740 1080 Z' fill='%23F05500'/%3E%3Cpath d='M934 694 A386 386 0 0 1 1320 1080 L1128 1080 A194 194 0 0 0 934 886 Z' fill='url%28%23cafe-azul-diag%29'/%3E%3Cg%3E%3Ccircle cx='458' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='586' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='714' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='842' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='970' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='1098' cy='490' r='38' fill='%23FF5001'/%3E%3C/g%3E%3C/svg%3E");
+  --bg-mesh-filter: blur(56px) saturate(1.25);
+  --bg-mesh-opacity: 0.55;
+  --bg-mesh-transform: scale(1.12);
 }
 
 /* --------------------------------------------------------------------------
@@ -102,41 +110,9 @@
 
   --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
   --progress-gradient: linear-gradient(90deg, #F05500, #4C9BE0);
-}
 
-/* --------------------------------------------------------------------------
-   Fundo da página: composição de arcos da identidade, desfocada para virar
-   manchas de cor sem disputar atenção com o slide. O scale evita halo claro
-   nas bordas do desfoque.
-   -------------------------------------------------------------------------- */
-[data-theme="cissa"] .bg-mesh {
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1920 1080' preserveAspectRatio='xMidYMid slice'%3E%3Cdefs%3E%3ClinearGradient id='laranja-marinho' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23FF5B00'/%3E%3Cstop offset='0.55' stop-color='%2300509E'/%3E%3Cstop offset='1' stop-color='%23001F46'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3ClinearGradient id='azul-cafe' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%230F6FBF'/%3E%3Cstop offset='1' stop-color='%231F160F'/%3E%3C/linearGradient%3E%3ClinearGradient id='marinho-laranja' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23001F46'/%3E%3Cstop offset='0.45' stop-color='%233A1A08'/%3E%3Cstop offset='1' stop-color='%23FF5B00'/%3E%3C/linearGradient%3E%3ClinearGradient id='cafe-azul-diag' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231F160F'/%3E%3Cstop offset='1' stop-color='%230F6FBF'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M330 0 L0 0 A330 330 0 0 0 330 330 Z' fill='url%28%23laranja-marinho%29'/%3E%3Cpath d='M724 0 A310 310 0 0 0 1344 0 Z' fill='url%28%23cafe-azul%29'/%3E%3Cpath d='M1380 540 A540 540 0 0 1 1920 0 L1920 270 A270 270 0 0 0 1650 540 Z' fill='url%28%23azul-cafe%29'/%3E%3Cpath d='M1920 540 A540 540 0 0 1 1380 1080 L1380 810 A270 270 0 0 0 1650 540 Z' fill='%23F05500'/%3E%3Cpath d='M0 1080 L0 590 A490 490 0 0 1 490 1080 Z' fill='url%28%23marinho-laranja%29'/%3E%3Cpath d='M548 1080 A386 386 0 0 1 934 694 L934 886 A194 194 0 0 0 740 1080 Z' fill='%23F05500'/%3E%3Cpath d='M934 694 A386 386 0 0 1 1320 1080 L1128 1080 A194 194 0 0 0 934 886 Z' fill='url%28%23cafe-azul-diag%29'/%3E%3Cg%3E%3Ccircle cx='458' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='586' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='714' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='842' cy='490' r='38' fill='%23FF5001'/%3E%3Ccircle cx='970' cy='490' r='38' fill='url%28%23cafe-azul%29'/%3E%3Ccircle cx='1098' cy='490' r='38' fill='%23FF5001'/%3E%3C/g%3E%3C/svg%3E") center / cover no-repeat;
-  filter: blur(56px) saturate(1.25);
-  opacity: 0.55;
-  transform: scale(1.12);
+  --bg-mesh-opacity: 0.5;
 }
-[data-theme="cissa"][data-theme-mode="dark"] .bg-mesh { opacity: 0.5; }
-
-/* --------------------------------------------------------------------------
-   Tipografia: títulos em tinta; o acento fica no rótulo da seção
-   -------------------------------------------------------------------------- */
-[data-theme="cissa"] .slide-header h2 {
-  color: var(--text-main);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-[data-theme="cissa"] .sprint-badge {
-  padding: 0;
-  font-family: var(--font-mono);
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  background: transparent;
-  border-color: transparent;
-}
-/* O laranja da marca (#F05500) não tem contraste como texto sobre claro */
-[data-theme="cissa"][data-theme-mode="light"] .badge-demo,
-[data-theme="cissa"][data-theme-mode="light"] .sprint-2 { color: var(--primary-teal); }
-[data-theme="cissa"] .card h3 { font-weight: 600; }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for CISSA Theme

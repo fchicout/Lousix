@@ -36,10 +36,14 @@ html, body {
   height: 100vh;
   z-index: 0;
   pointer-events: none;
-  background: 
+  /* Um tema pode trocar o fundo inteiro por uma imagem via --bg-mesh-image */
+  background: var(--bg-mesh-image,
     radial-gradient(circle at 15% 20%, var(--bg-mesh-1, rgba(14, 165, 233, 0.12)) 0%, transparent 45%),
     radial-gradient(circle at 85% 80%, var(--bg-mesh-2, rgba(139, 92, 246, 0.10)) 0%, transparent 45%),
-    radial-gradient(circle at 50% 50%, var(--bg-mesh-3, rgba(16, 185, 129, 0.05)) 0%, transparent 60%);
+    radial-gradient(circle at 50% 50%, var(--bg-mesh-3, rgba(16, 185, 129, 0.05)) 0%, transparent 60%));
+  filter: var(--bg-mesh-filter, none);
+  opacity: var(--bg-mesh-opacity, 1);
+  transform: var(--bg-mesh-transform, none);
   transition: background var(--transition-smooth, 0.4s ease);
 }
 

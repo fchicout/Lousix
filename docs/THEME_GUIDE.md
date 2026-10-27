@@ -56,6 +56,8 @@ Cada novo tema **deve obrigatoriamente** implementar as variáveis CSS abaixo pa
 | **Mesh Gradients** | `--bg-mesh-1` | Gradiente radial superior esquerdo do fundo |
 | | `--bg-mesh-2` | Gradiente radial inferior direito do fundo |
 | | `--bg-mesh-3` | Gradiente radial central do fundo |
+| | `--bg-mesh-image` | (Opcional) Substitui os três gradientes por uma imagem própria, ex.: `url("data:image/svg+xml,...")` |
+| | `--bg-mesh-filter` / `--bg-mesh-opacity` / `--bg-mesh-transform` | (Opcionais) Filtro, opacidade e transformação do fundo; padrão `none`, `1` e `none` |
 | **Paleta & Destaques**| `--primary-teal` | Cor primária principal da identidade |
 | | `--primary-teal-glow`| Sombra de brilho suave para foco Spotlight |
 | | `--secondary-amber` | Cor secundária (atenção, avisos, passos) |
