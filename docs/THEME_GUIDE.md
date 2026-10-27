@@ -73,6 +73,11 @@ Cada novo tema **deve obrigatoriamente** implementar as variáveis CSS abaixo pa
 | | `--card-border-radius`| Raio de curvatura dos cartões (ex: `16px`) |
 | | `--slide-shadow` | Sombra projetada do slide ativo |
 | | `--progress-gradient`| Gradiente linear da barra de progresso no topo |
+| **Badges** (opcionais) | `--badge-lec-text` / `-bg` / `-border` | Texto, fundo e borda de `.badge-lec` / `.sprint-1`; padrão: `--primary-teal` sobre azul translúcido |
+| | `--badge-demo-text` / `-bg` / `-border` | Idem para `.badge-demo` / `.sprint-2`; padrão: `--secondary-amber` sobre âmbar translúcido |
+| | `--badge-practice-text` / `-bg` / `-border` | Idem para `.badge-practice` / `.sprint-3`; padrão: `--secondary-emerald` sobre verde translúcido |
+
+> 💡 **Contraste das badges no modo claro:** as cores vivas da paleta costumam ficar abaixo de 4,5:1 como texto pequeno sobre fundo claro. Defina `--badge-*-text` com um tom mais escuro no bloco `[data-theme-mode="light"]` do seu tema.
 
 ---
 

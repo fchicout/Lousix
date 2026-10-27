@@ -398,21 +398,21 @@ body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target {
 }
 
 .badge-lec, .sprint-1 {
-  background: rgba(14, 165, 233, 0.15);
-  color: var(--primary-teal, #0EA5E9);
-  border-color: rgba(14, 165, 233, 0.3);
+  background: var(--badge-lec-bg, rgba(14, 165, 233, 0.15));
+  color: var(--badge-lec-text, var(--primary-teal, #0EA5E9));
+  border-color: var(--badge-lec-border, rgba(14, 165, 233, 0.3));
 }
 
 .badge-demo, .sprint-2 {
-  background: rgba(245, 158, 11, 0.15);
-  color: var(--secondary-amber, #F59E0B);
-  border-color: rgba(245, 158, 11, 0.3);
+  background: var(--badge-demo-bg, rgba(245, 158, 11, 0.15));
+  color: var(--badge-demo-text, var(--secondary-amber, #F59E0B));
+  border-color: var(--badge-demo-border, rgba(245, 158, 11, 0.3));
 }
 
 .badge-practice, .sprint-3 {
-  background: rgba(16, 185, 129, 0.15);
-  color: var(--secondary-emerald, #10B981);
-  border-color: rgba(16, 185, 129, 0.3);
+  background: var(--badge-practice-bg, rgba(16, 185, 129, 0.15));
+  color: var(--badge-practice-text, var(--secondary-emerald, #10B981));
+  border-color: var(--badge-practice-border, rgba(16, 185, 129, 0.3));
 }
 
 /* --------------------------------------------------------------------------
