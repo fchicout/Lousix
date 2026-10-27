@@ -352,13 +352,6 @@ body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target {
   backface-visibility: hidden;
   visibility: visible !important;
 }
-  -webkit-filter: none !important;
-  -webkit-font-smoothing: antialiased !important;
-  -moz-osx-font-smoothing: grayscale !important;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
-  visibility: visible !important;
-}
 
 /* --------------------------------------------------------------------------
    7. Typography, Headers & Badges
