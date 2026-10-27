@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', () => {
     dracula: 'Dracula Vampire',
     academic: 'Academic Oxford',
     synthwave: 'Synthwave 80s Neon',
-    cissaers: 'CISSAERS Laranja & Azul'
+    cissaers: 'CISSAERS'
   };
 
   let currentThemeName = 'senac';
