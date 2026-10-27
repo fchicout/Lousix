@@ -1,6 +1,6 @@
 /* ==========================================================================
-   THEME: CISSA (Laranja & Azul / Café & Marinho)
-   Identidade visual do CISSA: cinza claro, laranja #F05500, azul #0F6FBF,
+   THEME: CISSAERS (Laranja & Azul / Café & Marinho)
+   Identidade visual do CISSAERS: cinza claro, laranja #F05500, azul #0F6FBF,
    marinho #001F46 e café #1F160F, com degradês café → azul e arcos e
    quartos de círculo no fundo da página. Fontes Geist e Geist Mono.
    Laranja como texto sobre claro é #C24400 (4,8:1); sobre escuro, #FF6A1A.
@@ -9,10 +9,10 @@
 /* --------------------------------------------------------------------------
    LIGHT MODE (Cinza Claro & Laranja) — modo de referência da identidade
    -------------------------------------------------------------------------- */
-[data-theme="cissa"],
-[data-theme="cissa"][data-theme-mode="light"],
-[data-theme="cissa"] html.light-theme,
-[data-theme="cissa"] body.light-theme {
+[data-theme="cissaers"],
+[data-theme="cissaers"][data-theme-mode="light"],
+[data-theme="cissaers"] html.light-theme,
+[data-theme="cissaers"] body.light-theme {
   /* Surfaces & Backgrounds */
   --bg-dark: #EEEEEE;
   --bg-surface: #FFFFFF;
@@ -33,10 +33,10 @@
   --bg-mesh-3: rgba(240, 85, 0, 0.04);
 
   /* Accents & Brand */
-  --primary-teal: #C24400; /* Laranja CISSA para texto */
+  --primary-teal: #C24400; /* Laranja CISSAERS para texto */
   --primary-teal-glow: rgba(240, 85, 0, 0.30);
-  --secondary-amber: #F05500; /* Laranja CISSA */
-  --secondary-emerald: #0F6FBF; /* Azul CISSA */
+  --secondary-amber: #F05500; /* Laranja CISSAERS */
+  --secondary-emerald: #0F6FBF; /* Azul CISSAERS */
   --accent-purple: #001F46; /* Marinho */
   --danger-red: #C24400;
 
@@ -89,7 +89,7 @@
 /* --------------------------------------------------------------------------
    DARK MODE (Café Profundo & Azul)
    -------------------------------------------------------------------------- */
-[data-theme="cissa"][data-theme-mode="dark"] {
+[data-theme="cissaers"][data-theme-mode="dark"] {
   --bg-dark: #0E0A07;
   --bg-surface: #241B14;
   --bg-card: #1A130E;
@@ -136,20 +136,20 @@
 }
 
 /* --------------------------------------------------------------------------
-   Syntax Highlighting Tokens for CISSA Theme
+   Syntax Highlighting Tokens for CISSAERS Theme
    -------------------------------------------------------------------------- */
-[data-theme="cissa"] .token.comment { color: #A1968C !important; font-style: italic; }
-[data-theme="cissa"] .token.punctuation { color: #F2EEEA !important; }
-[data-theme="cissa"] .token.property, [data-theme="cissa"] .token.boolean, [data-theme="cissa"] .token.number { color: #FF8C52 !important; }
-[data-theme="cissa"] .token.string, [data-theme="cissa"] .token.char { color: #8EC1EE !important; }
-[data-theme="cissa"] .token.operator, [data-theme="cissa"] .token.keyword { color: #FF6A1A !important; font-weight: 700; }
-[data-theme="cissa"] .token.function, [data-theme="cissa"] .token.class-name { color: #4C9BE0 !important; font-weight: 600; }
-[data-theme="cissa"] .token.variable, [data-theme="cissa"] .token.regex { color: #CFC6BE !important; }
+[data-theme="cissaers"] .token.comment { color: #A1968C !important; font-style: italic; }
+[data-theme="cissaers"] .token.punctuation { color: #F2EEEA !important; }
+[data-theme="cissaers"] .token.property, [data-theme="cissaers"] .token.boolean, [data-theme="cissaers"] .token.number { color: #FF8C52 !important; }
+[data-theme="cissaers"] .token.string, [data-theme="cissaers"] .token.char { color: #8EC1EE !important; }
+[data-theme="cissaers"] .token.operator, [data-theme="cissaers"] .token.keyword { color: #FF6A1A !important; font-weight: 700; }
+[data-theme="cissaers"] .token.function, [data-theme="cissaers"] .token.class-name { color: #4C9BE0 !important; font-weight: 600; }
+[data-theme="cissaers"] .token.variable, [data-theme="cissaers"] .token.regex { color: #CFC6BE !important; }
 
-[data-theme="cissa"][data-theme-mode="light"] .token.comment { color: #6B635C !important; }
-[data-theme="cissa"][data-theme-mode="light"] .token.punctuation { color: #3A332D !important; }
-[data-theme="cissa"][data-theme-mode="light"] .token.property, [data-theme="cissa"][data-theme-mode="light"] .token.boolean, [data-theme="cissa"][data-theme-mode="light"] .token.number { color: #C24400 !important; }
-[data-theme="cissa"][data-theme-mode="light"] .token.string, [data-theme="cissa"][data-theme-mode="light"] .token.char { color: #0B5C9E !important; }
-[data-theme="cissa"][data-theme-mode="light"] .token.operator, [data-theme="cissa"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
-[data-theme="cissa"][data-theme-mode="light"] .token.function, [data-theme="cissa"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
-[data-theme="cissa"][data-theme-mode="light"] .token.variable, [data-theme="cissa"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.comment { color: #6B635C !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.punctuation { color: #3A332D !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #C24400 !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.string, [data-theme="cissaers"][data-theme-mode="light"] .token.char { color: #0B5C9E !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.function, [data-theme="cissaers"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.variable, [data-theme="cissaers"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }
