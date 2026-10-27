@@ -84,7 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>T</kbd></td>
           </tr>
           <tr>
-            <td class="shortcut-desc">Trocar Tema Visual (Senac, Nord, Dracula, Academic, Synthwave, CISSAERS)</td>
+            <td class="shortcut-desc">Trocar Tema Visual (Senac, Cyber Navy, Nord, Dracula, Academic, Synthwave, CISSAERS)</td>
             <td class="shortcut-keys"><kbd>Shift + T</kbd></td>
           </tr>
           <tr>
@@ -133,9 +133,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   // Multi-Theme & Dark/Light Mode Engine (Keyboard shortcuts: T and Shift+T)
   // --------------------------------------------------------------------------
-  const THEMES = ['senac', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers'];
+  const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers'];
   const THEME_LABELS = {
-    senac: 'SENAC Cyber Navy',
+    senac: 'SENAC',
+    cyber: 'Cyber Navy',
     nord: 'Nord Arctic Frost',
     dracula: 'Dracula Vampire',
     academic: 'Academic Oxford',
@@ -144,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   let currentThemeName = 'senac';
-  let currentThemeMode = 'dark';
+  let currentThemeMode = 'light';
 
   const btnTheme = document.getElementById('btn-theme') || document.getElementById('btn-toggle-theme');
 
@@ -221,10 +222,12 @@ document.addEventListener('DOMContentLoaded', () => {
       (THEMES.includes(document.documentElement.getAttribute('data-theme')) ? document.documentElement.getAttribute('data-theme') : 'senac');
     const savedMode = localStorage.getItem('slide_theme_mode') || localStorage.getItem('senac_theme') || 
       (document.documentElement.getAttribute('data-theme-mode') || 
-      (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark'));
+      (document.documentElement.getAttribute('data-theme') === 'light' ? 'light' :
+      document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' :
+      (savedTheme === 'senac' ? 'light' : 'dark')));
     applyTheme(savedTheme, savedMode, false);
   } catch (e) {
-    applyTheme('senac', 'dark', false);
+    applyTheme('senac', 'light', false);
   }
 
   // --------------------------------------------------------------------------
