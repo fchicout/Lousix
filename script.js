@@ -729,8 +729,17 @@ document.addEventListener('DOMContentLoaded', () => {
   let isDrawing = false;
 
   function resizeAnnotationCanvas() {
-    annotationCanvas.width = window.innerWidth;
-    annotationCanvas.height = window.innerHeight;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+    if (annotationCanvas.width === width && annotationCanvas.height === height) return;
+    // Resizing a canvas wipes it, so keep a copy and draw it back scaled to the new size
+    const snapshot = document.createElement('canvas');
+    snapshot.width = annotationCanvas.width;
+    snapshot.height = annotationCanvas.height;
+    snapshot.getContext('2d').drawImage(annotationCanvas, 0, 0);
+    annotationCanvas.width = width;
+    annotationCanvas.height = height;
+    ctx.drawImage(snapshot, 0, 0, width, height);
   }
   resizeAnnotationCanvas();
   window.addEventListener('resize', resizeAnnotationCanvas);
