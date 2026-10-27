@@ -88,6 +88,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>Shift + T</kbd></td>
           </tr>
           <tr>
+            <td class="shortcut-desc">Proporção do Slide (Livre, 4:3, 16:10, 16:9)</td>
+            <td class="shortcut-keys"><kbd>A</kbd></td>
+          </tr>
+          <tr>
             <td class="shortcut-desc">Modo Impressão / Exportar PDF</td>
             <td class="shortcut-keys"><kbd>P</kbd></td>
           </tr>
@@ -220,6 +224,56 @@ document.addEventListener('DOMContentLoaded', () => {
     applyTheme(savedTheme, savedMode, false);
   } catch (e) {
     applyTheme('senac', 'dark', false);
+  }
+
+  // --------------------------------------------------------------------------
+  // Slide Aspect Ratio Engine (Keyboard shortcut: A)
+  // --------------------------------------------------------------------------
+  const ASPECTS = ['auto', '4:3', '16:10', '16:9'];
+  const ASPECT_LABELS = {
+    'auto': 'Livre (acompanha a tela)',
+    '4:3': '4:3 (Datashow)',
+    '16:10': '16:10',
+    '16:9': '16:9 (TV / Monitor)'
+  };
+
+  let currentAspect = 'auto';
+  const btnAspect = document.getElementById('btn-aspect');
+
+  function applyAspect(aspect, showNotification = false) {
+    if (!ASPECTS.includes(aspect)) {
+      aspect = 'auto';
+    }
+    currentAspect = aspect;
+
+    if (aspect === 'auto') {
+      document.documentElement.removeAttribute('data-aspect');
+    } else {
+      document.documentElement.setAttribute('data-aspect', aspect);
+    }
+
+    if (btnAspect) btnAspect.innerHTML = `▭ ${aspect === 'auto' ? 'Livre' : aspect} (A)`;
+
+    try {
+      localStorage.setItem('slide_aspect', aspect);
+    } catch (e) {}
+
+    if (showNotification) {
+      showThemeToast(`▭ Proporção <strong>${ASPECT_LABELS[aspect]}</strong>`);
+    }
+  }
+
+  function cycleAspect() {
+    const nextIndex = (ASPECTS.indexOf(currentAspect) + 1) % ASPECTS.length;
+    applyAspect(ASPECTS[nextIndex], true);
+  }
+
+  // Load initial aspect from localStorage or the <html data-aspect> attribute
+  try {
+    applyAspect(localStorage.getItem('slide_aspect') ||
+      document.documentElement.getAttribute('data-aspect') || 'auto', false);
+  } catch (e) {
+    applyAspect(document.documentElement.getAttribute('data-aspect') || 'auto', false);
   }
 
   // Toggle Black Screen (Period Key)
@@ -980,6 +1034,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (btnDoPrint) btnDoPrint.addEventListener('click', () => window.print());
   if (btnExitPrint) btnExitPrint.addEventListener('click', togglePrintMode);
   if (btnTheme) btnTheme.addEventListener('click', toggleThemeMode);
+  if (btnAspect) btnAspect.addEventListener('click', cycleAspect);
 
   // --------------------------------------------------------------------------
   // Code Card Fullscreen & Line Scroll Engine (Dongle Clicker Optimized)
@@ -1312,6 +1367,12 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'C':
         e.preventDefault();
         clearCanvas();
+        break;
+
+      case 'a':
+      case 'A':
+        e.preventDefault();
+        cycleAspect();
         break;
 
       case 't':
