@@ -122,6 +122,9 @@
 
   --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
   --progress-gradient: linear-gradient(90deg, #F05500, #4C9BE0);
+  --laser-color: #FF6A1A;
+  --laser-glow: rgba(255, 106, 26, 0.85);
+  --drawing-color: #FF6A1A;
 
   --bg-mesh-opacity: 0.5;
   --badge-lec-text: var(--primary-teal);
