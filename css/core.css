@@ -1955,14 +1955,6 @@ body.print-mode pre[class*="language-"] {
   background: transparent !important;
 }
 
-body.print-mode .token,
-@media print {
-  .token {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-  }
-}
-
 /* UML Diagram Box Styling in Print Preview */
 body.print-mode .uml-container {
   display: flex !important;
@@ -2024,17 +2016,6 @@ body.print-mode .focused-target {
   transform: none !important;
   transition: none !important;
   animation: none !important;
-}
-
-/* Crucial: Preserve SVG native transforms and positioning during print preview */
-body.print-mode svg,
-body.print-mode svg *,
-@media print svg,
-@media print svg * {
-  transform: revert !important;
-  -webkit-transform: revert !important;
-  opacity: 1 !important;
-  visibility: visible !important;
 }
 
 /* --------------------------------------------------------------------------
