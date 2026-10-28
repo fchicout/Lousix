@@ -1783,7 +1783,7 @@ body.print-mode .print-controls-overlay {
 
 body.print-mode {
   overflow-y: auto !important;
-  height: auto !important;
+  height: 100vh !important; /* body is the scroller: html stays overflow: hidden */
   background: var(--bg-dark, #090D16) !important;
   padding-top: 70px !important;
   padding-bottom: 60px !important;
@@ -1816,6 +1816,7 @@ body.print-mode .btn-code-zoom {
 body.print-mode .slide-viewport,
 body.print-mode .slides-deck {
   height: auto !important;
+  container-type: normal !important; /* size containment collapses the deck to 0px */
   display: block !important;
   overflow: visible !important;
   padding: 0 !important;
@@ -2045,17 +2046,19 @@ body.print-mode svg *,
     color-adjust: exact !important;
   }
 
-  html, body {
+  html, body, body.print-mode {
     width: 100% !important;
     height: auto !important;
     overflow: visible !important;
+    padding: 0 !important;
     background: var(--bg-dark, #FFFFFF) !important;
     color: var(--text-main, #0F172A) !important;
   }
   
   .bg-mesh, .progress-container, .top-bar, .bottom-bar,
   .laser-pointer, .annotation-canvas, .notes-panel, .shortcuts-modal-overlay,
-  .theme-toast-notify, .print-controls-overlay, .btn-code-zoom {
+  .theme-toast-notify, .print-controls-overlay, .btn-code-zoom,
+  body.print-mode .print-controls-overlay {
     display: none !important;
   }
   
@@ -2068,6 +2071,7 @@ body.print-mode svg *,
     display: block !important;
     width: 100% !important;
     height: auto !important;
+    container-type: normal !important;
   }
   
   .slide {
