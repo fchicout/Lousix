@@ -2089,8 +2089,27 @@ body.print-mode .focused-target {
    -------------------------------------------------------------------------- */
 @media print {
   @page {
-    size: 16in 9in landscape;
+    size: 16in 9in;
     margin: 0;
+  }
+
+  /* Pages follow the deck's data-aspect (auto and 16:9 use the default above) */
+  @page slide-4x3 {
+    size: 12in 9in;
+    margin: 0;
+  }
+
+  @page slide-16x10 {
+    size: 14.4in 9in;
+    margin: 0;
+  }
+
+  [data-aspect="4:3"] .slide {
+    page: slide-4x3;
+  }
+
+  [data-aspect="16:10"] .slide {
+    page: slide-16x10;
   }
   
   * {
