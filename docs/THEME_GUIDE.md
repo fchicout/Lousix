@@ -256,4 +256,47 @@ const THEME_LABELS = {
 - [ ] **Persistência:** A preferência de tema é gravada no `localStorage` e recuperada ao recarregar a página.
 
 ---
-**SENAC Presentation Engine (v3.0.0)** · *Arquitetura de Apresentações Científicas e Técnicas.*
+
+## 🏛️ 6. Padrão Institucional para Slide de Capa (Title Slide)
+
+A partir da versão **3.1.0**, a biblioteca padroniza nativamente o **Title Slide (Slide de Capa / Hero)**. O layout do cartão de corpo do slide (*slide body card*) é organizado com centralização elegante do título e metadados, preservando o kicker no topo:
+
+```html
+<!-- SLIDE 1: Capa Padrão Institucional -->
+<section class="slide title-slide active" id="slide-1">
+  <div style="max-width: 950px; margin: 0 auto; width: 100%;">
+    <div class="title-kicker">
+      Identificação Institucional / Categoria / Carga Horária
+    </div>
+    <h1>
+      Título Principal da Apresentação
+    </h1>
+    <p class="subtitle">
+      Subtítulo Explicativo com o Foco da Sessão ou Encontro
+    </p>
+
+    <div class="card highlight title-meta-card">
+      <div class="title-meta-content">
+        <div class="title-meta-item">
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Docente Responsável</div>
+          <div style="font-size: 1.15rem; font-weight: 700; color: var(--text-main);">Prof. Fábio Chicout</div>
+        </div>
+        <div class="title-meta-divider"></div>
+        <div class="title-meta-item">
+          <div style="font-size: 0.8rem; color: var(--text-muted);">Metodologia / Formato</div>
+          <div style="font-size: 0.95rem; font-weight: 600; color: var(--primary-teal);">Talk (1h) &bull; Show (1h) &bull; Practice (2h)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+```
+
+### Regras do Title Slide:
+1. **`.title-kicker`:** Texto superior em caixa alta, posicionado no topo, estilizado com `--primary-teal`.
+2. **`h1` / `h2`:** Título principal rigorosamente centralizado no cartão, com tipografia `Outfit` e tamanho responsivo (`clamp`).
+3. **`.subtitle`:** Subtítulo centralizado horizontalmente com a cor semântica `--secondary-amber`.
+4. **`.title-meta-card` & `.title-meta-content`:** Cartão em destaque com `display: flex; justify-content: center` e divisor vertical adaptável `--border-subtle`, compatível com todos os 9 temas e modos Dark/Light.
+
+---
+**SENAC Presentation Engine (v3.1.0)** · *Arquitetura de Apresentações Científicas e Técnicas.*

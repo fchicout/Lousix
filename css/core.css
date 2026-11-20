@@ -462,6 +462,83 @@ body:not(.light-theme) .slide.zoom-mode figure.focused-target {
 }
 
 /* --------------------------------------------------------------------------
+   7.1 Title Slide Default Layout (Capa / Hero)
+   -------------------------------------------------------------------------- */
+.slide.title-slide,
+.title-slide {
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide.title-slide .title-kicker,
+.title-slide .title-kicker {
+  color: var(--primary-teal, #0EA5E9);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.slide.title-slide h1,
+.slide.title-slide h2,
+.title-slide h1,
+.title-slide h2 {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-main, #F8FAFC);
+  text-align: center;
+  margin: 0 auto 1rem auto;
+  max-width: 950px;
+}
+
+.slide.title-slide .subtitle,
+.slide.title-slide p.subtitle,
+.title-slide .subtitle,
+.title-slide p.subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.25rem);
+  color: var(--secondary-amber, #F59E0B);
+  font-weight: 600;
+  text-align: center;
+  margin: 0 auto 2rem auto;
+  max-width: 900px;
+}
+
+.slide.title-slide .title-meta-card,
+.title-slide .title-meta-card {
+  max-width: 850px;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  padding: 1.2rem 1.8rem;
+}
+
+.slide.title-slide .title-meta-content,
+.title-slide .title-meta-content {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.slide.title-slide .title-meta-item,
+.title-slide .title-meta-item {
+  text-align: center;
+}
+
+.slide.title-slide .title-meta-divider,
+.title-slide .title-meta-divider {
+  width: 1px;
+  height: 36px;
+  background: var(--border-subtle, rgba(255, 255, 255, 0.15));
+}
+
+/* --------------------------------------------------------------------------
    8. Structural Grid Utilities & Cards
    -------------------------------------------------------------------------- */
 .grid-2 {
