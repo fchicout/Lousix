@@ -1,0 +1,108 @@
+# Lousix
+
+A zero-build HTML presentation engine. A deck is one plain HTML file: no bundler, no framework, no server. Open `index.html` in a browser and present.
+
+> Lousix was previously called `html-slide-library`. The old repository URL redirects here.
+
+## Features
+
+- **9 themes, each with light and dark mode**, switched live with the keyboard: Senac, Cyber Navy, Nord, Dracula, Academic, Synthwave, CISSAERS, ESUDUS and CESARIUS. Layout and visuals are decoupled, so changing a theme never touches your slides.
+- **Spotlight zoom.** Each card, table, figure or code block becomes a sub-step that zooms to focus as you advance.
+- **Presentation tools:** laser pointer, freehand pen, presenter notes, blackout screen, figure and code fullscreen, magnifier, slide aspect ratio (free, 4:3, 16:10, 16:9).
+- **Print and PDF:** one slide per page, with presenter notes, at the page size matching the chosen aspect ratio.
+- **Offline-friendly:** Prism syntax highlighting is bundled in `script.js`, and MathJax is vendored in `mathjax/`. The demo page only loads its fonts from Google Fonts.
+- **Deep links:** `index.html#3` opens slide 3.
+
+## Quick start
+
+```bash
+git clone ssh://git@forgejo.fchicout.dev:2222/fchicout/Lousix.git
+cd Lousix
+xdg-open index.html     # or just open the file in your browser
+```
+
+`index.html` is a six-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
+
+## Writing slides
+
+Each slide is a `<section class="slide">`; the first one also carries `active`.
+
+```html
+<section class="slide active" id="slide-1">
+  <div class="slide-header">
+    <span class="sprint-badge badge-lec">Lecture</span>
+    <h2>Slide title</h2>
+    <div class="subtitle">One-line subtitle</div>
+  </div>
+
+  <div class="grid-3">
+    <div class="card"><h3>Step 1</h3><p>Each card is a zoom sub-step.</p></div>
+    <div class="card accent-amber"><h3>Step 2</h3><p>…</p></div>
+  </div>
+
+  <aside class="notes">
+    <h4>Speaker notes</h4>
+    <p>Shown with <kbd>N</kbd> and printed under the slide.</p>
+  </aside>
+</section>
+```
+
+Elements that become zoom sub-steps: `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and anything with `[data-zoomable]`. Notes can also be given as a `data-notes` attribute on the slide.
+
+## Branding a slideset
+
+Lousix does not impose a title or brand on your deck. The slideset owns all of it, in its own `index.html`:
+
+| What | Where |
+| --- | --- |
+| Browser tab title | `<title>` |
+| Top-bar logo text | `<div class="logo">` in the `.top-bar` header |
+| Top-bar badge | `<div class="badge-delivery">` |
+| Default theme and mode | `data-theme` and `data-theme-mode` on `<html>` (a visitor's saved choice in `localStorage` wins) |
+| Default aspect ratio | `data-aspect` on `<html>` (`4:3`, `16:10` or `16:9`; omit for free; a saved choice wins here too) |
+
+The bundled `senac` theme is one theme among nine, not the identity of the library.
+
+## Keyboard shortcuts
+
+Press `?` in a deck for the full list.
+
+| Key | Action |
+| --- | --- |
+| `→` `↓` `Space` `PgDn` / `←` `↑` `PgUp` | Next / previous step or slide |
+| `N` | Presenter notes |
+| `L` / `D` / `C` | Laser / pen / clear pen |
+| `T` / `Shift+T` | Toggle light-dark / cycle theme |
+| `A` | Cycle aspect ratio |
+| `P` | Print preview and PDF export |
+| `.` | Blackout |
+| `Z` | Zoom a figure or code block |
+| `M` | Magnifier |
+| `F` / `F5` | Fullscreen |
+| `Esc` | Close overlay, zoom, laser or pen |
+
+## Themes and CSS
+
+```text
+css/core.css          layout, 3D transforms, modals, canvas, print (theme-independent)
+css/themes/*.css      one file per theme: colors, surfaces, gradients, syntax colors
+styles.css            GENERATED bundle that index.html loads
+scripts/build-css.sh  builds styles.css from css/
+```
+
+Edit `css/`, never `styles.css`. Rebuild with:
+
+```bash
+scripts/build-css.sh           # rewrite styles.css
+scripts/build-css.sh --check   # exit 1 if styles.css is stale
+```
+
+To add a theme, see [`docs/THEME_GUIDE.md`](docs/THEME_GUIDE.md) (in Portuguese).
+
+## Preferences stored in the browser
+
+`localStorage` keys used: `slide_theme_name`, `slide_theme_mode`, `slide_aspect`, plus the legacy `senac-slide-theme` and `senac_theme`. They are kept for compatibility with existing decks.
+
+## Contributing
+
+Work happens through pull requests against `main`, with Conventional Commit titles (`fix(print): …`, `feat(theme): …`).
