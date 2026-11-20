@@ -951,6 +951,43 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Print Fit: shrink slides taller than the printed page, so each slide
+  // (with its notes) stays on one page. Page sizes mirror the @page rules.
+  const PRINT_PAGE_WIDTH_IN = { '4:3': 12, '16:10': 14.4 };
+  const PRINT_FIT_PROPS = ['zoom', 'width', 'max-width', 'min-height'];
+
+  function clearPrintFit() {
+    slides.forEach((slide) => {
+      PRINT_FIT_PROPS.forEach((prop) => slide.style.removeProperty(prop));
+    });
+  }
+
+  function fitSlidesToPrintPage() {
+    clearPrintFit();
+    const aspect = document.documentElement.getAttribute('data-aspect');
+    const pageWidth = (PRINT_PAGE_WIDTH_IN[aspect] || 16) * 96;
+    const pageHeight = 9 * 96;
+    const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    // body.print-mode .slide: width 90vw (max 1200px), margin 3rem auto
+    const cardWidth = Math.min(pageWidth * 0.9, 1200);
+    const cardHeight = pageHeight - 6 * rem - 8;
+
+    slides.forEach((slide) => {
+      // Measure at the printed width, not the screen width
+      slide.style.setProperty('width', `${cardWidth}px`, 'important');
+      slide.style.setProperty('max-width', 'none', 'important');
+      slide.style.setProperty('min-height', '0', 'important');
+      const scale = cardHeight / slide.scrollHeight;
+      if (scale >= 1) {
+        PRINT_FIT_PROPS.forEach((prop) => slide.style.removeProperty(prop));
+        return;
+      }
+      slide.style.setProperty('zoom', scale.toFixed(3), 'important');
+      slide.style.setProperty('width', `${cardWidth / scale}px`, 'important');
+      slide.style.setProperty('min-height', `${cardHeight / scale}px`, 'important');
+    });
+  }
+
   // Native browser print events handler
   window.addEventListener('beforeprint', () => {
     document.body.classList.add('print-mode');
@@ -958,9 +995,11 @@ document.addEventListener('DOMContentLoaded', () => {
       slide.classList.add('active');
       resetSlideZoom(slide);
     });
+    fitSlidesToPrintPage();
   });
 
   window.addEventListener('afterprint', () => {
+    clearPrintFit();
     if (!document.body.classList.contains('print-mode')) {
       updateSlide(currentSlideIndex, currentSubStep);
     }
