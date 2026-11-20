@@ -1,7 +1,7 @@
 # 🎨 Guia de Criação de Temas (Theme Development Guide)
 ## SENAC HTML Slide Library · Multi-Theme Presentation Engine (v3.0.0)
 
-Este guia orienta o desenvolvimento e integração de **novos temas visuais** na biblioteca `html-slide-library`, sem a necessidade de alterar ou refatorar o template HTML dos slides existentes.
+Este guia orienta o desenvolvimento e integração de **novos temas visuais** na biblioteca `Lousix` (antes `html-slide-library`), sem a necessidade de alterar ou refatorar o template HTML dos slides existentes.
 
 ---
 
@@ -10,7 +10,7 @@ Este guia orienta o desenvolvimento e integração de **novos temas visuais** na
 A partir da versão **3.0.0**, a biblioteca adota uma **separação estrita entre Layout Invariante e Camada Visual**:
 
 ```text
-html-slide-library/
+Lousix/
 ├── index.html                    # Template do Deck (100% Invariante)
 ├── script.js                     # Motor com Theme Manager, Shortcuts e Prezi 3D
 ├── styles.css                    # Bundle GERADO (core + temas) por scripts/build-css.sh
