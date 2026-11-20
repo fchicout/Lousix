@@ -13,7 +13,7 @@ A partir da versão **3.0.0**, a biblioteca adota uma **separação estrita entr
 html-slide-library/
 ├── index.html                    # Template do Deck (100% Invariante)
 ├── script.js                     # Motor com Theme Manager, Shortcuts e Prezi 3D
-├── styles.css                    # Ponto de entrada que importa o Core e os Temas
+├── styles.css                    # Bundle GERADO (core + temas) por scripts/build-css.sh
 ├── css/
 │   ├── core.css                  # Layout, Viewport 3D, Modais, Cards e Impressão
 │   └── themes/                   # Temas Intercambiáveis (Dark & Light)
@@ -203,21 +203,15 @@ Crie o arquivo `css/themes/theme-emerald.css`:
 
 ---
 
-### Passo 2: Importar o Novo Tema no `styles.css`
-Abra o arquivo `styles.css` e adicione o `@import` correspondente:
+### Passo 2: Gerar o `styles.css`
+O `styles.css` é um *bundle gerado* (`css/core.css` + `css/themes/*.css`). **Não o edite à mão.** Basta salvar o tema em `css/themes/` e rodar:
 
-```css
-@import url('./css/core.css');
-
-@import url('./css/themes/theme-senac.css');
-@import url('./css/themes/theme-cyber.css');
-@import url('./css/themes/theme-nord.css');
-@import url('./css/themes/theme-dracula.css');
-@import url('./css/themes/theme-academic.css');
-@import url('./css/themes/theme-synthwave.css');
-@import url('./css/themes/theme-cissaers.css');
-@import url('./css/themes/theme-emerald.css'); /* <- Seu novo tema */
+```bash
+scripts/build-css.sh           # reescreve styles.css
+scripts/build-css.sh --check   # falha se styles.css estiver desatualizado
 ```
+
+Os temas entram no bundle em ordem alfabética; o *core* sempre vem primeiro.
 
 ---
 

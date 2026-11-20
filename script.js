@@ -989,7 +989,12 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Native browser print events handler
+  // print-mode may already be on (preview opened with P); only undo it afterwards
+  // if the native print (Ctrl+P / File > Print) is what turned it on.
+  let printModeSetByNativePrint = false;
+
   window.addEventListener('beforeprint', () => {
+    printModeSetByNativePrint = !document.body.classList.contains('print-mode');
     document.body.classList.add('print-mode');
     slides.forEach((slide) => {
       slide.classList.add('active');
@@ -1000,9 +1005,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('afterprint', () => {
     clearPrintFit();
-    if (!document.body.classList.contains('print-mode')) {
-      updateSlide(currentSlideIndex, currentSubStep);
-    }
+    if (!printModeSetByNativePrint) return;
+    printModeSetByNativePrint = false;
+    document.body.classList.remove('print-mode');
+    updateSlide(currentSlideIndex, currentSubStep);
   });
 
   // Mouse Right Click Handler: Move Forward (Prevent Context Menu)

@@ -2358,8 +2358,6 @@ body.print-mode .focused-target {
 [data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #b45309 !important; font-weight: 700; }
 [data-theme="academic"][data-theme-mode="light"] .token.function { color: #1e3a8a !important; font-weight: 600; }
 [data-theme="academic"][data-theme-mode="light"] .token.variable { color: #6d28d9 !important; }
-
-
 /* ==========================================================================
    THEME: CESARIUS (Laranja CESAR #FF6000 / Creme #FFF6EF)
    Cores da CESAR School, com o modo claro como padrão. Como texto, o laranja
@@ -2511,7 +2509,6 @@ body.print-mode .focused-target {
 [data-theme="cesarius"][data-theme-mode="light"] .token.operator, [data-theme="cesarius"][data-theme-mode="light"] .token.keyword { color: #B84200 !important; font-weight: 700; }
 [data-theme="cesarius"][data-theme-mode="light"] .token.function, [data-theme="cesarius"][data-theme-mode="light"] .token.class-name { color: #1F5E7A !important; font-weight: 600; }
 [data-theme="cesarius"][data-theme-mode="light"] .token.variable, [data-theme="cesarius"][data-theme-mode="light"] .token.regex { color: #6B4FA0 !important; }
-
 /* ==========================================================================
    THEME: CISSAERS (Laranja & Azul / Café & Marinho)
    Identidade visual do CISSAERS: cinza claro, laranja #F05500, azul #0F6FBF,
@@ -2670,8 +2667,6 @@ body.print-mode .focused-target {
 [data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.function, [data-theme="cissaers"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.variable, [data-theme="cissaers"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }
-
-
 /* ==========================================================================
    THEME: CYBER NAVY (Cyber Navy / Tech Teal / Amber Glow)
    Antigo tema padrão "senac"; o id senac agora é o tema com as cores
@@ -2797,7 +2792,6 @@ body.print-mode .focused-target {
 [data-theme="cyber"][data-theme-mode="light"] .token.operator, [data-theme="cyber"][data-theme-mode="light"] .token.keyword { color: #D97706 !important; font-weight: 700; }
 [data-theme="cyber"][data-theme-mode="light"] .token.function, [data-theme="cyber"][data-theme-mode="light"] .token.class-name { color: #0284C7 !important; font-weight: 600; }
 [data-theme="cyber"][data-theme-mode="light"] .token.regex, [data-theme="cyber"][data-theme-mode="light"] .token.variable { color: #7C3AED !important; }
-
 /* ==========================================================================
    THEME: DRACULA (Iconic High-Contrast Vampire Palette & Dracula Day)
    Famous aesthetic with saturated purples, pinks, cyans and yellows.
@@ -2920,8 +2914,6 @@ body.print-mode .focused-target {
 [data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #d11a7a !important; font-weight: 700; }
 [data-theme="dracula"][data-theme-mode="light"] .token.function { color: #16a34a !important; font-weight: 600; }
 [data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #0891b2 !important; }
-
-
 /* ==========================================================================
    THEME: ESUDUS (Verde ESUDA #78B174 / Laranja #D98C3F / Verde-Escuro #32663F)
    Cores da Faculdade ESUDA, com o modo claro como padrão. Como texto, o
@@ -3072,7 +3064,6 @@ body.print-mode .focused-target {
 [data-theme="esudus"][data-theme-mode="light"] .token.operator, [data-theme="esudus"][data-theme-mode="light"] .token.keyword { color: #9A5A1C !important; font-weight: 700; }
 [data-theme="esudus"][data-theme-mode="light"] .token.function, [data-theme="esudus"][data-theme-mode="light"] .token.class-name { color: #2B5F8C !important; font-weight: 600; }
 [data-theme="esudus"][data-theme-mode="light"] .token.variable, [data-theme="esudus"][data-theme-mode="light"] .token.regex { color: #6B4FA0 !important; }
-
 /* ==========================================================================
    THEME: NORD (Arctic Polar Night & Frost Aurora)
    Clean, cool Scandinavian aesthetic for elegant technical presentations.
@@ -3195,8 +3186,6 @@ body.print-mode .focused-target {
 [data-theme="nord"][data-theme-mode="light"] .token.keyword { color: #5E81AC !important; font-weight: 700; }
 [data-theme="nord"][data-theme-mode="light"] .token.function { color: #2B6CB0 !important; font-weight: 600; }
 [data-theme="nord"][data-theme-mode="light"] .token.variable { color: #C05621 !important; }
-
-
 /* ==========================================================================
    THEME: SENAC (Azul Senac #004485 / Laranja Senac #F19100)
    Cores da marca Senac, com o modo claro como padrão. Também é o tema base
@@ -3378,7 +3367,6 @@ body.light-theme {
 [data-theme="senac"][data-theme-mode="light"] .token.operator, [data-theme="senac"][data-theme-mode="light"] .token.keyword { color: #A35E00 !important; font-weight: 700; }
 [data-theme="senac"][data-theme-mode="light"] .token.function, [data-theme="senac"][data-theme-mode="light"] .token.class-name { color: #004485 !important; font-weight: 600; }
 [data-theme="senac"][data-theme-mode="light"] .token.variable, [data-theme="senac"][data-theme-mode="light"] .token.regex { color: #6B4FA0 !important; }
-
 /* ==========================================================================
    THEME: SYNTHWAVE (80s Cyberpunk Neon & Retro Wave)
    Vibrant neon pink, cyan, electric yellow and deep ultraviolet aesthetics.
@@ -3501,5 +3489,3 @@ body.light-theme {
 [data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #D9116B !important; font-weight: 700; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.function { color: #0891B2 !important; font-weight: 600; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.variable { color: #9333EA !important; }
-
-

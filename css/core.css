@@ -246,8 +246,8 @@ html, body {
               visibility 0.8s;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 45px;
+  justify-content: flex-start;
+  padding: 40px 45px;
   background: var(--bg-card, rgba(30, 41, 59, 0.75));
   backdrop-filter: blur(20px);
   border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
@@ -354,28 +354,58 @@ html, body {
 
 .slide.zoom-mode .figure-container.focused-target,
 .slide.zoom-mode figure.focused-target {
-  background: #FFFFFF !important;
+  background: var(--bg-surface, #111827) !important;
   border-radius: 14px;
   padding: 10px;
   border: 1px solid var(--primary-teal, #0EA5E9) !important;
 }
 
-[data-theme-mode="dark"] .slide.zoom-mode .figure-container.focused-target,
-body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target {
+[data-theme-mode="light"] .slide.zoom-mode .figure-container.focused-target,
+html.light-theme .slide.zoom-mode .figure-container.focused-target,
+body.light-theme .slide.zoom-mode .figure-container.focused-target,
+[data-theme-mode="light"] .slide.zoom-mode figure.focused-target,
+html.light-theme .slide.zoom-mode figure.focused-target,
+body.light-theme .slide.zoom-mode figure.focused-target {
   background: #FFFFFF !important;
 }
 
+[data-theme-mode="dark"] .slide.zoom-mode .figure-container.focused-target,
+body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target,
+[data-theme-mode="dark"] .slide.zoom-mode figure.focused-target,
+body:not(.light-theme) .slide.zoom-mode figure.focused-target {
+  background: var(--bg-surface, #090D16) !important;
+}
+
 .slide .focused-target,
-.slide .focused-target *,
-.slide.zoom-mode .focused-target * {
+.slide .focused-target *:not(svg):not(svg *),
+.slide.zoom-mode .focused-target *:not(svg):not(svg *) {
   opacity: 1 !important;
   filter: none !important;
   -webkit-filter: none !important;
   -webkit-font-smoothing: antialiased !important;
   -moz-osx-font-smoothing: grayscale !important;
-  transform-style: preserve-3d;
-  backface-visibility: hidden;
   visibility: visible !important;
+}
+
+/* Explicitly preserve SVG native filters, opacities, gradients and rendering */
+.slide .focused-target svg,
+.slide.zoom-mode .focused-target svg,
+.slide .focused-target svg *,
+.slide.zoom-mode .focused-target svg * {
+  transform-style: flat !important;
+  backface-visibility: visible !important;
+}
+
+/* Clean, crisp contrast for focused cards and figures in dark theme */
+[data-theme-mode="dark"] .slide.zoom-mode .card.focused-target,
+body:not(.light-theme) .slide.zoom-mode .card.focused-target,
+[data-theme-mode="dark"] .slide.zoom-mode .figure-container.focused-target,
+body:not(.light-theme) .slide.zoom-mode .figure-container.focused-target,
+[data-theme-mode="dark"] .slide.zoom-mode figure.focused-target,
+body:not(.light-theme) .slide.zoom-mode figure.focused-target {
+  background: var(--bg-surface, #090D16) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 25px rgba(14, 165, 233, 0.25) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -604,6 +634,48 @@ kbd {
   box-shadow: 0 2px 0 rgba(0,0,0,0.3);
 }
 
+/* --------------------------------------------------------------------------
+   9.1 Mathematical Callouts, Highlights & Links
+   -------------------------------------------------------------------------- */
+.math-highlight {
+  background: rgba(14, 165, 233, 0.08);
+  border-left: 3px solid var(--primary-teal, #0EA5E9);
+  padding: 0.6rem 0.9rem;
+  border-radius: 0 8px 8px 0;
+  margin: 0.6rem 0;
+  color: var(--text-main, #F8FAFC);
+  font-family: var(--font-body, 'Inter', sans-serif);
+}
+
+[data-theme-mode="light"] .math-highlight,
+html.light-theme .math-highlight,
+body.light-theme .math-highlight {
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  border-left: 3px solid var(--primary-teal, #0284C7);
+  color: #0F172A;
+}
+
+.callout {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  background: var(--bg-code, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.1));
+  font-family: var(--font-mono, monospace);
+  font-size: 0.8rem;
+  color: var(--text-main, #F8FAFC);
+  margin: 0.75rem 0;
+  line-height: 1.5;
+}
+
+[data-theme-mode="light"] .callout,
+html.light-theme .callout,
+body.light-theme .callout {
+  background: var(--bg-code, #F8FAFC);
+  border-color: var(--bg-card-border, #E2E8F0);
+  color: var(--text-main, #0F172A);
+}
+
 .callout.callout-emerald {
   border-left: 4px solid var(--secondary-emerald, #10B981);
 }
@@ -704,7 +776,6 @@ html.light-theme pre.code-block,
 body.light-theme pre.code-block {
   color: var(--text-main, #0F172A);
 }
-
 
 
 /* --------------------------------------------------------------------------
@@ -1926,7 +1997,6 @@ body.light-theme.print-mode .slide aside.notes,
   color: #0F172A !important;
 }
 
-
 /* Ensure Code Blocks Preserve Distinct Colors & Themes in Print Mode */
 body.print-mode .code-container,
 body.print-mode .teams-code-box {
@@ -2159,3 +2229,8 @@ body.print-mode .focused-target {
   svg text[fill="#F87171"] { fill: #B91C1C !important; }
   svg text[fill="#A78BFA"] { fill: #6D28D9 !important; }
 }
+
+
+
+/* THEME PACKS */
+
