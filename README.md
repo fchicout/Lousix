@@ -49,6 +49,23 @@ Each slide is a `<section class="slide">`; the first one also carries `active`.
 
 Elements that become zoom sub-steps: `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and anything with `[data-zoomable]`. Notes can also be given as a `data-notes` attribute on the slide.
 
+## Card height
+
+Cards that sit side by side in `.grid-2`, `.grid-3` or `.grid-4` have **equal height** by default. Use `data-card-height` to change that:
+
+| Value | Result |
+| --- | --- |
+| `equal` (default) | Each card stretches to the height of its row |
+| `auto` | Each card is only as tall as its content, centred vertically in the row |
+
+```html
+<html data-card-height="auto">                      <!-- whole deck -->
+<section class="slide" data-card-height="auto">     <!-- one slide -->
+<div class="grid-2" data-card-height="auto">        <!-- one grid -->
+```
+
+The nearest value wins, so a grid can set `equal` inside an `auto` deck and the other way round. It applies only to cards that are direct children of a grid; code blocks, figures and other items in the row are not resized. A card next to a tall code block stretches to its height under `equal`, so set `auto` on that grid if you want it compact.
+
 ## Branding a slideset
 
 Lousix does not impose a title or brand on your deck. The slideset owns all of it, in its own `index.html`:
