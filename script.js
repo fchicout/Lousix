@@ -145,6 +145,57 @@ document.addEventListener('DOMContentLoaded', () => {
     esudus: 'ESUDUS',
     cesarius: 'CESARIUS'
   };
+  const THEME_LOGOS = {
+    senac: 'Faculdade <span class="logo-accent">SENAC</span>/PE',
+    cissaers: '<span class="logo-accent">CISSA</span>/CESAR',
+    esudus: '<span class="logo-accent">ESUDA</span>',
+    cesarius: '<span class="logo-accent">CESAR</span>'
+  };
+
+  function shortenSlideTitle(raw, maxLen = 36) {
+    const clean = (raw || '').replace(/\s+/g, ' ').trim();
+    if (!clean || clean.length <= maxLen) return clean;
+    const cut = clean.slice(0, maxLen - 1);
+    const lastSpace = cut.lastIndexOf(' ');
+    return (lastSpace > 12 ? cut.slice(0, lastSpace) : cut).trimEnd() + '…';
+  }
+
+  const topBarLogo = document.querySelector('.top-bar .logo');
+  let logoBrandEl = null;
+  let defaultLogoHtml = '';
+  if (topBarLogo) {
+    let versionTagEl = topBarLogo.querySelector('.version-tag');
+    logoBrandEl = topBarLogo.querySelector('.logo-brand');
+    if (!logoBrandEl) {
+      logoBrandEl = document.createElement('span');
+      logoBrandEl.className = 'logo-brand';
+      const nodesToMove = [];
+      for (const child of topBarLogo.childNodes) {
+        if (child !== versionTagEl) nodesToMove.push(child);
+      }
+      nodesToMove.forEach((n) => logoBrandEl.appendChild(n));
+      topBarLogo.insertBefore(logoBrandEl, versionTagEl || null);
+    }
+    defaultLogoHtml = logoBrandEl.innerHTML.trim();
+
+    const firstSlide = document.querySelector('.slides-deck .slide.title-slide, .slides-deck .slide');
+    const titleHeading = firstSlide ? firstSlide.querySelector('h1, h2') : null;
+    const fullTitle = titleHeading ? titleHeading.textContent.replace(/\s+/g, ' ').trim() : '';
+    const shortTitle = shortenSlideTitle(fullTitle, 36);
+
+    if (shortTitle) {
+      if (!versionTagEl) {
+        versionTagEl = document.createElement('span');
+        versionTagEl.className = 'version-tag';
+        topBarLogo.appendChild(versionTagEl);
+      }
+      const existingTag = versionTagEl.textContent.trim();
+      if (!existingTag || /^v\.?\s*\d+/i.test(existingTag)) {
+        versionTagEl.textContent = shortTitle;
+        versionTagEl.title = fullTitle;
+      }
+    }
+  }
 
   let currentThemeName = 'senac';
   let currentThemeMode = 'light';
@@ -183,6 +234,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
     document.documentElement.setAttribute('data-theme', themeName);
     document.documentElement.setAttribute('data-theme-mode', mode);
+
+    if (logoBrandEl) {
+      logoBrandEl.innerHTML = THEME_LOGOS[themeName] || defaultLogoHtml;
+    }
 
     if (mode === 'light') {
       document.body.classList.add('light-theme');
