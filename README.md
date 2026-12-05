@@ -11,6 +11,7 @@ A zero-build HTML presentation engine. A deck is one plain HTML file: no bundler
 - **Presentation tools:** laser pointer, freehand pen, presenter notes, blackout screen, figure and code fullscreen, magnifier, slide aspect ratio (free, 4:3, 16:10, 16:9).
 - **Print and PDF:** one slide per page, with presenter notes, at the page size matching the chosen aspect ratio.
 - **Offline-friendly:** Prism syntax highlighting is bundled in `script.js`, and MathJax is vendored in `mathjax/`. The demo page only loads its fonts from Google Fonts.
+- **Analytics:** opt-in Matomo tracking with per-slide figures, set up by two attributes.
 - **Deep links:** `index.html#3` opens slide 3.
 
 ## Quick start
@@ -115,6 +116,24 @@ scripts/build-css.sh --check   # exit 1 if styles.css is stale
 ```
 
 To add a theme, see [`docs/THEME_GUIDE.md`](docs/THEME_GUIDE.md) (in Portuguese).
+
+## Analytics (Matomo)
+
+A deck can report to your own [Matomo](https://matomo.org) server. Nothing is loaded or sent unless the deck asks for it. Add the server address and the site ID to `<html>`:
+
+```html
+<html lang="en" data-matomo-url="https://matomo.example.com/" data-matomo-site-id="1">
+```
+
+Each visit records a page view, then one event for every slide the viewer stays on for a second or more: category `Slides`, action = the deck's `<title>`, name = slide number and heading (for example `08 Prevalence`).
+
+| Optional attribute | Default | Effect |
+| --- | --- | --- |
+| `data-matomo-hosts="slides.example.com"` | every web host except `localhost` | Comma-separated host names to count, matched exactly |
+| `data-matomo-cookies="true"` | no cookies | Lets Matomo set its first-party cookies |
+| `data-matomo-slides="false"` | on | Records the page view only, no slide events |
+
+Decks opened from disk (`file://`) are never counted. If the page already has its own Matomo snippet, Lousix leaves it alone and ignores these attributes. In Matomo, add the published address to the site's URLs. Check which privacy rules apply to your audience before turning cookies on.
 
 ## Preferences stored in the browser
 
