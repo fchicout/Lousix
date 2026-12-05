@@ -24,6 +24,8 @@ xdg-open index.html     # or just open the file in your browser
 
 `index.html` is a six-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
 
+**Writing a deck with an LLM?** Point it to [`AGENTS.md`](AGENTS.md): a deck skeleton, the full markup vocabulary, content rules and the checks to run.
+
 ## Writing slides
 
 Each slide is a `<section class="slide">`; the first one also carries `active`.
@@ -69,7 +71,7 @@ The nearest value wins, so a grid can set `equal` inside an `auto` deck and the 
 
 ## Branding a slideset
 
-Lousix does not impose a title or brand on your deck. The slideset owns all of it, in its own `index.html`:
+The slideset sets its own title and brand in its `index.html`:
 
 | What | Where |
 | --- | --- |
@@ -79,7 +81,7 @@ Lousix does not impose a title or brand on your deck. The slideset owns all of i
 | Default theme and mode | `data-theme` and `data-theme-mode` on `<html>` (a visitor's saved choice in `localStorage` wins) |
 | Default aspect ratio | `data-aspect` on `<html>` (`4:3`, `16:10` or `16:9`; omit for free; a saved choice wins here too) |
 
-The bundled `senac` theme is one theme among nine, not the identity of the library.
+Four themes carry an institution's name and **replace the top-bar logo text while active**: `senac` (Faculdade SENAC/PE), `cissaers` (CISSA/CESAR), `esudus` (ESUDA) and `cesarius` (CESAR). The other five keep your `.logo` text. The tag beside the logo is filled with a short form of the first slide's `h1`/`h2` unless you provide your own `.version-tag`.
 
 ## Keyboard shortcuts
 
