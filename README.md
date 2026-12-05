@@ -81,7 +81,7 @@ The slideset sets its own title and brand in its `index.html`:
 | Default theme and mode | `data-theme` and `data-theme-mode` on `<html>` (a visitor's saved choice in `localStorage` wins) |
 | Default aspect ratio | `data-aspect` on `<html>` (`4:3`, `16:10` or `16:9`; omit for free; a saved choice wins here too) |
 
-Four themes carry an institution's name and **replace the top-bar logo text while active**: `senac` (Faculdade SENAC/PE), `cissaers` (CISSA/CESAR), `esudus` (ESUDA) and `cesarius` (CESAR). The other five keep your `.logo` text. The tag beside the logo is filled with a short form of the first slide's `h1`/`h2` unless you provide your own `.version-tag`.
+Four themes carry an institution's name and **replace the top-bar logo text while active**: `senac` (Faculdade SENAC/PE), `cissaers` (CISSA/CESAR), `esudus` (ESUDA) and `cesarius` (CESAR). The other five (`cyber`, `nord`, `dracula`, `academic`, `synthwave`) keep your `.logo` text; if it is empty, `Lousix` or the old `Slide Library` placeholder, they show **Lousix** with a link to the library's repository. The tag beside the logo is filled with a short form of the first slide's `h1`/`h2` unless you provide your own `.version-tag`.
 
 ## Keyboard shortcuts
 
@@ -145,3 +145,13 @@ Decks opened from disk (`file://`) are never counted. If the page already has it
 ## Contributing
 
 Work happens through pull requests against `main`, with Conventional Commit titles (`fix(print): …`, `feat(theme): …`).
+
+## License
+
+Copyright (C) 2026 Fabio Chicout and Pedro H G Liberal.
+
+Lousix is free software under the [GNU General Public License, version 3](LICENSE) (`GPL-3.0-only`). It comes with no warranty. If you distribute Lousix or a modified version, you must do so under the same license and make the source available.
+
+Bundled third-party code keeps its own license: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+The license covers the software. It grants no right to use the names, logos or visual identity of SENAC, CISSA, CESAR, ESUDA or any other institution that a theme refers to.

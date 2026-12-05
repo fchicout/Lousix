@@ -106,7 +106,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 - **Equal heights:** cards side by side in a grid stretch to the same height. Use `data-card-height="auto"` on the grid, slide or `<html>` to size them by content.
 - **Code:** highlighting is bundled for `javascript`, `python`, `java`, `c`, `cpp`, `csharp`, `markup`/`html`. A block without a `language-*` class is highlighted as JavaScript, so use `language-none` for shell, YAML or plain text. Escape `<` and `&`.
 - **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice wins over both, so **every slide must read well in light and dark**.
-- **Top bar:** while the theme is `senac`, `cissaers`, `esudus` or `cesarius`, that theme's institution name **replaces your `.logo` text**. The tag beside it is filled with a short form of the first slide's `h1`/`h2`, unless you add your own `<span class="version-tag">`.
+- **Top bar:** while the theme is `senac`, `cissaers`, `esudus` or `cesarius`, that theme's institution name **replaces your `.logo` text**. Under the other themes your text is kept; an empty logo or `Slide Library` becomes a **Lousix** link. The tag beside it is filled with a short form of the first slide's `h1`/`h2`, unless you add your own `<span class="version-tag">`.
 - **Aspect ratio:** `data-aspect="16:9"`, `16:10` or `4:3` on `<html>`; omit it to follow the screen.
 - **Deep links:** `deck.html#3` opens slide 3. While presenting, `G` asks for a slide number and jumps there.
 - **Analytics:** only when the owner asks. Use `data-matomo-url` and `data-matomo-site-id` (see `README.md`); never paste a tracker snippet as well, and never guess the server address or site ID.
@@ -175,3 +175,7 @@ Then open the deck in a browser and check, saying in the pull request what you d
 - Branch from `main`; never commit to `main` directly.
 - Conventional Commit titles: `feat(theme): …`, `fix(print): …`, `docs: …`.
 - Describe the user-visible effect in the pull request. Merge only when the owner asks.
+
+## License
+
+`GPL-3.0-only` (see `LICENSE`). Keep the copyright and SPDX headers. Only add third-party code whose license is compatible with GPLv3, and record it in `THIRD_PARTY_NOTICES.md`. The public mirror is https://github.com/fchicout/Lousix ; development and pull requests happen on Forgejo.
