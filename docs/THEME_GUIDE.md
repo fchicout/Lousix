@@ -219,7 +219,7 @@ Os temas entram no bundle em ordem alfabética; o *core* sempre vem primeiro.
 No arquivo `script.js`, adicione o identificador ao array `THEMES` e defina seu nome amigável no objeto `THEME_LABELS`:
 
 ```javascript
-const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'emerald'];
+const THEMES = ['senac', 'cyber', 'nord', 'dracula', 'academic', 'synthwave', 'cissaers', 'esudus', 'cesarius', 'emerald'];
 
 const THEME_LABELS = {
   senac: 'SENAC',
@@ -228,7 +228,19 @@ const THEME_LABELS = {
   dracula: 'Dracula Vampire',
   academic: 'Academic Oxford',
   synthwave: 'Synthwave 80s Neon',
+  cissaers: 'CISSAERS',
+  esudus: 'ESUDUS',
+  cesarius: 'CESARIUS',
   emerald: 'Emerald Forest & Mint'
+};
+```
+
+Se o tema representa uma instituição, adicione também o nome da barra superior em `THEME_LOGOS`. Enquanto o tema estiver ativo, ele **substitui** o texto de `.logo` do deck; temas sem entrada mantêm o texto do deck.
+
+```javascript
+const THEME_LOGOS = {
+  // ...entradas existentes...
+  emerald: '<span class="logo-accent">Emerald</span> Lab'
 };
 ```
 
