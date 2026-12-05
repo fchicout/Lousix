@@ -108,7 +108,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 - **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice wins over both, so **every slide must read well in light and dark**.
 - **Top bar:** while the theme is `senac`, `cissaers`, `esudus` or `cesarius`, that theme's institution name **replaces your `.logo` text**. The tag beside it is filled with a short form of the first slide's `h1`/`h2`, unless you add your own `<span class="version-tag">`.
 - **Aspect ratio:** `data-aspect="16:9"`, `16:10` or `4:3` on `<html>`; omit it to follow the screen.
-- **Deep links:** `deck.html#3` opens slide 3.
+- **Deep links:** `deck.html#3` opens slide 3. While presenting, `G` asks for a slide number and jumps there.
 - **Analytics:** only when the owner asks. Use `data-matomo-url` and `data-matomo-site-id` (see `README.md`); never paste a tracker snippet as well, and never guess the server address or site ID.
 
 ### Colors, SVG and math
