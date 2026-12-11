@@ -95,6 +95,7 @@ Press `?` in a deck for the full list.
 | `L` / `D` / `C` | Laser / pen / clear pen |
 | `T` / `Shift+T` | Toggle light-dark / cycle theme |
 | `A` | Cycle aspect ratio |
+| `+` / `-` / `0` | Increase / decrease / reset font size (80%–140%) |
 | `P` | Print preview and PDF export |
 | `.` | Blackout |
 | `Z` | Zoom a figure or code block |
