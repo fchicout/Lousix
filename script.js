@@ -98,6 +98,10 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>A</kbd></td>
           </tr>
           <tr>
+            <td class="shortcut-desc">Aumentar / Diminuir / Resetar Fonte</td>
+            <td class="shortcut-keys"><kbd>+</kbd><kbd>-</kbd><kbd>0</kbd></td>
+          </tr>
+          <tr>
             <td class="shortcut-desc">Modo Impressão / Exportar PDF</td>
             <td class="shortcut-keys"><kbd>P</kbd></td>
           </tr>
@@ -347,6 +351,56 @@ document.addEventListener('DOMContentLoaded', () => {
   } catch (e) {
     applyAspect(document.documentElement.getAttribute('data-aspect') || 'auto', false);
   }
+
+  // Font Size Engine (Keyboard shortcuts: + / =, - / _, 0 and optional buttons)
+  const MIN_FONT_SCALE = 0.8;
+  const MAX_FONT_SCALE = 1.4;
+  const FONT_STEP = 0.1;
+  let currentFontScale = 1;
+  const btnFontDown = document.getElementById('btn-font-down');
+  const btnFontUp = document.getElementById('btn-font-up');
+  const btnFontReset = document.getElementById('btn-font-reset');
+
+  function applyFontScale(scale, showNotification = false) {
+    const clamped = Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, Number(scale) || 1));
+    currentFontScale = Math.round(clamped * 10) / 10;
+
+    if (currentFontScale === 1) {
+      document.documentElement.style.removeProperty('--slide-font-scale');
+    } else {
+      document.documentElement.style.setProperty('--slide-font-scale', String(currentFontScale));
+    }
+
+    if (btnFontDown) btnFontDown.disabled = currentFontScale <= MIN_FONT_SCALE;
+    if (btnFontUp) btnFontUp.disabled = currentFontScale >= MAX_FONT_SCALE;
+
+    try {
+      localStorage.setItem('slide_font_scale', String(currentFontScale));
+    } catch (e) {}
+
+    if (showNotification) {
+      showThemeToast(`Aa Fonte <strong>${Math.round(currentFontScale * 100)}%</strong>`);
+    }
+  }
+
+  function changeFontScale(delta) {
+    applyFontScale(currentFontScale + delta, true);
+  }
+
+  function resetFontScale() {
+    applyFontScale(1, true);
+  }
+
+  if (btnFontDown) btnFontDown.addEventListener('click', () => changeFontScale(-FONT_STEP));
+  if (btnFontUp) btnFontUp.addEventListener('click', () => changeFontScale(FONT_STEP));
+  if (btnFontReset) btnFontReset.addEventListener('click', resetFontScale);
+
+  try {
+    const savedScale = parseFloat(localStorage.getItem('slide_font_scale'));
+    if (!Number.isNaN(savedScale)) {
+      applyFontScale(savedScale, false);
+    }
+  } catch (e) {}
 
   // Toggle Black Screen (Period Key)
   function toggleBlackScreen() {
@@ -1640,6 +1694,26 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'A':
         e.preventDefault();
         cycleAspect();
+        break;
+
+      case '+':
+      case '=':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
+        e.preventDefault();
+        changeFontScale(FONT_STEP);
+        break;
+
+      case '-':
+      case '_':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
+        e.preventDefault();
+        changeFontScale(-FONT_STEP);
+        break;
+
+      case '0':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
+        e.preventDefault();
+        resetFontScale();
         break;
 
       case 't':

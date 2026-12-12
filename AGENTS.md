@@ -41,6 +41,8 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
     <header class="top-bar">
       <div class="logo"><span class="logo-accent">Course</span> name</div>
       <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button class="btn-ctrl" id="btn-font-down">A-</button>
+        <button class="btn-ctrl" id="btn-font-up">A+</button>
         <button class="btn-ctrl" id="btn-aspect">Aspect (A)</button>
         <button class="btn-ctrl" id="btn-theme">Light / Dark (T)</button>
         <div class="badge-delivery">Short badge</div>
@@ -108,6 +110,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 - **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice wins over both, so **every slide must read well in light and dark**.
 - **Top bar:** while the theme is `senac`, `cissaers`, `esudus` or `cesarius`, that theme's institution name **replaces your `.logo` text**. Under the other themes your text is kept; an empty logo or `Slide Library` becomes a **Lousix** link. The tag beside it is filled with a short form of the first slide's `h1`/`h2`, unless you add your own `<span class="version-tag">`.
 - **Aspect ratio:** `data-aspect="16:9"`, `16:10` or `4:3` on `<html>`; omit it to follow the screen.
+- **Font size:** `+` / `=` increases, `-` / `_` decreases, `0` resets (`80%`–`140%`, saved in `slide_font_scale`). Optional top-bar buttons `#btn-font-down`, `#btn-font-up`, `#btn-font-reset`.
 - **Deep links:** `deck.html#3` opens slide 3. While presenting, `G` asks for a slide number and jumps there.
 - **Analytics:** only when the owner asks. Use `data-matomo-url` and `data-matomo-site-id` (see `README.md`); never paste a tracker snippet as well, and never guess the server address or site ID.
 
