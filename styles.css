@@ -18,7 +18,7 @@
 }
 
 html {
-  font-size: calc(16px * var(--slide-font-scale, 1));
+  font-size: calc(100% * var(--slide-font-scale, 1));
 }
 
 html, body {

@@ -1698,17 +1698,20 @@ document.addEventListener('DOMContentLoaded', () => {
 
       case '+':
       case '=':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         changeFontScale(FONT_STEP);
         break;
 
       case '-':
       case '_':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         changeFontScale(-FONT_STEP);
         break;
 
       case '0':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         resetFontScale();
         break;
