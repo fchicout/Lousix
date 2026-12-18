@@ -104,6 +104,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 
 - **Zoom steps:** `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and `[data-zoomable]` become sub-steps in document order. Only the outermost counts, so do not wrap a whole slide in one card.
 - **Mouse:** right click advances; left click outside cards, code and controls goes **back**. Put interactive content inside `a` or `button`.
+- **Pen:** `D` draws with the left button, over a slide or over the blackout (`.`). Each keeps its own drawing and `C` clears the one in view.
 - **Overflow:** a slide that is too full scrolls; nothing shrinks it. Split the slide instead of reducing font sizes.
 - **Equal heights:** cards side by side in a grid stretch to the same height. Use `data-card-height="auto"` on the grid, slide or `<html>` to size them by content.
 - **Code:** highlighting is bundled for `javascript`, `python`, `java`, `c`, `cpp`, `csharp`, `markup`/`html`. A block without a `language-*` class is highlighted as JavaScript, so use `language-none` for shell, YAML or plain text. Escape `<` and `&`.

@@ -1234,6 +1234,16 @@ body.drawing-mode .annotation-canvas {
   cursor: crosshair;
 }
 
+/* Ink for the blank screen: above .black-screen-overlay, shown only with it */
+.annotation-canvas-blank {
+  display: none;
+  z-index: 1001;
+}
+
+.black-screen-overlay.active ~ .annotation-canvas-blank {
+  display: block;
+}
+
 /* Modals & Overlays */
 .shortcuts-modal-overlay, .black-screen-overlay {
   position: fixed;
