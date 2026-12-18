@@ -92,7 +92,7 @@ Press `?` in a deck for the full list.
 | `→` `↓` `Space` `PgDn` / `←` `↑` `PgUp` | Next / previous step or slide |
 | `G` | Go to a slide by number |
 | `N` | Presenter notes |
-| `L` / `D` / `C` | Laser / pen / clear pen |
+| `L` / `D` / `C` | Laser / pen / clear pen. The pen also writes on the blackout, which keeps its own drawing; `C` clears the one in view |
 | `T` / `Shift+T` | Toggle light-dark / cycle theme |
 | `A` | Cycle aspect ratio |
 | `+` / `-` / `0` | Increase / decrease / reset font size (80%–140%) |

@@ -1047,24 +1047,31 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.appendChild(annotationCanvas);
   }
 
-  const ctx = annotationCanvas.getContext('2d');
+  // The blank screen ('.') has its own ink layer, stacked above it, so slide
+  // annotations stay hidden while blanked and each surface keeps its drawing.
+  const blankCanvas = document.createElement('canvas');
+  blankCanvas.className = 'annotation-canvas annotation-canvas-blank';
+  document.body.appendChild(blankCanvas);
+
+  const inkCanvases = [annotationCanvas, blankCanvas];
+  const isBlanked = () => blackScreenOverlay.classList.contains('active');
   let isDrawing = false;
 
-  function resizeAnnotationCanvas() {
+  function resizeAnnotationCanvas(canvas) {
     const width = window.innerWidth;
     const height = window.innerHeight;
-    if (annotationCanvas.width === width && annotationCanvas.height === height) return;
+    if (canvas.width === width && canvas.height === height) return;
     // Resizing a canvas wipes it, so keep a copy and draw it back scaled to the new size
     const snapshot = document.createElement('canvas');
-    snapshot.width = annotationCanvas.width;
-    snapshot.height = annotationCanvas.height;
-    snapshot.getContext('2d').drawImage(annotationCanvas, 0, 0);
-    annotationCanvas.width = width;
-    annotationCanvas.height = height;
-    ctx.drawImage(snapshot, 0, 0, width, height);
+    snapshot.width = canvas.width;
+    snapshot.height = canvas.height;
+    snapshot.getContext('2d').drawImage(canvas, 0, 0);
+    canvas.width = width;
+    canvas.height = height;
+    canvas.getContext('2d').drawImage(snapshot, 0, 0, width, height);
   }
-  resizeAnnotationCanvas();
-  window.addEventListener('resize', resizeAnnotationCanvas);
+  inkCanvases.forEach(resizeAnnotationCanvas);
+  window.addEventListener('resize', () => inkCanvases.forEach(resizeAnnotationCanvas));
 
   const btnDrawToggle = document.getElementById('btn-draw') || document.getElementById('btn-toggle-draw');
   if (btnDrawToggle) {
@@ -1076,38 +1083,45 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function getStrokeColor() {
+    // The blank screen is black in every theme
+    if (isBlanked()) return '#F59E0B';
     return document.body.classList.contains('light-theme') ? '#0284C7' : '#F59E0B';
   }
 
-  annotationCanvas.addEventListener('mousedown', (e) => {
-    if (!document.body.classList.contains('drawing-mode')) return;
-    isDrawing = true;
-    ctx.beginPath();
-    ctx.moveTo(e.clientX, e.clientY);
-    ctx.strokeStyle = getStrokeColor();
-    ctx.lineWidth = 4;
-    ctx.lineCap = 'round';
-    ctx.lineJoin = 'round';
-  });
+  inkCanvases.forEach((canvas) => {
+    const ctx = canvas.getContext('2d');
 
-  annotationCanvas.addEventListener('mousemove', (e) => {
-    if (!isDrawing || !document.body.classList.contains('drawing-mode')) return;
-    ctx.lineTo(e.clientX, e.clientY);
-    ctx.stroke();
-  });
+    canvas.addEventListener('mousedown', (e) => {
+      // Left button only: right click keeps advancing the deck
+      if (e.button !== 0 || !document.body.classList.contains('drawing-mode')) return;
+      isDrawing = true;
+      ctx.beginPath();
+      ctx.moveTo(e.clientX, e.clientY);
+      ctx.strokeStyle = getStrokeColor();
+      ctx.lineWidth = 4;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+    });
 
-  annotationCanvas.addEventListener('mouseup', () => { isDrawing = false; });
-  annotationCanvas.addEventListener('mouseleave', () => { isDrawing = false; });
+    canvas.addEventListener('mousemove', (e) => {
+      if (!isDrawing || !document.body.classList.contains('drawing-mode')) return;
+      ctx.lineTo(e.clientX, e.clientY);
+      ctx.stroke();
+    });
+
+    canvas.addEventListener('mouseup', () => { isDrawing = false; });
+    canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+  });
 
   const btnClearDraw = document.getElementById('btn-clear') || document.getElementById('btn-clear-draw');
   if (btnClearDraw) {
     btnClearDraw.addEventListener('click', clearCanvas);
   }
 
+  // Clears only the surface in view
   function clearCanvas() {
-    if (ctx && annotationCanvas) {
-      ctx.clearRect(0, 0, annotationCanvas.width, annotationCanvas.height);
-    }
+    const canvas = isBlanked() ? blankCanvas : annotationCanvas;
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
   }
 
   // --------------------------------------------------------------------------
@@ -1276,7 +1290,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     if (document.body.classList.contains('print-mode')) return;
     if (e.button !== 0) return;
-    if (e.target.closest('.shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, .card, .uml-container, .uml-box, .code-container, .btn-ctrl, button, a, input, select, textarea')) return;
+    if (e.target.closest('.annotation-canvas, .shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, .card, .uml-container, .uml-box, .code-container, .btn-ctrl, button, a, input, select, textarea')) return;
 
     prevStep();
   });
