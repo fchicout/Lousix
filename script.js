@@ -86,6 +86,18 @@ document.addEventListener('DOMContentLoaded', () => {
             <td class="shortcut-keys"><kbd>C</kbd></td>
           </tr>
           <tr>
+            <td class="shortcut-desc">Cor da Caneta (ou botão direito da caneta)</td>
+            <td class="shortcut-keys"><kbd>K</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Apagar um Traço (com a caneta ligada)</td>
+            <td class="shortcut-keys"><kbd>Botão do meio</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Salvar Captura de Tela (PNG)</td>
+            <td class="shortcut-keys"><kbd>S</kbd></td>
+          </tr>
+          <tr>
             <td class="shortcut-desc">Alternar Modo Claro / Escuro</td>
             <td class="shortcut-keys"><kbd>T</kbd></td>
           </tr>
@@ -1055,20 +1067,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const inkCanvases = [annotationCanvas, blankCanvas];
   const isBlanked = () => blackScreenOverlay.classList.contains('active');
-  let isDrawing = false;
+  const visibleCanvas = () => (isBlanked() ? blankCanvas : annotationCanvas);
+
+  // Ink is kept as lines, not just pixels, so the eraser can remove a whole line.
+  // Points are fractions of the window, so drawings follow a resize.
+  const inkLines = new Map(inkCanvases.map((canvas) => [canvas, []]));
+  let currentLine = null;
+
+  function drawSegment(canvas, color, from, to) {
+    const ctx = canvas.getContext('2d');
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    ctx.beginPath();
+    ctx.moveTo(from[0] * canvas.width, from[1] * canvas.height);
+    ctx.lineTo(to[0] * canvas.width, to[1] * canvas.height);
+    ctx.stroke();
+  }
+
+  function redrawCanvas(canvas) {
+    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    inkLines.get(canvas).forEach(({ color, points }) => {
+      for (let i = 1; i < points.length; i++) drawSegment(canvas, color, points[i - 1], points[i]);
+    });
+  }
 
   function resizeAnnotationCanvas(canvas) {
     const width = window.innerWidth;
     const height = window.innerHeight;
     if (canvas.width === width && canvas.height === height) return;
-    // Resizing a canvas wipes it, so keep a copy and draw it back scaled to the new size
-    const snapshot = document.createElement('canvas');
-    snapshot.width = canvas.width;
-    snapshot.height = canvas.height;
-    snapshot.getContext('2d').drawImage(canvas, 0, 0);
     canvas.width = width;
     canvas.height = height;
-    canvas.getContext('2d').drawImage(snapshot, 0, 0, width, height);
+    redrawCanvas(canvas);
   }
   inkCanvases.forEach(resizeAnnotationCanvas);
   window.addEventListener('resize', () => inkCanvases.forEach(resizeAnnotationCanvas));
@@ -1082,36 +1113,163 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.toggle('drawing-mode');
   }
 
+  // --------------------------------------------------------------------------
+  // Pen colors: taken from the active theme (Shortcut 'K' or pen right button)
+  // --------------------------------------------------------------------------
+  let penColorIndex = 0;
+
+  function getPenColors() {
+    const root = document.documentElement;
+    const blanked = isBlanked();
+    const wasLight = document.body.classList.contains('light-theme');
+    const mode = root.getAttribute('data-theme-mode');
+    // The blank screen is black in every theme: read the theme's dark palette.
+    // The attributes are restored before the browser paints.
+    if (blanked) {
+      root.setAttribute('data-theme-mode', 'dark');
+      document.body.classList.remove('light-theme');
+    }
+    const style = getComputedStyle(document.body);
+    const names = ['--primary-teal', '--secondary-amber', '--secondary-emerald',
+      '--accent-purple', '--danger-red', '--text-main'];
+    // On a dark surface the accent color comes first, as the pen always has
+    if (blanked || !wasLight) [names[0], names[1]] = [names[1], names[0]];
+    const colors = [...new Set(names.map((n) => style.getPropertyValue(n).trim()).filter(Boolean))];
+    if (blanked) {
+      root.setAttribute('data-theme-mode', mode);
+      document.body.classList.toggle('light-theme', wasLight);
+    }
+    return colors.length ? colors : ['#F59E0B'];
+  }
+
   function getStrokeColor() {
-    // The blank screen is black in every theme
-    if (isBlanked()) return '#F59E0B';
-    return document.body.classList.contains('light-theme') ? '#0284C7' : '#F59E0B';
+    const colors = getPenColors();
+    return colors[penColorIndex % colors.length];
+  }
+
+  function cyclePenColor() {
+    const colors = getPenColors();
+    penColorIndex = (penColorIndex + 1) % colors.length;
+    showThemeToast(`🖊️ Cor da caneta <span style="display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;background:${colors[penColorIndex]}"></span> ${penColorIndex + 1}/${colors.length}`);
+  }
+
+  // --------------------------------------------------------------------------
+  // Pen input. A tablet pen reports its tip as the left button (bit 1), one
+  // barrel button as right (bit 2) and the other as middle (bit 4).
+  // --------------------------------------------------------------------------
+  const ERASER_RADIUS = 10; // px
+  let lastButtons = 0;
+  let lastPoint = null;
+
+  // Distance from point p to the segment a-b
+  function segmentDistance(p, a, b) {
+    const dx = b[0] - a[0];
+    const dy = b[1] - a[1];
+    const lengthSq = dx * dx + dy * dy;
+    const t = lengthSq ? Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / lengthSq)) : 0;
+    return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy);
+  }
+
+  // Remove every line the cursor touched on its way from one position to the next
+  function eraseAlong(canvas, from, to) {
+    const steps = Math.max(1, Math.ceil(Math.hypot(to[0] - from[0], to[1] - from[1]) / (ERASER_RADIUS / 2)));
+    const path = Array.from({ length: steps + 1 }, (_, i) =>
+      [from[0] + (to[0] - from[0]) * i / steps, from[1] + (to[1] - from[1]) * i / steps]);
+    const px = ([x, y]) => [x * canvas.width, y * canvas.height];
+    const lines = inkLines.get(canvas);
+    const kept = lines.filter(({ points }) => !points.some((point, i) =>
+      i > 0 && path.some((p) => segmentDistance(p, px(points[i - 1]), px(point)) <= ERASER_RADIUS)));
+    if (kept.length === lines.length) return;
+    inkLines.set(canvas, kept);
+    redrawCanvas(canvas);
+  }
+
+  function handlePen(canvas, e) {
+    if (!document.body.classList.contains('drawing-mode')) return;
+    const pressed = e.buttons & ~lastButtons;
+    lastButtons = e.buttons;
+    const here = [e.clientX, e.clientY];
+    const point = [e.clientX / canvas.width, e.clientY / canvas.height];
+
+    if (pressed & 2) cyclePenColor();
+
+    if (e.buttons & 4) { // eraser: works hovering or touching
+      currentLine = null;
+      eraseAlong(canvas, pressed & 4 || !lastPoint ? here : lastPoint, here);
+    } else if (e.type === 'pointerdown' && e.button === 0) {
+      currentLine = { canvas, color: getStrokeColor(), points: [point] };
+    } else if (currentLine && currentLine.canvas === canvas && e.buttons & 1) {
+      const { color, points } = currentLine;
+      if (points.length === 1) inkLines.get(canvas).push(currentLine);
+      points.push(point);
+      drawSegment(canvas, color, points[points.length - 2], point);
+    } else {
+      currentLine = null;
+    }
+    lastPoint = here;
   }
 
   inkCanvases.forEach((canvas) => {
-    const ctx = canvas.getContext('2d');
-
-    canvas.addEventListener('mousedown', (e) => {
-      // Left button only: right click keeps advancing the deck
-      if (e.button !== 0 || !document.body.classList.contains('drawing-mode')) return;
-      isDrawing = true;
-      ctx.beginPath();
-      ctx.moveTo(e.clientX, e.clientY);
-      ctx.strokeStyle = getStrokeColor();
-      ctx.lineWidth = 4;
-      ctx.lineCap = 'round';
-      ctx.lineJoin = 'round';
+    ['pointerdown', 'pointermove', 'pointerup'].forEach((type) => {
+      canvas.addEventListener(type, (e) => handlePen(canvas, e));
     });
-
-    canvas.addEventListener('mousemove', (e) => {
-      if (!isDrawing || !document.body.classList.contains('drawing-mode')) return;
-      ctx.lineTo(e.clientX, e.clientY);
-      ctx.stroke();
+    canvas.addEventListener('pointerleave', () => {
+      currentLine = null;
+      lastPoint = null;
+      lastButtons = 0;
     });
-
-    canvas.addEventListener('mouseup', () => { isDrawing = false; });
-    canvas.addEventListener('mouseleave', () => { isDrawing = false; });
+    // Keep the middle button from starting the browser's autoscroll
+    canvas.addEventListener('mousedown', (e) => e.preventDefault());
   });
+
+  // --------------------------------------------------------------------------
+  // Screenshot (Shortcut 'S'): the browser asks once which tab to capture, then
+  // every later shot reuses that permission until the page is closed.
+  // --------------------------------------------------------------------------
+  let captureVideo = null;
+  let capturing = false;
+
+  async function saveScreenshot() {
+    if (capturing) return;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+      showThemeToast('📷 Este navegador não permite captura de tela');
+      return;
+    }
+    capturing = true;
+    try {
+      if (!captureVideo || !captureVideo.srcObject.active) {
+        // Without a size request the browser may hand over a downscaled picture
+        const video = {
+          width: { ideal: Math.round(window.innerWidth * window.devicePixelRatio) },
+          height: { ideal: Math.round(window.innerHeight * window.devicePixelRatio) }
+        };
+        const stream = await navigator.mediaDevices.getDisplayMedia({ video, audio: false, preferCurrentTab: true });
+        captureVideo = document.createElement('video');
+        captureVideo.muted = true;
+        captureVideo.srcObject = stream;
+        await captureVideo.play();
+      }
+      themeToast.classList.remove('show');
+      await new Promise((resolve) => setTimeout(resolve, 500)); // let the notice fade out of the picture
+      const shot = document.createElement('canvas');
+      shot.width = captureVideo.videoWidth;
+      shot.height = captureVideo.videoHeight;
+      shot.getContext('2d').drawImage(captureVideo, 0, 0);
+      const blob = await new Promise((resolve) => shot.toBlob(resolve, 'image/png'));
+      const stamp = new Date().toLocaleString('sv').replace(/\D/g, '');
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `slide-${String(currentSlideIndex + 1).padStart(2, '0')}-${stamp}.png`;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      showThemeToast(`📷 <strong>${link.download}</strong> salvo`);
+    } catch (e) {
+      console.warn(`Screenshot failed: ${e.message}`);
+      showThemeToast('📷 Captura cancelada ou não permitida');
+    } finally {
+      capturing = false;
+    }
+  }
 
   const btnClearDraw = document.getElementById('btn-clear') || document.getElementById('btn-clear-draw');
   if (btnClearDraw) {
@@ -1120,8 +1278,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Clears only the surface in view
   function clearCanvas() {
-    const canvas = isBlanked() ? blankCanvas : annotationCanvas;
-    canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    const canvas = visibleCanvas();
+    currentLine = null;
+    inkLines.set(canvas, []);
+    redrawCanvas(canvas);
   }
 
   // --------------------------------------------------------------------------
@@ -1283,6 +1443,8 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('contextmenu', (e) => {
     if (document.body.classList.contains('print-mode')) return;
     e.preventDefault();
+    // With the pen on, its right button changes color instead of advancing
+    if (document.body.classList.contains('drawing-mode') && e.target.closest('.annotation-canvas')) return;
     nextStep();
   });
 
@@ -1702,6 +1864,20 @@ document.addEventListener('DOMContentLoaded', () => {
       case 'C':
         e.preventDefault();
         clearCanvas();
+        break;
+
+      case 'k':
+      case 'K':
+        if (e.ctrlKey || e.metaKey || e.altKey) break;
+        e.preventDefault();
+        cyclePenColor();
+        break;
+
+      case 's':
+      case 'S':
+        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave "save page" to the browser
+        e.preventDefault();
+        saveScreenshot();
         break;
 
       case 'a':
