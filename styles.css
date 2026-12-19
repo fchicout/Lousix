@@ -1232,6 +1232,7 @@ body.laser-active .laser-pointer { display: block; }
 body.drawing-mode .annotation-canvas {
   pointer-events: auto;
   cursor: crosshair;
+  touch-action: none; /* a pen stroke must not scroll or be cancelled */
 }
 
 /* Ink for the blank screen: above .black-screen-overlay, shown only with it */

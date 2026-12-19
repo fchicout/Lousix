@@ -93,6 +93,8 @@ Press `?` in a deck for the full list.
 | `G` | Go to a slide by number |
 | `N` | Presenter notes |
 | `L` / `D` / `C` | Laser / pen / clear pen. The pen also writes on the blackout, which keeps its own drawing; `C` clears the one in view |
+| `K` | Next pen color, from the current theme |
+| `S` | Save a screenshot (PNG). The browser asks once for permission to capture the tab |
 | `T` / `Shift+T` | Toggle light-dark / cycle theme |
 | `A` | Cycle aspect ratio |
 | `+` / `-` / `0` | Increase / decrease / reset font size (80%–140%) |
@@ -102,6 +104,18 @@ Press `?` in a deck for the full list.
 | `M` | Magnifier |
 | `F` / `F5` | Fullscreen |
 | `Esc` | Close overlay, zoom, laser or pen |
+
+## Drawing tablet
+
+With the pen on (`D`), a pen with two barrel buttons works like this:
+
+| Pen input | Action |
+| --- | --- |
+| Tip | Draw |
+| Button reporting as **middle** click, held over a line (touching or hovering) | Erase that whole line |
+| Button reporting as **right** click | Next color |
+
+A mouse works the same way. Tablet keys never reach the browser as such: in your system's tablet settings, assign them the shortcuts above (for example `D`, `C`, `K`, `S`).
 
 ## Themes and CSS
 
