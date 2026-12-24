@@ -103,12 +103,13 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 ### Behaviour that affects authoring
 
 - **Zoom steps:** `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and `[data-zoomable]` become sub-steps in document order. Only the outermost counts, so do not wrap a whole slide in one card.
+- **Keyboard:** combinations with `Ctrl`, `Cmd` or `Alt` go to the browser, and keys typed in `input`, `textarea`, `select` or `contenteditable` are ignored.
 - **Mouse:** right click advances; left click outside cards, code and controls goes **back**. Put interactive content inside `a` or `button`.
 - **Pen:** `D` draws with the left button, over a slide or over the blackout (`.`). Each keeps its own drawing and `C` clears the one in view. With the pen on, the middle button erases the line under the cursor and the right button (or `K`) picks the next theme color, so right click does not advance. `S` saves a screenshot.
 - **Overflow:** a slide that is too full scrolls; nothing shrinks it. Split the slide instead of reducing font sizes.
 - **Equal heights:** cards side by side in a grid stretch to the same height. Use `data-card-height="auto"` on the grid, slide or `<html>` to size them by content.
 - **Code:** highlighting is bundled for `javascript`, `python`, `java`, `c`, `cpp`, `csharp`, `markup`/`html`. A block without a `language-*` class is highlighted as JavaScript, so use `language-none` for shell, YAML or plain text. Escape `<` and `&`.
-- **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice wins over both, so **every slide must read well in light and dark**.
+- **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice (stored only when they change it) wins over both, so **every slide must read well in light and dark**.
 - **Top bar:** while the theme is `senac`, `cissaers`, `esudus` or `cesarius`, that theme's institution name **replaces your `.logo` text**. Under the other themes your text is kept; an empty logo or `Slide Library` becomes a **Lousix** link. The tag beside it is filled with a short form of the first slide's `h1`/`h2`, unless you add your own `<span class="version-tag">`.
 - **Aspect ratio:** `data-aspect="16:9"`, `16:10` or `4:3` on `<html>`; omit it to follow the screen.
 - **Font size:** `+` / `=` increases, `-` / `_` decreases, `0` resets (`80%`–`140%`, saved in `slide_font_scale`). Optional top-bar buttons `#btn-font-down`, `#btn-font-up`, `#btn-font-reset`.

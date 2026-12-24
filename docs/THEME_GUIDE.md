@@ -1,5 +1,5 @@
 # 🎨 Guia de Criação de Temas (Theme Development Guide)
-## SENAC HTML Slide Library · Multi-Theme Presentation Engine (v3.0.0)
+## Lousix · Multi-Theme Presentation Engine
 
 Este guia orienta o desenvolvimento e integração de **novos temas visuais** na biblioteca `Lousix` (antes `html-slide-library`), sem a necessidade de alterar ou refatorar o template HTML dos slides existentes.
 
