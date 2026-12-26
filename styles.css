@@ -195,6 +195,27 @@ html, body {
   transition: background var(--transition-fast, 0.25s ease), border-color var(--transition-fast, 0.25s ease);
 }
 
+/* Video controls, added to the bar only while the slide in view has a video */
+.video-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.video-controls[hidden] {
+  display: none;
+}
+.video-controls .btn-ctrl {
+  min-width: 2.6rem;
+  justify-content: center;
+}
+.video-time {
+  font-family: var(--font-mono, 'Fira Code', monospace);
+  font-size: 0.85rem;
+  color: var(--text-muted, #94A3B8);
+  min-width: 6.5rem;
+  text-align: center;
+}
+
 .controls-left, .controls-right {
   display: flex;
   align-items: center;
@@ -370,6 +391,7 @@ html, body {
 .slide.zoom-mode .uml-relation,
 .slide.zoom-mode .figure-container,
 .slide.zoom-mode figure,
+.slide.zoom-mode video:not(.focused-target, .focused-target video),
 .slide.zoom-mode [data-zoomable] {
   opacity: 0.15;
   filter: blur(6px) grayscale(60%);
@@ -393,6 +415,7 @@ html, body {
 .slide.zoom-mode .flow-step.focused-target,
 .slide.zoom-mode .figure-container.focused-target,
 .slide.zoom-mode figure.focused-target,
+.slide.zoom-mode video.focused-target,
 .slide.zoom-mode [data-zoomable].focused-target {
   opacity: 1 !important;
   filter: none !important;
@@ -406,6 +429,11 @@ html, body {
               border-color 0.4s ease,
               box-shadow 0.4s ease,
               background 0.4s ease;
+}
+
+/* z-index needs a positioned box: without it, dimmed blocks can paint over a zoomed video */
+.slide.zoom-mode video.focused-target {
+  position: relative;
 }
 
 .slide.zoom-mode .figure-container.focused-target,

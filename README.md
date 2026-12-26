@@ -22,7 +22,7 @@ cd Lousix
 xdg-open index.html     # or just open the file in your browser
 ```
 
-`index.html` is an eight-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
+`index.html` is a nine-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
 
 **Writing a deck with an LLM?** Point it to [`AGENTS.md`](AGENTS.md): a deck skeleton, the full markup vocabulary, content rules and the checks to run.
 
@@ -60,6 +60,32 @@ Elements that become zoom sub-steps: `.card`, `.flow-step`, `.matrix-table`, `.t
 | `.presenter-layout` holding `.presenter-media` and a `.card` | Photo column and text column, stacked below 960px. In `.presenter-media`: `img.presenter-portrait`, and optionally `.presenter-qr-row` > `.presenter-qr-item` > `img.presenter-qr` + `.presenter-qr-label` |
 | `<div class="figure-card">` | A framed, centred image |
 | `.card.callout-teal`, `-amber`, `-emerald`, `-red` | A card with a callout's colored edge |
+
+## Video
+
+A `<video>` on a slide is a zoom step of its own, and it needs no extra markup:
+
+```html
+<video controls preload="metadata" playsinline>
+  <source src="figures/demo.mp4" type="video/mp4">
+</video>
+```
+
+A presenter remote's two buttons are enough. At the video's step:
+
+| State | Next (`→`, `PgDn`, right click, swipe) | Previous (`←`, `PgUp`) |
+| --- | --- | --- |
+| Not played yet | Play | Go back a step |
+| Playing | Pause | Rewind to the start |
+| Paused or finished | Move on | Rewind to the start |
+
+`V` plays or pauses from a keyboard, at any step. While the slide is in view, the bottom bar also has restart, back and forward 5s, play/pause, time, speed and fullscreen (`Z`). In fullscreen, `Space` or `V` plays and pauses, the left and right arrows seek 5s, `PgDn`/`PgUp` behave as Next and Previous above and then leave fullscreen.
+
+The video pauses when you leave its step or slide, blank the screen or open the print view. A click or swipe on it stays with the video. With several videos on a slide, the controls act on the one playing, else the one in the current step, else the last played or first. Embedded players (`<iframe>`, such as YouTube) are not controlled.
+
+Seeking (±5s, arrows, the browser's own progress bar) needs a server that answers range requests, or a deck opened from disk. `python3 -m http.server` does not, so there the ±5s buttons are greyed out; play, pause and restart still work.
+
+To keep videos out of the steps, so Next never plays them, add `data-video-step="off"` to `<html>`, a slide or the video's container.
 
 ## Size defaults
 
@@ -117,8 +143,9 @@ Press `?` in a deck for the full list. Keys pressed with `Ctrl`, `Cmd` or `Alt` 
 | `+` / `-` / `0` | Increase / decrease / reset font size (80%–140%) |
 | `P` | Print preview and PDF export |
 | `.` | Blackout |
-| `Z` | Zoom a figure or code block |
+| `Z` | Zoom a figure, video or code block |
 | `M` | Magnifier |
+| `V` | Play or pause the slide's video (at its step, Next and Previous drive it too) |
 | `F` / `F5` | Fullscreen |
 | `Esc` | Close overlay, zoom, laser or pen |
 

@@ -16,6 +16,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const btnPrint = document.getElementById('btn-print');
   const btnHelp = document.getElementById('btn-help') || document.getElementById('btn-shortcuts');
 
+  // A deck without an icon makes browsers ask the server for /favicon.ico and log a 404
+  if (!document.querySelector('link[rel~="icon"]')) {
+    const icon = document.createElement('link');
+    icon.rel = 'icon';
+    icon.href = 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="%230F172A"/><path d="M11 8v16h12v-4h-8V8z" fill="%23F59E0B"/></svg>';
+    document.head.appendChild(icon);
+  }
+
   let currentSlideIndex = 0;
   let currentSubStep = 0; // 0 = Full Overview, 1..N = Focus on Block N
   const totalSlides = slides.length;
@@ -128,6 +136,14 @@ document.addEventListener('DOMContentLoaded', () => {
           <tr>
             <td class="shortcut-desc">Lupa Circular de Ampliação na Figura</td>
             <td class="shortcut-keys"><kbd>Mouse</kbd><kbd>Scroll</kbd><kbd>M</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">No passo do vídeo: Próximo reproduz, pausa e segue; Anterior reinicia</td>
+            <td class="shortcut-keys"><kbd>→</kbd><kbd>←</kbd></td>
+          </tr>
+          <tr>
+            <td class="shortcut-desc">Vídeo: Reproduzir / Pausar</td>
+            <td class="shortcut-keys"><kbd>V</kbd></td>
           </tr>
           <tr>
             <td class="shortcut-desc">Alternar Tela Cheia (Fullscreen)</td>
@@ -418,7 +434,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (shortcutsOverlay.classList.contains('active')) {
       shortcutsOverlay.classList.remove('active');
     }
-    blackScreenOverlay.classList.toggle('active');
+    if (blackScreenOverlay.classList.toggle('active')) pauseVideos();
   }
 
   // Toggle Shortcuts Help Modal (?)
@@ -499,9 +515,13 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Get focusable blocks on a slide (.card, .flow-step, .matrix-table, .teams-code-box, .uml-box, .figure-container, figure, [data-zoomable])
+  // data-video-step="off" (on <html>, a slide or a video's container) keeps videos out of the steps
+  const videoStepsOn = (el) => !el.closest('[data-video-step="off"]');
+
   function getSlideBlocks(slide) {
     if (!slide) return [];
-    const all = Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box, .uml-box, .figure-container, figure, [data-zoomable]'));
+    const all = Array.from(slide.querySelectorAll('.card, .flow-step, .matrix-table, .teams-code-box, .uml-box, .figure-container, figure, [data-zoomable], video'))
+      .filter((el) => el.tagName !== 'VIDEO' || videoStepsOn(el));
     return all.filter((el, idx, arr) => {
       return !arr.some((other) => other !== el && other.contains(el));
     });
@@ -559,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (blockOffset.width <= 0 || blockOffset.height <= 0) return;
 
       const isUML = targetBlock.classList.contains('uml-box');
-      const isFig = targetBlock.classList.contains('figure-container') || targetBlock.tagName === 'FIGURE' || targetBlock.hasAttribute('data-zoomable');
+      const isFig = targetBlock.classList.contains('figure-container') || targetBlock.tagName === 'FIGURE' || targetBlock.tagName === 'VIDEO' || targetBlock.hasAttribute('data-zoomable');
       const marginY = isUML ? 15 : (isFig ? 20 : 25);
       const marginX = isUML ? 20 : (isFig ? 25 : 35);
 
@@ -719,8 +739,10 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    const videoInView = stepVideo();
     currentSlideIndex = index;
     currentSubStep = subStep;
+    leaveVideoStep(videoInView);
 
     slides.forEach((slide, i) => {
       slide.classList.remove('active', 'exit-forward', 'exit-backward');
@@ -753,6 +775,8 @@ document.addEventListener('DOMContentLoaded', () => {
       progressBarFill.style.width = `${percentage}%`;
     }
 
+    pauseVideos(activeSlide);
+    updateVideoBar();
     updatePresenterNotes(activeSlide);
     trackSlide(activeSlide, currentSlideIndex);
 
@@ -1284,6 +1308,166 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // --------------------------------------------------------------------------
+  // Video Controls (Next/Previous at the video's step, or 'V'): a bar shown while the
+  // slide in view has a <video>. Keys and buttons act on one video at a time.
+  // --------------------------------------------------------------------------
+  const VIDEO_SEEK = 5; // seconds
+  const VIDEO_SPEEDS = [1, 1.25, 1.5, 2, 0.75];
+  let lastVideo = null;
+
+  const slideVideos = () => (slides[currentSlideIndex] ? Array.from(slides[currentSlideIndex].querySelectorAll('video')) : []);
+  const fullscreenVideo = () => (document.fullscreenElement && document.fullscreenElement.tagName === 'VIDEO' ? document.fullscreenElement : null);
+
+  // The video of the zoom step in view, if that step holds one
+  function stepVideo() {
+    if (currentSubStep < 1) return null;
+    const block = getSlideBlocks(slides[currentSlideIndex])[currentSubStep - 1];
+    if (!block) return null;
+    const video = block.tagName === 'VIDEO' ? block : block.querySelector('video');
+    return video && videoStepsOn(video) ? video : null;
+  }
+
+  function currentVideo() {
+    const videos = slideVideos();
+    return fullscreenVideo() || videos.find((v) => !v.paused) || stepVideo() || (videos.includes(lastVideo) ? lastVideo : videos[0]) || null;
+  }
+
+  // Next and Previous are all a presenter remote has, so at a video step they
+  // drive the video first: Next plays, then pauses, then moves on; Previous
+  // rewinds, then moves back. Each returns true when it used the press.
+  const playedVideos = new WeakSet();
+
+  function advanceVideo() {
+    const video = stepVideo();
+    if (!video) return false;
+    if (!video.paused) {
+      video.pause();
+      return true;
+    }
+    if (playedVideos.has(video)) return false;
+    playedVideos.add(video); // even if playing fails, the next press moves on
+    video.play().catch(videoRefused);
+    return true;
+  }
+
+  function rewindVideo() {
+    const video = stepVideo();
+    if (!video || !playedVideos.has(video)) return false;
+    playedVideos.delete(video);
+    video.pause();
+    video.currentTime = 0;
+    return true;
+  }
+
+  function videoRefused(error) {
+    if (error.name !== 'AbortError') showThemeToast('▶ O vídeo não pôde ser reproduzido');
+  }
+
+  function toggleVideo() {
+    const video = currentVideo();
+    if (!video) return;
+    if (video.paused) video.play().catch(videoRefused);
+    else video.pause();
+  }
+
+  function seekVideo(seconds) {
+    const video = currentVideo();
+    if (video) video.currentTime = Math.min(video.duration || Infinity, Math.max(0, video.currentTime + seconds));
+  }
+
+  function restartVideo() {
+    const video = currentVideo();
+    if (video) video.currentTime = 0;
+  }
+
+  function cycleVideoSpeed() {
+    const video = currentVideo();
+    if (video) video.playbackRate = VIDEO_SPEEDS[(VIDEO_SPEEDS.indexOf(video.playbackRate) + 1) % VIDEO_SPEEDS.length];
+  }
+
+  function fullscreenCurrentVideo() {
+    const video = currentVideo();
+    if (video && video.requestFullscreen) video.requestFullscreen().catch(fullscreenRefused);
+  }
+
+  let videoBar = null;
+  const bottomBar = document.querySelector('.bottom-bar');
+  if (bottomBar && document.querySelector('.slide video')) {
+    videoBar = document.createElement('div');
+    videoBar.className = 'video-controls';
+    videoBar.setAttribute('role', 'group');
+    videoBar.setAttribute('aria-label', 'Controles de vídeo');
+    videoBar.hidden = true;
+    const button = (name, label, title, action) => {
+      const el = document.createElement('button');
+      el.type = 'button';
+      el.className = `btn-ctrl video-${name}`;
+      el.textContent = label;
+      el.title = title;
+      el.setAttribute('aria-label', title.replace(/ \(.*\)$/, '')); // the label is a symbol
+      el.addEventListener('click', () => { action(); updateVideoBar(); });
+      videoBar.appendChild(el);
+    };
+    button('restart', '⏮', 'Reiniciar vídeo', restartVideo);
+    button('back', `−${VIDEO_SEEK}s`, 'Voltar 5s', () => seekVideo(-VIDEO_SEEK));
+    button('play', '▶', 'Reproduzir / Pausar (V)', toggleVideo);
+    button('forward', `+${VIDEO_SEEK}s`, 'Avançar 5s', () => seekVideo(VIDEO_SEEK));
+    const time = document.createElement('span');
+    time.className = 'video-time';
+    videoBar.appendChild(time);
+    button('speed', '1×', 'Velocidade', cycleVideoSpeed);
+    button('fullscreen', '⛶', 'Vídeo em tela cheia (Z)', fullscreenCurrentVideo);
+    bottomBar.insertBefore(videoBar, bottomBar.querySelector('.controls-right'));
+  }
+
+  const clock = (seconds) => `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+  function updateVideoBar() {
+    if (!videoBar) return;
+    const video = currentVideo();
+    videoBar.hidden = !video;
+    if (!video) return;
+    // A server without range requests (python -m http.server) leaves a video unseekable
+    const stuck = video.readyState > 0 && !(video.seekable.length && video.seekable.end(video.seekable.length - 1) > 0);
+    videoBar.querySelectorAll('.video-back, .video-forward').forEach((el) => { el.disabled = stuck; });
+    const play = videoBar.querySelector('.video-play');
+    play.textContent = video.paused ? '▶' : '⏸';
+    play.setAttribute('aria-label', video.paused ? 'Reproduzir' : 'Pausar');
+    const speed = videoBar.querySelector('.video-speed');
+    speed.textContent = `${video.playbackRate}×`;
+    speed.setAttribute('aria-label', `Velocidade ${video.playbackRate}×`);
+    videoBar.querySelector('.video-time').textContent = `${clock(video.currentTime)} / ${clock(video.duration || 0)}`;
+  }
+
+  // A video left behind must not keep playing (and talking) out of sight
+  function pauseVideos(except) {
+    document.querySelectorAll('.slide video').forEach((video) => {
+      if (except && except.contains(video)) return;
+      video.pause();
+      playedVideos.delete(video);
+    });
+  }
+
+  // Leaving a video's zoom step stops it too
+  function leaveVideoStep(video) {
+    if (!video || video === stepVideo()) return;
+    video.pause();
+    playedVideos.delete(video);
+  }
+
+  // Media events do not bubble, so they are caught on the way down
+  ['play', 'pause', 'timeupdate', 'ratechange', 'loadedmetadata'].forEach((type) => {
+    document.addEventListener(type, (e) => {
+      if (e.target.tagName !== 'VIDEO') return;
+      if (type === 'play') {
+        lastVideo = e.target;
+        playedVideos.add(e.target);
+      }
+      updateVideoBar();
+    }, true);
+  });
+
+  // --------------------------------------------------------------------------
   // Presenter Notes Mic Indicator (Hint outside slide card)
   // --------------------------------------------------------------------------
   let notesIndicator = document.querySelector('.notes-indicator-hint');
@@ -1323,6 +1507,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Next Step / Sub-Step Navigation Handler
   function nextStep() {
     if (document.body.classList.contains('print-mode')) return;
+    if (advanceVideo()) return;
     const activeSlide = slides[currentSlideIndex];
     const blocks = getSlideBlocks(activeSlide);
 
@@ -1338,6 +1523,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Previous Step / Sub-Step Navigation Handler
   function prevStep() {
     if (document.body.classList.contains('print-mode')) return;
+    if (rewindVideo()) return;
     if (currentSubStep > 0) {
       updateSlide(currentSlideIndex, currentSubStep - 1);
     } else {
@@ -1356,6 +1542,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (document.fullscreenElement && document.exitFullscreen) {
         document.exitFullscreen().catch(() => {});
       }
+      pauseVideos();
       slides.forEach((slide) => {
         slide.classList.add('active');
         resetSlideZoom(slide);
@@ -1365,12 +1552,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Told on screen, where the presenter can act on it, not in the console
+  function fullscreenRefused() {
+    showThemeToast('⛶ O navegador não permitiu a tela cheia');
+  }
+
   // Fullscreen Toggle Functionality
   function toggleFullscreen() {
     if (!document.fullscreenElement) {
-      document.documentElement.requestFullscreen().catch((err) => {
-        console.warn(`Error attempting to enable fullscreen: ${err.message}`);
-      });
+      document.documentElement.requestFullscreen().catch(fullscreenRefused);
     } else {
       if (document.exitFullscreen) {
         document.exitFullscreen();
@@ -1451,7 +1641,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     if (document.body.classList.contains('print-mode')) return;
     if (e.button !== 0) return;
-    if (e.target.closest('.annotation-canvas, .shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, .card, .uml-container, .uml-box, .code-container, .btn-ctrl, button, a, input, select, textarea')) return;
+    if (e.target.closest('video, .annotation-canvas, .shortcuts-modal-overlay, .black-screen-overlay, .code-fullscreen-overlay, .nav-controls, .bottom-bar, .top-bar, .print-controls-overlay, .card, .uml-container, .uml-box, .code-container, .btn-ctrl, button, a, input, select, textarea')) return;
 
     prevStep();
   });
@@ -1501,6 +1691,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('touchend', (e) => {
     if (document.body.classList.contains('print-mode')) return;
+    if (e.target.closest('video, .video-controls')) return; // dragging the seek bar is not a swipe
     if (!isPinching && e.changedTouches.length === 1) {
       touchEndX = e.changedTouches[0].clientX;
       const swipeThreshold = 50;
@@ -1712,6 +1903,23 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     }
 
+    // A video in fullscreen takes the keys, like fullscreen code: the deck is not in view
+    if (fullscreenVideo()) {
+      const leave = () => document.exitFullscreen();
+      const actions = {
+        ' ': toggleVideo, v: toggleVideo, V: toggleVideo,
+        ArrowLeft: () => seekVideo(-VIDEO_SEEK), ArrowRight: () => seekVideo(VIDEO_SEEK),
+        PageDown: () => { if (!advanceVideo()) leave(); },
+        PageUp: () => { if (!rewindVideo()) leave(); },
+        z: leave, Z: leave
+      };
+      if (actions[e.key]) {
+        e.preventDefault();
+        actions[e.key]();
+      }
+      return;
+    }
+
     switch (e.key) {
       case 'ArrowRight':
       case 'ArrowDown':
@@ -1765,6 +1973,10 @@ document.addEventListener('DOMContentLoaded', () => {
         // 3. Priority A: If a specific block is currently focused in sub-step zoom mode
         const focusedBlock = activeSlide.querySelector('.focused-target');
         if (focusedBlock) {
+          if (focusedBlock.tagName === 'VIDEO' || focusedBlock.querySelector('video')) {
+            fullscreenCurrentVideo();
+            return;
+          }
           const focusedImg = focusedBlock.tagName === 'IMG' ? focusedBlock : focusedBlock.querySelector('img');
           if (focusedImg) {
             openImageLightbox(focusedImg.src, focusedImg.alt);
@@ -1791,6 +2003,12 @@ document.addEventListener('DOMContentLoaded', () => {
           return;
         }
 
+        // before SVGs: typeset formulas are SVGs too, and would win over the video
+        if (slideVideos().length) {
+          fullscreenCurrentVideo();
+          return;
+        }
+
         const figSvg = activeSlide.querySelector('.figure-container svg, figure svg, svg[viewBox]');
         if (figSvg && !figSvg.closest('.btn-ctrl, .top-bar, .bottom-bar, .shortcuts-modal, .code-fullscreen-modal')) {
           const fig = figSvg.closest('figure, .figure-container');
@@ -1806,6 +2024,13 @@ document.addEventListener('DOMContentLoaded', () => {
           enterCodeFullscreen(codePre);
           return;
         }
+        break;
+
+      case 'v':
+      case 'V':
+        if (!currentVideo()) break;
+        e.preventDefault();
+        toggleVideo();
         break;
 
       case 'm':
@@ -1928,8 +2153,10 @@ document.addEventListener('DOMContentLoaded', () => {
           document.body.classList.remove('laser-active', 'drawing-mode');
         } else if (currentSubStep > 0) {
           const activeSlide = slides[currentSlideIndex];
+          const videoInView = stepVideo();
           resetSlideZoom(activeSlide);
           currentSubStep = 0;
+          leaveVideoStep(videoInView);
         } else if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen().catch(() => {});
         }
