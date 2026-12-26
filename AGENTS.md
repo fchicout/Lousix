@@ -95,6 +95,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 | Centred body | `.slide-body` after `.slide-header` |
 | Presenter | `.presenter-layout` > `.presenter-media` (`img.presenter-portrait`, optional `.presenter-qr-row` > `.presenter-qr-item` > `img.presenter-qr` + `.presenter-qr-label`) + `.card` |
 | Framed image | `.figure-card` |
+| Video | plain `<video controls>` with a `<source>`; the bottom-bar controls appear by themselves |
 | Card | `.card`; add `.highlight`, `.accent-teal`, `.accent-amber`, `.accent-emerald`, `.accent-purple`, `.accent-red`, or `.callout-teal`, `-amber`, `-emerald`, `-red` |
 | Callout | `.callout`; add `.callout-teal`, `.callout-amber`, `.callout-emerald` or `.callout-red` |
 | Table | `<table class="matrix-table">` with `thead` and `tbody` |
@@ -105,11 +106,12 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 
 ### Behaviour that affects authoring
 
-- **Zoom steps:** `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and `[data-zoomable]` become sub-steps in document order. Only the outermost counts, so do not wrap a whole slide in one card.
+- **Zoom steps:** `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure`, `video` and `[data-zoomable]` become sub-steps in document order. Only the outermost counts, so do not wrap a whole slide in one card.
 - **Keyboard:** combinations with `Ctrl`, `Cmd` or `Alt` go to the browser, and keys typed in `input`, `textarea`, `select` or `contenteditable` are ignored.
 - **Mouse:** right click advances; left click outside cards, code and controls goes **back**. Put interactive content inside `a` or `button`.
 - **Pen:** `D` draws with the left button, over a slide or over the blackout (`.`). Each keeps its own drawing and `C` clears the one in view. With the pen on, the middle button erases the line under the cursor and the right button (or `K`) picks the next theme color, so right click does not advance. `S` saves a screenshot.
 - **Overflow:** a slide that is too full scrolls; nothing shrinks it. Split the slide instead of reducing font sizes.
+- **Video:** a `<video>` is a zoom step. There, Next plays, then pauses, then moves on; Previous rewinds, then goes back, so a two-button remote is enough. `V` also plays and pauses, `Z` goes fullscreen, and leaving the step or slide pauses it. `data-video-step="off"` keeps videos out of the steps. Keep it short enough to fit the slide; `<iframe>` players are not controlled.
 - **Sizes:** slides are up to 1260px wide and 88% high, grid cards centre their content, and screens at least 900px tall get 8% larger text, and screens up to 800px tall get tighter padding, headings, tables and code. `<html data-layout="classic">` restores the previous 1150px, 85% and top-aligned cards.
 - **Equal heights:** cards side by side in a grid stretch to the same height. Use `data-card-height="auto"` on the grid, slide or `<html>` to size them by content.
 - **Code:** highlighting is bundled for `javascript`, `python`, `java`, `c`, `cpp`, `csharp`, `markup`/`html`. A block without a `language-*` class is highlighted as JavaScript, so use `language-none` for shell, YAML or plain text. Escape `<` and `&`.
@@ -154,6 +156,7 @@ Ship the deck with its own copy of `styles.css`, `script.js` and, for formulas, 
 - Plain HTML, CSS and JavaScript. No new dependency, build step or network request without the owner's approval; anything optional is **off by default**.
 - Existing decks must keep working: do not rename or remove classes, attributes, shortcuts, element IDs or `localStorage` keys. If a default changes what existing decks look like, say so in the pull request and offer an attribute to restore it.
 - The engine must not throw when an optional element is missing.
+- A presenter remote has only Next, Previous and a blank button. Make new slide behaviour work with those first; add a key only when it is mnemonic and has no other way.
 - Keep each change small and match the surrounding style. Comments explain why, not what.
 - Update `README.md` and this file in the same pull request as any change to markup, attributes, shortcuts or behaviour.
 - A new theme also needs `THEMES` and `THEME_LABELS` in `script.js`.
