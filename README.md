@@ -85,7 +85,7 @@ Four themes carry an institution's name and **replace the top-bar logo text whil
 
 ## Keyboard shortcuts
 
-Press `?` in a deck for the full list.
+Press `?` in a deck for the full list. Keys pressed with `Ctrl`, `Cmd` or `Alt` are left to the browser (`Ctrl+C` copies, `Ctrl+P` prints), and typing in a form field never drives the deck.
 
 | Key | Action |
 | --- | --- |
@@ -155,7 +155,9 @@ Decks opened from disk (`file://`) are never counted. If the page already has it
 
 ## Preferences stored in the browser
 
-`localStorage` keys used: `slide_theme_name`, `slide_theme_mode`, `slide_aspect`, plus the legacy `senac-slide-theme` and `senac_theme`. They are kept for compatibility with existing decks.
+A theme, mode, aspect ratio or font size is saved only when the viewer changes it, so a deck's own `data-*` defaults apply until then. Versions before this one also saved the defaults on first load; those saved values stay until changed or until the site data is cleared.
+
+`localStorage` keys used: `slide_theme_name`, `slide_theme_mode`, `slide_aspect`, `slide_font_scale`, plus the legacy `senac-slide-theme` and `senac_theme`. They are kept for compatibility with existing decks.
 
 ## Contributing
 

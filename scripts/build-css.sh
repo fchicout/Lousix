@@ -12,6 +12,11 @@ build() {
   cat css/themes/*.css
 }
 
+case "${1:-}" in
+  ''|--check) ;;
+  *) echo "usage: scripts/build-css.sh [--check]" >&2; exit 2 ;;
+esac
+
 if [ "${1:-}" = "--check" ]; then
   if build | cmp -s - styles.css; then
     echo "styles.css is up to date"

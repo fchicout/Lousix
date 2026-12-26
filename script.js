@@ -1,5 +1,5 @@
 /**
- * SENAC HTML Presentation Engine - Script JS
+ * Lousix Presentation Engine
  * Copyright (C) 2026 Fabio Chicout and Pedro H G Liberal
  * SPDX-License-Identifier: GPL-3.0-only (bundled Prism: MIT, see THIRD_PARTY_NOTICES.md)
  * Modular Prezi-Style 3D Zoom Spotlight & Sub-Step Focus Engine
@@ -274,13 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
       if (btnTheme) btnTheme.innerHTML = '☀️ Claro (T)';
     }
 
-    try {
-      localStorage.setItem('senac-slide-theme', mode);
-      localStorage.setItem('senac_theme', mode);
-      localStorage.setItem('slide_theme_name', themeName);
-      localStorage.setItem('slide_theme_mode', mode);
-    } catch (e) {}
-
     if (showNotification) {
       const modeLabel = mode === 'light' ? 'Modo Claro ☀️' : 'Modo Escuro 🌙';
       const label = THEME_LABELS[themeName] || themeName;
@@ -291,6 +284,8 @@ document.addEventListener('DOMContentLoaded', () => {
   function toggleThemeMode() {
     const newMode = currentThemeMode === 'light' ? 'dark' : 'light';
     applyTheme(currentThemeName, newMode, true);
+    // Only a viewer's choice is saved; otherwise the deck's own default would stick to every deck
+    savePreference(['slide_theme_mode', 'senac_theme', 'senac-slide-theme'], newMode);
   }
 
   function cycleTheme() {
@@ -298,6 +293,13 @@ document.addEventListener('DOMContentLoaded', () => {
     const nextIndex = (currentIndex + 1) % THEMES.length;
     const nextTheme = THEMES[nextIndex];
     applyTheme(nextTheme, currentThemeMode, true);
+    savePreference(['slide_theme_name'], nextTheme);
+  }
+
+  function savePreference(keys, value) {
+    try {
+      keys.forEach((key) => localStorage.setItem(key, value));
+    } catch (e) {}
   }
 
   // Load initial theme and mode from DOM attributes or localStorage
@@ -342,10 +344,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (btnAspect) btnAspect.innerHTML = `▭ ${aspect === 'auto' ? 'Livre' : aspect} (A)`;
 
-    try {
-      localStorage.setItem('slide_aspect', aspect);
-    } catch (e) {}
-
     if (showNotification) {
       showThemeToast(`▭ Proporção <strong>${ASPECT_LABELS[aspect]}</strong>`);
     }
@@ -354,6 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function cycleAspect() {
     const nextIndex = (ASPECTS.indexOf(currentAspect) + 1) % ASPECTS.length;
     applyAspect(ASPECTS[nextIndex], true);
+    savePreference(['slide_aspect'], currentAspect);
   }
 
   // Load initial aspect from localStorage or the <html data-aspect> attribute
@@ -1676,7 +1675,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Global Keyboard Controls
   document.addEventListener('keydown', (e) => {
-    if (e.target.closest('.shortcuts-modal-overlay input, textarea, select')) return;
+    if (e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    // Ctrl, Cmd and Alt combinations belong to the browser. AltGr is only how some layouts type a character
+    if ((e.ctrlKey || e.metaKey || e.altKey) && !e.getModifierState('AltGraph')) return;
 
     // Handle Code Fullscreen Mode navigation (Dongle-friendly line/page scrolling)
     if (activeCodeFullscreenBody && codeOverlay && codeOverlay.classList.contains('active')) {
@@ -1830,8 +1831,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
       case 'g':
       case 'G':
-        // Leave Ctrl/Cmd+G (find next) to the browser
-        if (e.ctrlKey || e.metaKey || e.altKey) break;
         e.preventDefault();
         openGoto();
         break;
@@ -1868,14 +1867,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
       case 'k':
       case 'K':
-        if (e.ctrlKey || e.metaKey || e.altKey) break;
         e.preventDefault();
         cyclePenColor();
         break;
 
       case 's':
       case 'S':
-        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave "save page" to the browser
         e.preventDefault();
         saveScreenshot();
         break;
@@ -1888,20 +1885,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
       case '+':
       case '=':
-        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         changeFontScale(FONT_STEP);
         break;
 
       case '-':
       case '_':
-        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         changeFontScale(-FONT_STEP);
         break;
 
       case '0':
-        if (e.ctrlKey || e.metaKey || e.altKey) break; // leave the browser's own zoom shortcuts alone
         e.preventDefault();
         resetFontScale();
         break;
