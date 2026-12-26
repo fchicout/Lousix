@@ -33,12 +33,12 @@
   --bg-mesh-3: rgba(240, 85, 0, 0.04);
 
   /* Accents & Brand */
-  --primary-teal: #C24400; /* Laranja CISSAERS para texto */
+  --primary-teal: #BA4100; /* Laranja CISSAERS para texto */
   --primary-teal-glow: rgba(240, 85, 0, 0.30);
-  --secondary-amber: #F05500; /* Laranja CISSAERS */
+  --secondary-amber: #C54600; /* Laranja CISSAERS */
   --secondary-emerald: #0F6FBF; /* Azul CISSAERS */
   --accent-purple: #001F46; /* Marinho */
-  --danger-red: #C24400;
+  --danger-red: #BA4100;
 
   --primary: var(--primary-teal);
   --primary-glow: var(--primary-teal-glow);
@@ -54,16 +54,16 @@
   --font-mono: 'Geist Mono', 'Fira Code', 'Courier New', monospace;
 
   --badge-bg: transparent;
-  --badge-color: #C24400;
+  --badge-color: #BA4100;
   --badge-border: transparent;
 
   /* UI Accoutrements */
-  --laser-color: #F05500;
+  --laser-color: #C54600;
   --laser-glow: rgba(240, 85, 0, 0.85);
-  --drawing-color: #F05500;
+  --drawing-color: #C54600;
   --card-border-radius: 10px;
   --slide-shadow: 0 24px 48px -16px rgba(31, 22, 15, 0.22);
-  --progress-gradient: linear-gradient(90deg, #F05500, #0F6FBF);
+  --progress-gradient: linear-gradient(90deg, #C54600, #0F6FBF);
 
   /* Badges: o laranja da marca não tem contraste como texto sobre claro.
      Fundo e borda acompanham a cor do texto. */
@@ -151,8 +151,8 @@
 
 [data-theme="cissaers"][data-theme-mode="light"] .token.comment { color: #6B635C !important; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.punctuation { color: #3A332D !important; }
-[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #C24400 !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #BA4100 !important; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.string, [data-theme="cissaers"][data-theme-mode="light"] .token.char { color: #0B5C9E !important; }
-[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #BA4100 !important; font-weight: 700; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.function, [data-theme="cissaers"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.variable, [data-theme="cissaers"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }

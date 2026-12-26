@@ -269,6 +269,10 @@ const THEME_LOGOS = {
 
 ---
 
+Um tema só é **Lousix full-featured** depois de testado e ajustado em **todos os slide templates** conhecidos ([`templates.html`](../templates.html)), nos modos claro e escuro. Critérios em [`SLIDE_TEMPLATES.md`](SLIDE_TEMPLATES.md#testing-a-theme).
+
+---
+
 ## 🏛️ 6. Padrão Institucional para Slide de Capa (Title Slide)
 
 A partir da versão **3.1.0**, a biblioteca padroniza nativamente o **Title Slide (Slide de Capa / Hero)**. O layout do cartão de corpo do slide (*slide body card*) é organizado com centralização elegante do título e metadados, preservando o kicker no topo:

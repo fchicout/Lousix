@@ -42,7 +42,7 @@
   /* Typography & Text */
   --text-main: #f8f8f2;
   --text-muted: #bfbfb8;
-  --text-dim: #6272a4;
+  --text-dim: #7A88B2;
 
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -80,32 +80,32 @@
   --bg-mesh-2: rgba(219, 39, 119, 0.06);
   --bg-mesh-3: rgba(13, 148, 136, 0.05);
 
-  --primary-teal: #0891b2;
+  --primary-teal: #06718B;
   --primary-teal-glow: rgba(8, 145, 178, 0.30);
-  --secondary-amber: #d97706;
-  --secondary-emerald: #16a34a;
+  --secondary-amber: #A25904;
+  --secondary-emerald: #107837;
   --accent-purple: #7c3aed;
-  --danger-red: #dc2626;
+  --danger-red: #D12222;
 
   --primary: var(--accent-purple);
   --primary-glow: rgba(124, 58, 237, 0.30);
-  --accent: #d11a7a;
+  --accent: #CC1977;
 
   --text-main: #282a36;
-  --text-muted: #6272a4;
+  --text-muted: #546391;
   --text-dim: #8b9bb4;
 
-  --laser-color: #dc2626;
+  --laser-color: #D12222;
   --laser-glow: rgba(220, 38, 38, 0.7);
   --drawing-color: #7c3aed;
   --slide-shadow: 0 20px 40px -10px rgba(40, 42, 54, 0.15);
-  --progress-gradient: linear-gradient(90deg, #7c3aed, #d11a7a, #d97706);
+  --progress-gradient: linear-gradient(90deg, #7c3aed, #CC1977, #A25904);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Dracula Theme
    -------------------------------------------------------------------------- */
-[data-theme="dracula"] .token.comment { color: #6272a4 !important; font-style: italic; }
+[data-theme="dracula"] .token.comment { color: #7A88B2 !important; font-style: italic; }
 [data-theme="dracula"] .token.punctuation { color: #f8f8f2 !important; }
 [data-theme="dracula"] .token.property, [data-theme="dracula"] .token.boolean, [data-theme="dracula"] .token.number { color: #bd93f9 !important; }
 [data-theme="dracula"] .token.string, [data-theme="dracula"] .token.char { color: #f1fa8c !important; }
@@ -113,10 +113,10 @@
 [data-theme="dracula"] .token.function, [data-theme="dracula"] .token.class-name { color: #50fa7b !important; font-weight: 600; }
 [data-theme="dracula"] .token.variable, [data-theme="dracula"] .token.regex { color: #8be9fd !important; }
 
-[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #6272a4 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #546391 !important; }
 [data-theme="dracula"][data-theme-mode="light"] .token.punctuation { color: #282a36 !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #b45309 !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #d11a7a !important; font-weight: 700; }
-[data-theme="dracula"][data-theme-mode="light"] .token.function { color: #16a34a !important; font-weight: 600; }
-[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #0891b2 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.boolean, [data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #AD5009 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #CC1977 !important; font-weight: 700; }
+[data-theme="dracula"][data-theme-mode="light"] .token.function, [data-theme="dracula"][data-theme-mode="light"] .token.class-name { color: #107837 !important; font-weight: 600; }
+[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #06718B !important; }

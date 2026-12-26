@@ -141,7 +141,7 @@
 [data-theme="esudus"] .token.function, [data-theme="esudus"] .token.class-name { color: #7FB3E0 !important; font-weight: 600; }
 [data-theme="esudus"] .token.variable, [data-theme="esudus"] .token.regex { color: #B39DFA !important; }
 
-[data-theme="esudus"][data-theme-mode="light"] .token.comment { color: #66766A !important; font-style: italic; }
+[data-theme="esudus"][data-theme-mode="light"] .token.comment { color: #647368 !important; font-style: italic; }
 [data-theme="esudus"][data-theme-mode="light"] .token.punctuation { color: #4A5A4E !important; }
 [data-theme="esudus"][data-theme-mode="light"] .token.property, [data-theme="esudus"][data-theme-mode="light"] .token.boolean, [data-theme="esudus"][data-theme-mode="light"] .token.number { color: #B23A3A !important; }
 [data-theme="esudus"][data-theme-mode="light"] .token.string, [data-theme="esudus"][data-theme-mode="light"] .token.char { color: #32663F !important; }

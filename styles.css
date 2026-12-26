@@ -181,6 +181,12 @@ html, body {
   font-weight: 800;
 }
 
+/* The light-mode accents are dark enough to need white text */
+[data-theme-mode="light"] .top-bar .badge-delivery,
+body.light-theme .top-bar .badge-delivery {
+  color: #FFFFFF;
+}
+
 /* Footer Bottom Bar */
 .bottom-bar {
   display: flex;
@@ -952,8 +958,8 @@ body.light-theme .card.callout-red {
 html.light-theme .btn-demo-link,
 body.light-theme .btn-demo-link {
   background: rgba(2, 132, 199, 0.1);
-  color: #0284C7;
-  border-color: #0284C7;
+  color: var(--primary-teal, #0369A1);
+  border-color: var(--primary-teal, #0369A1);
 }
 
 [data-theme-mode="light"] .btn-demo-link:hover,
@@ -1415,6 +1421,10 @@ aside.notes {
 
 .notes-indicator-hint.visible { display: inline-flex; }
 
+/* The wrapper must not take space in the slide column or on paper */
+.notes-indicator-landmark { display: contents; }
+body.print-mode .notes-indicator-landmark { display: none; }
+
 /* Laser Pointer Layer */
 .laser-pointer {
   position: fixed;
@@ -1748,6 +1758,11 @@ body.light-theme .shortcuts-table td {
   gap: 6px;
 }
 
+[data-theme-mode="light"] .btn-close-code-fs,
+body.light-theme .btn-close-code-fs {
+  color: #991B1B;
+}
+
 .btn-close-code-fs:hover {
   background: var(--danger-red, #EF4444);
   color: #FFFFFF;
@@ -1843,7 +1858,7 @@ body.light-theme .code-file-name {
 [data-theme-mode="light"] .code-fs-kbd-hint,
 html.light-theme .code-fs-kbd-hint,
 body.light-theme .code-fs-kbd-hint {
-  color: #64748B !important;
+  color: #475569 !important;
 }
 
 [data-theme-mode="light"] .code-fullscreen-body,
@@ -1992,13 +2007,6 @@ body.light-theme .code-fullscreen-pre {
   box-shadow: 0 0 10px var(--primary-teal, #0EA5E9);
   pointer-events: none;
 }
-  border-radius: 50%;
-  background: var(--primary-teal, #0EA5E9);
-  opacity: 0.45;
-  box-shadow: 0 0 8px var(--primary-teal, #0EA5E9);
-  pointer-events: none;
-}
-
 .magnifier-preview {
   position: absolute;
   top: 0;
@@ -2634,6 +2642,21 @@ body.print-mode .focused-target {
 
 
 /* THEME PACKS */
+
+/* Phones held upright: one column, so nothing has to be scrolled sideways */
+@media screen and (max-width: 600px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+}
 /* ==========================================================================
    THEME: ACADEMIC (Oxford Navy / Gold / Sage Paper Clean)
    Minimalist LaTeX-inspired aesthetic for scientific and formal presentations.
@@ -2664,7 +2687,7 @@ body.print-mode .focused-target {
   --bg-mesh-3: rgba(52, 211, 153, 0.06); /* Sage */
 
   /* Accents & Brand */
-  --primary-teal: #38bdf8; /* Oxford Sky */
+  --primary-teal: #71D0FA; /* Oxford Sky */
   --primary-teal-glow: rgba(56, 189, 248, 0.40);
   --secondary-amber: #fbbf24; /* Academic Gold */
   --secondary-emerald: #34d399; /* Sage */
@@ -2687,10 +2710,10 @@ body.print-mode .focused-target {
   /* UI Accoutrements */
   --laser-color: #f87171;
   --laser-glow: rgba(248, 113, 113, 0.85);
-  --drawing-color: #38bdf8;
+  --drawing-color: #71D0FA;
   --card-border-radius: 14px;
   --slide-shadow: 0 30px 60px -12px rgba(2, 6, 23, 0.8);
-  --progress-gradient: linear-gradient(90deg, #0284c7, #38bdf8, #fbbf24);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #71D0FA, #fbbf24);
 }
 
 /* --------------------------------------------------------------------------
@@ -2718,7 +2741,7 @@ body.print-mode .focused-target {
 
   --primary-teal: #1e3a8a; /* Deep Oxford Navy */
   --primary-teal-glow: rgba(30, 58, 138, 0.20);
-  --secondary-amber: #b45309; /* Bronze Gold */
+  --secondary-amber: #AF5109; /* Bronze Gold */
   --secondary-emerald: #047857; /* Forest Sage */
   --accent-purple: #6d28d9;
   --danger-red: #b91c1c;
@@ -2735,26 +2758,26 @@ body.print-mode .focused-target {
   --laser-glow: rgba(185, 28, 28, 0.7);
   --drawing-color: #1e3a8a;
   --slide-shadow: 0 15px 35px -8px rgba(15, 23, 42, 0.10);
-  --progress-gradient: linear-gradient(90deg, #1e3a8a, #0284c7, #b45309);
+  --progress-gradient: linear-gradient(90deg, #1e3a8a, #027AB8, #AF5109);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Academic Theme
    -------------------------------------------------------------------------- */
-[data-theme="academic"] .token.comment { color: #64748b !important; font-style: italic; }
+[data-theme="academic"] .token.comment { color: #708198 !important; font-style: italic; }
 [data-theme="academic"] .token.punctuation { color: #cbd5e1 !important; }
 [data-theme="academic"] .token.property, [data-theme="academic"] .token.boolean, [data-theme="academic"] .token.number { color: #f87171 !important; }
 [data-theme="academic"] .token.string, [data-theme="academic"] .token.char { color: #34d399 !important; }
 [data-theme="academic"] .token.operator, [data-theme="academic"] .token.keyword { color: #fbbf24 !important; font-weight: 700; }
-[data-theme="academic"] .token.function, [data-theme="academic"] .token.class-name { color: #38bdf8 !important; font-weight: 600; }
+[data-theme="academic"] .token.function, [data-theme="academic"] .token.class-name { color: #71D0FA !important; font-weight: 600; }
 [data-theme="academic"] .token.variable, [data-theme="academic"] .token.regex { color: #a78bfa !important; }
 
 [data-theme="academic"][data-theme-mode="light"] .token.comment { color: #64748b !important; }
 [data-theme="academic"][data-theme-mode="light"] .token.punctuation { color: #334155 !important; }
-[data-theme="academic"][data-theme-mode="light"] .token.property, [data-theme="academic"][data-theme-mode="light"] .token.number { color: #b91c1c !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.boolean, [data-theme="academic"][data-theme-mode="light"] .token.property, [data-theme="academic"][data-theme-mode="light"] .token.number { color: #b91c1c !important; }
 [data-theme="academic"][data-theme-mode="light"] .token.string { color: #047857 !important; }
-[data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #b45309 !important; font-weight: 700; }
-[data-theme="academic"][data-theme-mode="light"] .token.function { color: #1e3a8a !important; font-weight: 600; }
+[data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #AF5109 !important; font-weight: 700; }
+[data-theme="academic"][data-theme-mode="light"] .token.function, [data-theme="academic"][data-theme-mode="light"] .token.class-name { color: #1e3a8a !important; font-weight: 600; }
 [data-theme="academic"][data-theme-mode="light"] .token.variable { color: #6d28d9 !important; }
 /* ==========================================================================
    THEME: CESARIUS (Laranja CESAR #FF6000 / Creme #FFF6EF)
@@ -2942,12 +2965,12 @@ body.print-mode .focused-target {
   --bg-mesh-3: rgba(240, 85, 0, 0.04);
 
   /* Accents & Brand */
-  --primary-teal: #C24400; /* Laranja CISSAERS para texto */
+  --primary-teal: #BA4100; /* Laranja CISSAERS para texto */
   --primary-teal-glow: rgba(240, 85, 0, 0.30);
-  --secondary-amber: #F05500; /* Laranja CISSAERS */
+  --secondary-amber: #C54600; /* Laranja CISSAERS */
   --secondary-emerald: #0F6FBF; /* Azul CISSAERS */
   --accent-purple: #001F46; /* Marinho */
-  --danger-red: #C24400;
+  --danger-red: #BA4100;
 
   --primary: var(--primary-teal);
   --primary-glow: var(--primary-teal-glow);
@@ -2963,16 +2986,16 @@ body.print-mode .focused-target {
   --font-mono: 'Geist Mono', 'Fira Code', 'Courier New', monospace;
 
   --badge-bg: transparent;
-  --badge-color: #C24400;
+  --badge-color: #BA4100;
   --badge-border: transparent;
 
   /* UI Accoutrements */
-  --laser-color: #F05500;
+  --laser-color: #C54600;
   --laser-glow: rgba(240, 85, 0, 0.85);
-  --drawing-color: #F05500;
+  --drawing-color: #C54600;
   --card-border-radius: 10px;
   --slide-shadow: 0 24px 48px -16px rgba(31, 22, 15, 0.22);
-  --progress-gradient: linear-gradient(90deg, #F05500, #0F6FBF);
+  --progress-gradient: linear-gradient(90deg, #C54600, #0F6FBF);
 
   /* Badges: o laranja da marca não tem contraste como texto sobre claro.
      Fundo e borda acompanham a cor do texto. */
@@ -3060,9 +3083,9 @@ body.print-mode .focused-target {
 
 [data-theme="cissaers"][data-theme-mode="light"] .token.comment { color: #6B635C !important; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.punctuation { color: #3A332D !important; }
-[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #C24400 !important; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.property, [data-theme="cissaers"][data-theme-mode="light"] .token.boolean, [data-theme="cissaers"][data-theme-mode="light"] .token.number { color: #BA4100 !important; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.string, [data-theme="cissaers"][data-theme-mode="light"] .token.char { color: #0B5C9E !important; }
-[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #C24400 !important; font-weight: 700; }
+[data-theme="cissaers"][data-theme-mode="light"] .token.operator, [data-theme="cissaers"][data-theme-mode="light"] .token.keyword { color: #BA4100 !important; font-weight: 700; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.function, [data-theme="cissaers"][data-theme-mode="light"] .token.class-name { color: #0F6FBF !important; font-weight: 600; }
 [data-theme="cissaers"][data-theme-mode="light"] .token.variable, [data-theme="cissaers"][data-theme-mode="light"] .token.regex { color: #001F46 !important; }
 /* ==========================================================================
@@ -3096,7 +3119,7 @@ body.print-mode .focused-target {
   --bg-mesh-3: rgba(16, 185, 129, 0.05);
 
   /* Accents & Brand */
-  --primary-teal: #0EA5E9;
+  --primary-teal: #15ADF1;
   --primary-teal-glow: rgba(14, 165, 233, 0.45);
   --secondary-amber: #F59E0B;
   --secondary-emerald: #10B981;
@@ -3110,7 +3133,7 @@ body.print-mode .focused-target {
   /* Typography & Text */
   --text-main: #F8FAFC;
   --text-muted: #94A3B8;
-  --text-dim: #64748B;
+  --text-dim: #6D7E96;
 
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -3122,7 +3145,7 @@ body.print-mode .focused-target {
   --drawing-color: #F59E0B;
   --card-border-radius: 20px;
   --slide-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.8);
-  --progress-gradient: linear-gradient(90deg, #0284c7, #0EA5E9, #F59E0B);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #15ADF1, #F59E0B);
 }
 
 /* --------------------------------------------------------------------------
@@ -3148,10 +3171,10 @@ body.print-mode .focused-target {
   --bg-mesh-2: rgba(124, 58, 237, 0.06);
   --bg-mesh-3: rgba(5, 150, 105, 0.04);
 
-  --primary-teal: #0284C7;
+  --primary-teal: #026EA6;
   --primary-teal-glow: rgba(2, 132, 199, 0.25);
-  --secondary-amber: #D97706;
-  --secondary-emerald: #059669;
+  --secondary-amber: #A25904;
+  --secondary-emerald: #047854;
   --accent-purple: #7C3AED;
   --danger-red: #DC2626;
 
@@ -3165,30 +3188,30 @@ body.print-mode .focused-target {
 
   --laser-color: #DC2626;
   --laser-glow: rgba(220, 38, 38, 0.7);
-  --drawing-color: #0284C7;
+  --drawing-color: #026EA6;
   --slide-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.15);
-  --progress-gradient: linear-gradient(90deg, #0284C7, #38BDF8, #D97706);
+  --progress-gradient: linear-gradient(90deg, #026EA6, #38BDF8, #A25904);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Cyber Navy Theme
    -------------------------------------------------------------------------- */
 /* Dark Mode Syntax */
-[data-theme="cyber"] .token.comment, [data-theme="cyber"] .token.prolog, [data-theme="cyber"] .token.doctype, [data-theme="cyber"] .token.cdata { color: #64748B !important; font-style: italic; }
+[data-theme="cyber"] .token.comment, [data-theme="cyber"] .token.prolog, [data-theme="cyber"] .token.doctype, [data-theme="cyber"] .token.cdata { color: #6D7E96 !important; font-style: italic; }
 [data-theme="cyber"] .token.punctuation { color: #94A3B8 !important; }
 [data-theme="cyber"] .token.property, [data-theme="cyber"] .token.tag, [data-theme="cyber"] .token.boolean, [data-theme="cyber"] .token.number, [data-theme="cyber"] .token.constant, [data-theme="cyber"] .token.symbol { color: #EF4444 !important; }
 [data-theme="cyber"] .token.selector, [data-theme="cyber"] .token.attr-name, [data-theme="cyber"] .token.string, [data-theme="cyber"] .token.char, [data-theme="cyber"] .token.builtin { color: #10B981 !important; }
 [data-theme="cyber"] .token.operator, [data-theme="cyber"] .token.entity, [data-theme="cyber"] .token.url, [data-theme="cyber"] .token.keyword { color: #F59E0B !important; font-weight: 700; }
-[data-theme="cyber"] .token.function, [data-theme="cyber"] .token.class-name { color: #0EA5E9 !important; font-weight: 600; }
+[data-theme="cyber"] .token.function, [data-theme="cyber"] .token.class-name { color: #15ADF1 !important; font-weight: 600; }
 [data-theme="cyber"] .token.regex, [data-theme="cyber"] .token.important, [data-theme="cyber"] .token.variable { color: #8B5CF6 !important; }
 
 /* Light Mode Syntax */
 [data-theme="cyber"][data-theme-mode="light"] .token.comment { color: #64748B !important; font-style: italic; }
 [data-theme="cyber"][data-theme-mode="light"] .token.punctuation { color: #475569 !important; }
 [data-theme="cyber"][data-theme-mode="light"] .token.property, [data-theme="cyber"][data-theme-mode="light"] .token.boolean, [data-theme="cyber"][data-theme-mode="light"] .token.number { color: #DC2626 !important; }
-[data-theme="cyber"][data-theme-mode="light"] .token.selector, [data-theme="cyber"][data-theme-mode="light"] .token.attr-name, [data-theme="cyber"][data-theme-mode="light"] .token.string { color: #059669 !important; }
-[data-theme="cyber"][data-theme-mode="light"] .token.operator, [data-theme="cyber"][data-theme-mode="light"] .token.keyword { color: #D97706 !important; font-weight: 700; }
-[data-theme="cyber"][data-theme-mode="light"] .token.function, [data-theme="cyber"][data-theme-mode="light"] .token.class-name { color: #0284C7 !important; font-weight: 600; }
+[data-theme="cyber"][data-theme-mode="light"] .token.selector, [data-theme="cyber"][data-theme-mode="light"] .token.attr-name, [data-theme="cyber"][data-theme-mode="light"] .token.string { color: #047854 !important; }
+[data-theme="cyber"][data-theme-mode="light"] .token.operator, [data-theme="cyber"][data-theme-mode="light"] .token.keyword { color: #A25904 !important; font-weight: 700; }
+[data-theme="cyber"][data-theme-mode="light"] .token.function, [data-theme="cyber"][data-theme-mode="light"] .token.class-name { color: #026EA6 !important; font-weight: 600; }
 [data-theme="cyber"][data-theme-mode="light"] .token.regex, [data-theme="cyber"][data-theme-mode="light"] .token.variable { color: #7C3AED !important; }
 /* ==========================================================================
    THEME: DRACULA (Iconic High-Contrast Vampire Palette & Dracula Day)
@@ -3234,7 +3257,7 @@ body.print-mode .focused-target {
   /* Typography & Text */
   --text-main: #f8f8f2;
   --text-muted: #bfbfb8;
-  --text-dim: #6272a4;
+  --text-dim: #7A88B2;
 
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -3272,32 +3295,32 @@ body.print-mode .focused-target {
   --bg-mesh-2: rgba(219, 39, 119, 0.06);
   --bg-mesh-3: rgba(13, 148, 136, 0.05);
 
-  --primary-teal: #0891b2;
+  --primary-teal: #06718B;
   --primary-teal-glow: rgba(8, 145, 178, 0.30);
-  --secondary-amber: #d97706;
-  --secondary-emerald: #16a34a;
+  --secondary-amber: #A25904;
+  --secondary-emerald: #107837;
   --accent-purple: #7c3aed;
-  --danger-red: #dc2626;
+  --danger-red: #D12222;
 
   --primary: var(--accent-purple);
   --primary-glow: rgba(124, 58, 237, 0.30);
-  --accent: #d11a7a;
+  --accent: #CC1977;
 
   --text-main: #282a36;
-  --text-muted: #6272a4;
+  --text-muted: #546391;
   --text-dim: #8b9bb4;
 
-  --laser-color: #dc2626;
+  --laser-color: #D12222;
   --laser-glow: rgba(220, 38, 38, 0.7);
   --drawing-color: #7c3aed;
   --slide-shadow: 0 20px 40px -10px rgba(40, 42, 54, 0.15);
-  --progress-gradient: linear-gradient(90deg, #7c3aed, #d11a7a, #d97706);
+  --progress-gradient: linear-gradient(90deg, #7c3aed, #CC1977, #A25904);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Dracula Theme
    -------------------------------------------------------------------------- */
-[data-theme="dracula"] .token.comment { color: #6272a4 !important; font-style: italic; }
+[data-theme="dracula"] .token.comment { color: #7A88B2 !important; font-style: italic; }
 [data-theme="dracula"] .token.punctuation { color: #f8f8f2 !important; }
 [data-theme="dracula"] .token.property, [data-theme="dracula"] .token.boolean, [data-theme="dracula"] .token.number { color: #bd93f9 !important; }
 [data-theme="dracula"] .token.string, [data-theme="dracula"] .token.char { color: #f1fa8c !important; }
@@ -3305,13 +3328,13 @@ body.print-mode .focused-target {
 [data-theme="dracula"] .token.function, [data-theme="dracula"] .token.class-name { color: #50fa7b !important; font-weight: 600; }
 [data-theme="dracula"] .token.variable, [data-theme="dracula"] .token.regex { color: #8be9fd !important; }
 
-[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #6272a4 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.comment { color: #546391 !important; }
 [data-theme="dracula"][data-theme-mode="light"] .token.punctuation { color: #282a36 !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #b45309 !important; }
-[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #d11a7a !important; font-weight: 700; }
-[data-theme="dracula"][data-theme-mode="light"] .token.function { color: #16a34a !important; font-weight: 600; }
-[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #0891b2 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.boolean, [data-theme="dracula"][data-theme-mode="light"] .token.property, [data-theme="dracula"][data-theme-mode="light"] .token.number { color: #7c3aed !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.string { color: #AD5009 !important; }
+[data-theme="dracula"][data-theme-mode="light"] .token.keyword { color: #CC1977 !important; font-weight: 700; }
+[data-theme="dracula"][data-theme-mode="light"] .token.function, [data-theme="dracula"][data-theme-mode="light"] .token.class-name { color: #107837 !important; font-weight: 600; }
+[data-theme="dracula"][data-theme-mode="light"] .token.variable { color: #06718B !important; }
 /* ==========================================================================
    THEME: ESUDUS (Verde ESUDA #78B174 / Laranja #D98C3F / Verde-Escuro #32663F)
    Cores da Faculdade ESUDA, com o modo claro como padrão. Como texto, o
@@ -3455,7 +3478,7 @@ body.print-mode .focused-target {
 [data-theme="esudus"] .token.function, [data-theme="esudus"] .token.class-name { color: #7FB3E0 !important; font-weight: 600; }
 [data-theme="esudus"] .token.variable, [data-theme="esudus"] .token.regex { color: #B39DFA !important; }
 
-[data-theme="esudus"][data-theme-mode="light"] .token.comment { color: #66766A !important; font-style: italic; }
+[data-theme="esudus"][data-theme-mode="light"] .token.comment { color: #647368 !important; font-style: italic; }
 [data-theme="esudus"][data-theme-mode="light"] .token.punctuation { color: #4A5A4E !important; }
 [data-theme="esudus"][data-theme-mode="light"] .token.property, [data-theme="esudus"][data-theme-mode="light"] .token.boolean, [data-theme="esudus"][data-theme-mode="light"] .token.number { color: #B23A3A !important; }
 [data-theme="esudus"][data-theme-mode="light"] .token.string, [data-theme="esudus"][data-theme-mode="light"] .token.char { color: #32663F !important; }
@@ -3492,7 +3515,7 @@ body.print-mode .focused-target {
   --bg-mesh-3: rgba(163, 190, 140, 0.08); /* Aurora Green */
 
   /* Accents & Brand (Nord Palette) */
-  --primary-teal: #88C0D0; /* Frost */
+  --primary-teal: #B6D8E2; /* Frost */
   --primary-teal-glow: rgba(136, 192, 208, 0.45);
   --secondary-amber: #EBCB8B; /* Aurora Yellow */
   --secondary-emerald: #A3BE8C; /* Aurora Green */
@@ -3515,10 +3538,10 @@ body.print-mode .focused-target {
   /* UI Accoutrements */
   --laser-color: #BF616A;
   --laser-glow: rgba(191, 97, 106, 0.85);
-  --drawing-color: #88C0D0;
+  --drawing-color: #B6D8E2;
   --card-border-radius: 18px;
   --slide-shadow: 0 30px 60px -12px rgba(15, 17, 23, 0.7);
-  --progress-gradient: linear-gradient(90deg, #5E81AC, #88C0D0, #EBCB8B);
+  --progress-gradient: linear-gradient(90deg, #5E81AC, #B6D8E2, #EBCB8B);
 }
 
 /* --------------------------------------------------------------------------
@@ -3544,11 +3567,11 @@ body.print-mode .focused-target {
   --bg-mesh-2: rgba(180, 142, 173, 0.08);
   --bg-mesh-3: rgba(163, 190, 140, 0.06);
 
-  --primary-teal: #5E81AC; /* Deep Frost Blue */
+  --primary-teal: #4B6A91; /* Deep Frost Blue */
   --primary-teal-glow: rgba(94, 129, 172, 0.30);
-  --secondary-amber: #D08770; /* Aurora Orange */
-  --secondary-emerald: #4C9A2A;
-  --accent-purple: #9A6B90;
+  --secondary-amber: #A85237; /* Aurora Orange */
+  --secondary-emerald: #3B7821;
+  --accent-purple: #8D6184;
   --danger-red: #C53B49;
 
   --primary: var(--primary-teal);
@@ -3557,32 +3580,32 @@ body.print-mode .focused-target {
 
   --text-main: #2E3440;
   --text-muted: #4C566A;
-  --text-dim: #7B88A1;
+  --text-dim: #616E88;
 
   --laser-color: #C53B49;
   --laser-glow: rgba(197, 59, 73, 0.7);
-  --drawing-color: #5E81AC;
+  --drawing-color: #4B6A91;
   --slide-shadow: 0 20px 40px -10px rgba(46, 52, 64, 0.15);
-  --progress-gradient: linear-gradient(90deg, #5E81AC, #81A1C1, #D08770);
+  --progress-gradient: linear-gradient(90deg, #4B6A91, #81A1C1, #A85237);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Nord Theme
    -------------------------------------------------------------------------- */
-[data-theme="nord"] .token.comment { color: #616E88 !important; font-style: italic; }
+[data-theme="nord"] .token.comment { color: #8792A9 !important; font-style: italic; }
 [data-theme="nord"] .token.punctuation { color: #ECEFF4 !important; }
 [data-theme="nord"] .token.property, [data-theme="nord"] .token.boolean, [data-theme="nord"] .token.number { color: #B48EAD !important; }
 [data-theme="nord"] .token.string, [data-theme="nord"] .token.char { color: #A3BE8C !important; }
 [data-theme="nord"] .token.operator, [data-theme="nord"] .token.keyword { color: #81A1C1 !important; font-weight: 700; }
-[data-theme="nord"] .token.function, [data-theme="nord"] .token.class-name { color: #88C0D0 !important; font-weight: 600; }
+[data-theme="nord"] .token.function, [data-theme="nord"] .token.class-name { color: #B6D8E2 !important; font-weight: 600; }
 [data-theme="nord"] .token.variable, [data-theme="nord"] .token.regex { color: #EBCB8B !important; }
 
-[data-theme="nord"][data-theme-mode="light"] .token.comment { color: #7B88A1 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.comment { color: #616E88 !important; }
 [data-theme="nord"][data-theme-mode="light"] .token.punctuation { color: #3B4252 !important; }
-[data-theme="nord"][data-theme-mode="light"] .token.property, [data-theme="nord"][data-theme-mode="light"] .token.number { color: #9A6B90 !important; }
-[data-theme="nord"][data-theme-mode="light"] .token.string { color: #4C9A2A !important; }
-[data-theme="nord"][data-theme-mode="light"] .token.keyword { color: #5E81AC !important; font-weight: 700; }
-[data-theme="nord"][data-theme-mode="light"] .token.function { color: #2B6CB0 !important; font-weight: 600; }
+[data-theme="nord"][data-theme-mode="light"] .token.boolean, [data-theme="nord"][data-theme-mode="light"] .token.property, [data-theme="nord"][data-theme-mode="light"] .token.number { color: #8D6184 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.string { color: #3B7821 !important; }
+[data-theme="nord"][data-theme-mode="light"] .token.keyword { color: #4B6A91 !important; font-weight: 700; }
+[data-theme="nord"][data-theme-mode="light"] .token.function, [data-theme="nord"][data-theme-mode="light"] .token.class-name { color: #2B6CB0 !important; font-weight: 600; }
 [data-theme="nord"][data-theme-mode="light"] .token.variable { color: #C05621 !important; }
 /* ==========================================================================
    THEME: SENAC (Azul Senac #004485 / Laranja Senac #F19100)
@@ -3744,13 +3767,13 @@ body.light-theme {
 [data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number, body.light-theme .token.number { color: #DC2626 !important; }
 [data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string, body.light-theme .token.string { color: #059669 !important; }
 [data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword, body.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
-[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function, body.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
+[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function, body.light-theme .token.function { color: #0270A9 !important; font-weight: 600; }
 [data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable, body.light-theme .token.variable { color: #7C3AED !important; }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Senac Theme
    -------------------------------------------------------------------------- */
-[data-theme="senac"] .token.comment { color: #6B7F96 !important; font-style: italic; }
+[data-theme="senac"] .token.comment { color: #7B8DA2 !important; font-style: italic; }
 [data-theme="senac"] .token.punctuation { color: #A3B3C6 !important; }
 [data-theme="senac"] .token.property, [data-theme="senac"] .token.boolean, [data-theme="senac"] .token.number { color: #F87171 !important; }
 [data-theme="senac"] .token.string, [data-theme="senac"] .token.char { color: #3DBE9A !important; }
@@ -3758,7 +3781,7 @@ body.light-theme {
 [data-theme="senac"] .token.function, [data-theme="senac"] .token.class-name { color: #6FB1F0 !important; font-weight: 600; }
 [data-theme="senac"] .token.variable, [data-theme="senac"] .token.regex { color: #B39DFA !important; }
 
-[data-theme="senac"][data-theme-mode="light"] .token.comment { color: #6B7A8C !important; font-style: italic; }
+[data-theme="senac"][data-theme-mode="light"] .token.comment { color: #627080 !important; font-style: italic; }
 [data-theme="senac"][data-theme-mode="light"] .token.punctuation { color: #44546A !important; }
 [data-theme="senac"][data-theme-mode="light"] .token.property, [data-theme="senac"][data-theme-mode="light"] .token.boolean, [data-theme="senac"][data-theme-mode="light"] .token.number { color: #C62828 !important; }
 [data-theme="senac"][data-theme-mode="light"] .token.string, [data-theme="senac"][data-theme-mode="light"] .token.char { color: #0F6E5A !important; }
@@ -3809,7 +3832,7 @@ body.light-theme {
   /* Typography & Text */
   --text-main: #FFFFFF;
   --text-muted: #E0C3FC;
-  --text-dim: #9D4EDD;
+  --text-dim: #A45BDF;
 
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -3821,7 +3844,7 @@ body.light-theme {
   --drawing-color: #00F0FF;
   --card-border-radius: 22px;
   --slide-shadow: 0 30px 70px -10px rgba(255, 42, 133, 0.25), 0 20px 40px rgba(0, 0, 0, 0.8);
-  --progress-gradient: linear-gradient(90deg, #FF2A85, #9D4EDD, #00F0FF);
+  --progress-gradient: linear-gradient(90deg, #FF2A85, #A45BDF, #00F0FF);
 }
 
 /* --------------------------------------------------------------------------
@@ -3847,16 +3870,16 @@ body.light-theme {
   --bg-mesh-2: rgba(8, 145, 178, 0.06);
   --bg-mesh-3: rgba(147, 51, 234, 0.05);
 
-  --primary-teal: #0891B2;
+  --primary-teal: #066F89;
   --primary-teal-glow: rgba(8, 145, 178, 0.30);
-  --secondary-amber: #D97706;
-  --secondary-emerald: #059669;
-  --accent-purple: #D9116B;
+  --secondary-amber: #A25904;
+  --secondary-emerald: #047854;
+  --accent-purple: #BF0F5E;
   --danger-red: #E11D48;
 
-  --primary: #D9116B;
+  --primary: #BF0F5E;
   --primary-glow: rgba(217, 17, 107, 0.30);
-  --accent: #0891B2;
+  --accent: #066F89;
 
   --text-main: #2E1065;
   --text-muted: #6B21A8;
@@ -3864,15 +3887,15 @@ body.light-theme {
 
   --laser-color: #E11D48;
   --laser-glow: rgba(225, 29, 72, 0.7);
-  --drawing-color: #D9116B;
+  --drawing-color: #BF0F5E;
   --slide-shadow: 0 20px 45px -8px rgba(157, 78, 221, 0.15);
-  --progress-gradient: linear-gradient(90deg, #D9116B, #9333EA, #0891B2);
+  --progress-gradient: linear-gradient(90deg, #BF0F5E, #9333EA, #066F89);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Synthwave Theme
    -------------------------------------------------------------------------- */
-[data-theme="synthwave"] .token.comment { color: #9D4EDD !important; font-style: italic; }
+[data-theme="synthwave"] .token.comment { color: #A45BDF !important; font-style: italic; }
 [data-theme="synthwave"] .token.punctuation { color: #FFFFFF !important; }
 [data-theme="synthwave"] .token.property, [data-theme="synthwave"] .token.boolean, [data-theme="synthwave"] .token.number { color: #FFE600 !important; }
 [data-theme="synthwave"] .token.string, [data-theme="synthwave"] .token.char { color: #05FFA1 !important; }
@@ -3882,8 +3905,8 @@ body.light-theme {
 
 [data-theme="synthwave"][data-theme-mode="light"] .token.comment { color: #7E22CE !important; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.punctuation { color: #2E1065 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #D97706 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #059669 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #D9116B !important; font-weight: 700; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.function { color: #0891B2 !important; font-weight: 600; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.boolean, [data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #A25904 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #047854 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #BF0F5E !important; font-weight: 700; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.function, [data-theme="synthwave"][data-theme-mode="light"] .token.class-name { color: #066F89 !important; font-weight: 600; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.variable { color: #9333EA !important; }

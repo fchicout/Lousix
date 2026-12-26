@@ -28,7 +28,7 @@
   --bg-mesh-3: rgba(52, 211, 153, 0.06); /* Sage */
 
   /* Accents & Brand */
-  --primary-teal: #38bdf8; /* Oxford Sky */
+  --primary-teal: #71D0FA; /* Oxford Sky */
   --primary-teal-glow: rgba(56, 189, 248, 0.40);
   --secondary-amber: #fbbf24; /* Academic Gold */
   --secondary-emerald: #34d399; /* Sage */
@@ -51,10 +51,10 @@
   /* UI Accoutrements */
   --laser-color: #f87171;
   --laser-glow: rgba(248, 113, 113, 0.85);
-  --drawing-color: #38bdf8;
+  --drawing-color: #71D0FA;
   --card-border-radius: 14px;
   --slide-shadow: 0 30px 60px -12px rgba(2, 6, 23, 0.8);
-  --progress-gradient: linear-gradient(90deg, #0284c7, #38bdf8, #fbbf24);
+  --progress-gradient: linear-gradient(90deg, #0284c7, #71D0FA, #fbbf24);
 }
 
 /* --------------------------------------------------------------------------
@@ -82,7 +82,7 @@
 
   --primary-teal: #1e3a8a; /* Deep Oxford Navy */
   --primary-teal-glow: rgba(30, 58, 138, 0.20);
-  --secondary-amber: #b45309; /* Bronze Gold */
+  --secondary-amber: #AF5109; /* Bronze Gold */
   --secondary-emerald: #047857; /* Forest Sage */
   --accent-purple: #6d28d9;
   --danger-red: #b91c1c;
@@ -99,24 +99,24 @@
   --laser-glow: rgba(185, 28, 28, 0.7);
   --drawing-color: #1e3a8a;
   --slide-shadow: 0 15px 35px -8px rgba(15, 23, 42, 0.10);
-  --progress-gradient: linear-gradient(90deg, #1e3a8a, #0284c7, #b45309);
+  --progress-gradient: linear-gradient(90deg, #1e3a8a, #027AB8, #AF5109);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Academic Theme
    -------------------------------------------------------------------------- */
-[data-theme="academic"] .token.comment { color: #64748b !important; font-style: italic; }
+[data-theme="academic"] .token.comment { color: #708198 !important; font-style: italic; }
 [data-theme="academic"] .token.punctuation { color: #cbd5e1 !important; }
 [data-theme="academic"] .token.property, [data-theme="academic"] .token.boolean, [data-theme="academic"] .token.number { color: #f87171 !important; }
 [data-theme="academic"] .token.string, [data-theme="academic"] .token.char { color: #34d399 !important; }
 [data-theme="academic"] .token.operator, [data-theme="academic"] .token.keyword { color: #fbbf24 !important; font-weight: 700; }
-[data-theme="academic"] .token.function, [data-theme="academic"] .token.class-name { color: #38bdf8 !important; font-weight: 600; }
+[data-theme="academic"] .token.function, [data-theme="academic"] .token.class-name { color: #71D0FA !important; font-weight: 600; }
 [data-theme="academic"] .token.variable, [data-theme="academic"] .token.regex { color: #a78bfa !important; }
 
 [data-theme="academic"][data-theme-mode="light"] .token.comment { color: #64748b !important; }
 [data-theme="academic"][data-theme-mode="light"] .token.punctuation { color: #334155 !important; }
-[data-theme="academic"][data-theme-mode="light"] .token.property, [data-theme="academic"][data-theme-mode="light"] .token.number { color: #b91c1c !important; }
+[data-theme="academic"][data-theme-mode="light"] .token.boolean, [data-theme="academic"][data-theme-mode="light"] .token.property, [data-theme="academic"][data-theme-mode="light"] .token.number { color: #b91c1c !important; }
 [data-theme="academic"][data-theme-mode="light"] .token.string { color: #047857 !important; }
-[data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #b45309 !important; font-weight: 700; }
-[data-theme="academic"][data-theme-mode="light"] .token.function { color: #1e3a8a !important; font-weight: 600; }
+[data-theme="academic"][data-theme-mode="light"] .token.keyword { color: #AF5109 !important; font-weight: 700; }
+[data-theme="academic"][data-theme-mode="light"] .token.function, [data-theme="academic"][data-theme-mode="light"] .token.class-name { color: #1e3a8a !important; font-weight: 600; }
 [data-theme="academic"][data-theme-mode="light"] .token.variable { color: #6d28d9 !important; }
