@@ -92,7 +92,10 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 | Cover | `class="slide title-slide"` with `.title-kicker`, `h1`, `.subtitle`; optional `.card.title-meta-card` (see `docs/THEME_GUIDE.md`, section 6) |
 | Header | `.slide-header` with `.sprint-badge` + `.badge-lec`, `.badge-demo` or `.badge-practice`, then `h2`, `.subtitle` |
 | Columns | `.grid-2`, `.grid-3`, `.grid-4` |
-| Card | `.card`; add `.highlight`, or `.accent-teal`, `.accent-amber`, `.accent-emerald`, `.accent-purple`, `.accent-red` |
+| Centred body | `.slide-body` after `.slide-header` |
+| Presenter | `.presenter-layout` > `.presenter-media` (`img.presenter-portrait`, optional `.presenter-qr-row` > `.presenter-qr-item` > `img.presenter-qr` + `.presenter-qr-label`) + `.card` |
+| Framed image | `.figure-card` |
+| Card | `.card`; add `.highlight`, `.accent-teal`, `.accent-amber`, `.accent-emerald`, `.accent-purple`, `.accent-red`, or `.callout-teal`, `-amber`, `-emerald`, `-red` |
 | Callout | `.callout`; add `.callout-teal`, `.callout-amber`, `.callout-emerald` or `.callout-red` |
 | Table | `<table class="matrix-table">` with `thead` and `tbody` |
 | Code | `<div class="code-container"><div class="code-header"><span>file.py</span></div><pre class="code-block"><code class="language-python">…</code></pre></div>` |
@@ -107,6 +110,7 @@ Start from this file. It expects `styles.css`, `script.js` and `mathjax/` in `Lo
 - **Mouse:** right click advances; left click outside cards, code and controls goes **back**. Put interactive content inside `a` or `button`.
 - **Pen:** `D` draws with the left button, over a slide or over the blackout (`.`). Each keeps its own drawing and `C` clears the one in view. With the pen on, the middle button erases the line under the cursor and the right button (or `K`) picks the next theme color, so right click does not advance. `S` saves a screenshot.
 - **Overflow:** a slide that is too full scrolls; nothing shrinks it. Split the slide instead of reducing font sizes.
+- **Sizes:** slides are up to 1260px wide and 88% high, grid cards centre their content, and screens at least 900px tall get 8% larger text, and screens up to 800px tall get tighter padding, headings, tables and code. `<html data-layout="classic">` restores the previous 1150px, 85% and top-aligned cards.
 - **Equal heights:** cards side by side in a grid stretch to the same height. Use `data-card-height="auto"` on the grid, slide or `<html>` to size them by content.
 - **Code:** highlighting is bundled for `javascript`, `python`, `java`, `c`, `cpp`, `csharp`, `markup`/`html`. A block without a `language-*` class is highlighted as JavaScript, so use `language-none` for shell, YAML or plain text. Escape `<` and `&`.
 - **Theme and mode:** `data-theme` is one of `senac`, `cyber`, `nord`, `dracula`, `academic`, `synthwave`, `cissaers`, `esudus`, `cesarius`; `data-theme-mode` is `light` or `dark`. A viewer's saved choice (stored only when they change it) wins over both, so **every slide must read well in light and dark**.

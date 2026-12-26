@@ -22,7 +22,7 @@ cd Lousix
 xdg-open index.html     # or just open the file in your browser
 ```
 
-`index.html` is a six-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
+`index.html` is an eight-slide demo of every feature. Copy it, replace the slides, and keep the `<link>` to `styles.css` and the `<script>` for `script.js`.
 
 **Writing a deck with an LLM?** Point it to [`AGENTS.md`](AGENTS.md): a deck skeleton, the full markup vocabulary, content rules and the checks to run.
 
@@ -51,6 +51,23 @@ Each slide is a `<section class="slide">`; the first one also carries `active`.
 ```
 
 Elements that become zoom sub-steps: `.card`, `.flow-step`, `.matrix-table`, `.teams-code-box`, `.uml-box`, `.figure-container`, `figure` and anything with `[data-zoomable]`. Notes can also be given as a `data-notes` attribute on the slide.
+
+## Layout components
+
+| Markup | Result |
+| --- | --- |
+| `<div class="slide-body">` after `.slide-header` | Fills the rest of the slide and centres its content vertically |
+| `.presenter-layout` holding `.presenter-media` and a `.card` | Photo column and text column, stacked below 960px. In `.presenter-media`: `img.presenter-portrait`, and optionally `.presenter-qr-row` > `.presenter-qr-item` > `img.presenter-qr` + `.presenter-qr-label` |
+| `<div class="figure-card">` | A framed, centred image |
+| `.card.callout-teal`, `-amber`, `-emerald`, `-red` | A card with a callout's colored edge |
+
+## Size defaults
+
+Slides are up to 1260px wide and 88% of the screen height, cards in a grid centre their content, and on screens at least 900px tall the text is 8% larger (that size is what the `+`/`-` steps count from). On screens up to 800px tall, slide padding, headings, table rows and code blocks are tighter so content fits. Decks written for the previous look (1150px, 85%, top-aligned cards, no enlargement) can restore it:
+
+```html
+<html data-layout="classic">
+```
 
 ## Card height
 

@@ -17,8 +17,28 @@
   padding: 0;
 }
 
+/* Size defaults. data-layout="classic" restores the previous ones. The larger
+   text needs height to spare, so short screens keep the browser's size. */
+:root {
+  --slide-base-scale: 1;
+  --slide-base-width: 1260px;
+  --slide-base-height: 88;
+}
+/* screen only: a print media query sees the paper's height, not the screen's */
+@media screen and (min-height: 900px) {
+  :root { --slide-base-scale: 1.08; }
+  /* the print view is measured and printed at the plain size */
+  :root:has(body.print-mode) { --slide-base-scale: 1; }
+}
+html[data-layout="classic"] {
+  --slide-base-scale: 1;
+  --slide-base-width: 1150px;
+  --slide-base-height: 85;
+  --card-content-align: normal;
+}
+
 html {
-  font-size: calc(100% * var(--slide-font-scale, 1));
+  font-size: calc(100% * var(--slide-base-scale) * var(--slide-font-scale, 1));
 }
 
 html, body {
@@ -255,9 +275,9 @@ html, body {
   right: 0;
   margin: auto;
   width: calc(100% - 60px);
-  max-width: var(--slide-max-width, 1150px);
-  height: 85%;
-  max-height: 85%;
+  max-width: var(--slide-max-width, var(--slide-base-width));
+  height: calc(var(--slide-base-height) * 1%);
+  max-height: calc(var(--slide-base-height) * 1%);
   opacity: 0;
   visibility: hidden;
   transform: translate3d(0, 0, -800px) scale(0.3);
@@ -294,10 +314,23 @@ html, body {
 [data-aspect="16:9"]  { --slide-aspect: 1.7778; }
 
 [data-aspect] .slide {
-  width: min(100cqw - 60px, 85cqh * var(--slide-aspect), var(--slide-max-width, 1150px));
-  height: min(85cqh, (100cqw - 60px) / var(--slide-aspect), var(--slide-max-width, 1150px) / var(--slide-aspect));
+  width: min(100cqw - 60px, var(--slide-base-height) * 1cqh * var(--slide-aspect), var(--slide-max-width, var(--slide-base-width)));
+  height: min(var(--slide-base-height) * 1cqh, (100cqw - 60px) / var(--slide-aspect), var(--slide-max-width, var(--slide-base-width)) / var(--slide-aspect));
   max-width: none;
   max-height: none;
+}
+
+.slide-header {
+  flex-shrink: 0;
+}
+
+.slide-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 1.25rem;
+  min-height: 0;
 }
 
 .slide.active {
@@ -309,6 +342,7 @@ html, body {
 
 .slide.zoom-mode {
   overflow: visible !important;
+  backdrop-filter: none !important;
 }
 
 .slide.exit-forward {
@@ -343,8 +377,8 @@ html, body {
   transition: opacity 0.4s ease, filter 0.4s ease, transform 0.4s ease;
 }
 
-.slide.zoom-mode .slide-header,
-.slide.zoom-mode p {
+.slide.zoom-mode .slide-header:not(.focused-target, :has(.focused-target)),
+.slide.zoom-mode p:not(.focused-target, .focused-target p) {
   opacity: 0.25;
   filter: blur(3px);
   transition: opacity 0.4s ease, filter 0.4s ease;
@@ -605,8 +639,15 @@ body:not(.light-theme) .slide.zoom-mode figure.focused-target {
 [data-card-height="equal"] { --card-row-align: stretch; }
 [data-card-height="auto"]  { --card-row-align: center; }
 
-:is(.grid-2, .grid-3, .grid-4) > .card {
+:is(.grid-2, .grid-3, .grid-4, .presenter-layout) > .card {
   align-self: var(--card-row-align, stretch);
+}
+
+/* A stretched card centres its content. align-content keeps the card a block,
+   so text, <strong> and <kbd> still flow on one line. */
+:is(.slide, .slide-body) > :is(.grid-2, .grid-3, .grid-4) > .card,
+.presenter-layout > .card {
+  align-content: var(--card-content-align, center);
 }
 
 .card:hover {
@@ -637,6 +678,15 @@ body:not(.light-theme) .slide.zoom-mode figure.focused-target {
   font-size: 0.92rem;
   line-height: 1.55;
   color: var(--text-muted, #94A3B8);
+}
+
+.card ul, .card ol {
+  padding-left: 1.35rem;
+  margin-top: 0.45rem;
+}
+
+.card li + li {
+  margin-top: 0.35rem;
 }
 
 .step-badge {
@@ -785,48 +835,64 @@ body.light-theme .callout {
   color: var(--text-main, #0F172A);
 }
 
-.callout.callout-emerald {
+.callout.callout-emerald,
+.card.callout-emerald {
   border-left: 4px solid var(--secondary-emerald, #10B981);
 }
 [data-theme-mode="light"] .callout.callout-emerald,
 html.light-theme .callout.callout-emerald,
-body.light-theme .callout.callout-emerald {
+body.light-theme .callout.callout-emerald,
+[data-theme-mode="light"] .card.callout-emerald,
+html.light-theme .card.callout-emerald,
+body.light-theme .card.callout-emerald {
   border-left-color: var(--secondary-emerald, #059669);
   background: #F0FDF4;
   border-color: #BBF7D0;
   border-left: 4px solid #059669;
 }
 
-.callout.callout-amber {
+.callout.callout-amber,
+.card.callout-amber {
   border-left: 4px solid var(--secondary-amber, #F59E0B);
 }
 [data-theme-mode="light"] .callout.callout-amber,
 html.light-theme .callout.callout-amber,
-body.light-theme .callout.callout-amber {
+body.light-theme .callout.callout-amber,
+[data-theme-mode="light"] .card.callout-amber,
+html.light-theme .card.callout-amber,
+body.light-theme .card.callout-amber {
   border-left-color: var(--secondary-amber, #D97706);
   background: #FFFBEB;
   border-color: #FDE68A;
   border-left: 4px solid #D97706;
 }
 
-.callout.callout-teal {
+.callout.callout-teal,
+.card.callout-teal {
   border-left: 4px solid var(--primary-teal, #0EA5E9);
 }
 [data-theme-mode="light"] .callout.callout-teal,
 html.light-theme .callout.callout-teal,
-body.light-theme .callout.callout-teal {
+body.light-theme .callout.callout-teal,
+[data-theme-mode="light"] .card.callout-teal,
+html.light-theme .card.callout-teal,
+body.light-theme .card.callout-teal {
   border-left-color: var(--primary-teal, #0284C7);
   background: #F0F9FF;
   border-color: #BAE6FD;
   border-left: 4px solid #0284C7;
 }
 
-.callout.callout-red {
+.callout.callout-red,
+.card.callout-red {
   border-left: 4px solid var(--danger-red, #EF4444);
 }
 [data-theme-mode="light"] .callout.callout-red,
 html.light-theme .callout.callout-red,
-body.light-theme .callout.callout-red {
+body.light-theme .callout.callout-red,
+[data-theme-mode="light"] .card.callout-red,
+html.light-theme .card.callout-red,
+body.light-theme .card.callout-red {
   border-left-color: var(--danger-red, #DC2626);
   background: #FEF2F2;
   border-color: #FECACA;
@@ -1074,6 +1140,125 @@ body.light-theme .uml-relation {
   justify-content: center;
   margin: 1rem auto;
   max-width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Presenter Slide Layout (.presenter-*)
+   -------------------------------------------------------------------------- */
+.presenter-layout {
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+.presenter-media {
+  position: relative;
+  align-self: center; /* so the QR row hangs from the photo, not from the row */
+  justify-self: center;
+  width: fit-content;
+  max-width: 330px;
+  margin-bottom: 26px; /* room for the QR row */
+}
+
+.presenter-portrait {
+  width: 330px;
+  max-width: 100%;
+  max-height: 46vh;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.12));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  display: block;
+}
+
+.presenter-qr-row {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -26px;
+  padding: 0 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  z-index: 2;
+}
+
+.presenter-qr-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: #ffffff;
+  padding: 5px 5px 4px 5px;
+  border-radius: 10px;
+  border: 2px solid var(--secondary-amber, #f59e0b);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+.presenter-qr {
+  width: 78px;
+  height: 78px;
+  background: #ffffff;
+  border-radius: 4px;
+  display: block;
+}
+
+.presenter-qr-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.1;
+}
+
+.presenter-qr-label svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+/* Short screens (1366x768 projectors and laptops): give the height to content.
+   Screen only, so printing keeps its own spacing. */
+@media screen and (max-height: 800px) {
+  html:not([data-layout="classic"]) body:not(.print-mode) .slide { padding-top: 20px; padding-bottom: 20px; }
+  html:not([data-layout="classic"]) body:not(.print-mode) .slide-header { margin-bottom: 0.75rem; }
+  html:not([data-layout="classic"]) body:not(.print-mode) .slide-header h2 { font-size: 1.8rem; margin-bottom: 0.15rem; }
+  html:not([data-layout="classic"]) body:not(.print-mode) .slide :is(th, td) { padding-top: 0.38rem; padding-bottom: 0.38rem; }
+  html:not([data-layout="classic"]) body:not(.print-mode) .slide pre { padding-top: 0.6rem; padding-bottom: 0.6rem; font-size: 0.8rem; line-height: 1.3; }
+}
+
+@media screen and (max-width: 960px) {
+  body:not(.print-mode) .presenter-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Paper has its own height, so the photo is not sized from the screen's */
+body.print-mode .presenter-portrait {
+  max-height: 340px;
+}
+
+.figure-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-card, rgba(30, 41, 59, 0.75));
+  border: 1px solid var(--bg-card-border, rgba(255, 255, 255, 0.12));
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--slide-shadow, 0 10px 25px rgba(0, 0, 0, 0.25));
+}
+
+.figure-card img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  object-fit: contain;
 }
 
 .figure-container img, figure img {
@@ -2421,7 +2606,6 @@ body.print-mode .focused-target {
 
 
 /* THEME PACKS */
-
 /* ==========================================================================
    THEME: ACADEMIC (Oxford Navy / Gold / Sage Paper Clean)
    Minimalist LaTeX-inspired aesthetic for scientific and formal presentations.
