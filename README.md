@@ -26,6 +26,13 @@ xdg-open index.html     # or just open the file in your browser
 
 **Writing a deck with an LLM?** Point it to [`AGENTS.md`](AGENTS.md): a deck skeleton, the full markup vocabulary, content rules and the checks to run.
 
+## Themes and slide templates
+
+- **Theme**: a full-featured CSS style, interchangeable with `Shift+T` (`T` switches light and dark).
+- **Slide template**: the organisation of the information on a single slide.
+
+A theme is Lousix full-featured only when it is tested and worked on against every known slide template. The templates are listed in [`docs/SLIDE_TEMPLATES.md`](docs/SLIDE_TEMPLATES.md) and shown in [`templates.html`](templates.html).
+
 ## Writing slides
 
 Each slide is a `<section class="slide">`; the first one also carries `active`.
@@ -44,7 +51,7 @@ Each slide is a `<section class="slide">`; the first one also carries `active`.
   </div>
 
   <aside class="notes">
-    <h4>Speaker notes</h4>
+    <p><strong>Speaker notes</strong></p>
     <p>Shown with <kbd>N</kbd> and printed under the slide.</p>
   </aside>
 </section>

@@ -179,6 +179,12 @@ html, body {
   font-weight: 800;
 }
 
+/* The light-mode accents are dark enough to need white text */
+[data-theme-mode="light"] .top-bar .badge-delivery,
+body.light-theme .top-bar .badge-delivery {
+  color: #FFFFFF;
+}
+
 /* Footer Bottom Bar */
 .bottom-bar {
   display: flex;
@@ -950,8 +956,8 @@ body.light-theme .card.callout-red {
 html.light-theme .btn-demo-link,
 body.light-theme .btn-demo-link {
   background: rgba(2, 132, 199, 0.1);
-  color: #0284C7;
-  border-color: #0284C7;
+  color: var(--primary-teal, #0369A1);
+  border-color: var(--primary-teal, #0369A1);
 }
 
 [data-theme-mode="light"] .btn-demo-link:hover,
@@ -1413,6 +1419,10 @@ aside.notes {
 
 .notes-indicator-hint.visible { display: inline-flex; }
 
+/* The wrapper must not take space in the slide column or on paper */
+.notes-indicator-landmark { display: contents; }
+body.print-mode .notes-indicator-landmark { display: none; }
+
 /* Laser Pointer Layer */
 .laser-pointer {
   position: fixed;
@@ -1746,6 +1756,11 @@ body.light-theme .shortcuts-table td {
   gap: 6px;
 }
 
+[data-theme-mode="light"] .btn-close-code-fs,
+body.light-theme .btn-close-code-fs {
+  color: #991B1B;
+}
+
 .btn-close-code-fs:hover {
   background: var(--danger-red, #EF4444);
   color: #FFFFFF;
@@ -1841,7 +1856,7 @@ body.light-theme .code-file-name {
 [data-theme-mode="light"] .code-fs-kbd-hint,
 html.light-theme .code-fs-kbd-hint,
 body.light-theme .code-fs-kbd-hint {
-  color: #64748B !important;
+  color: #475569 !important;
 }
 
 [data-theme-mode="light"] .code-fullscreen-body,
@@ -1990,13 +2005,6 @@ body.light-theme .code-fullscreen-pre {
   box-shadow: 0 0 10px var(--primary-teal, #0EA5E9);
   pointer-events: none;
 }
-  border-radius: 50%;
-  background: var(--primary-teal, #0EA5E9);
-  opacity: 0.45;
-  box-shadow: 0 0 8px var(--primary-teal, #0EA5E9);
-  pointer-events: none;
-}
-
 .magnifier-preview {
   position: absolute;
   top: 0;
@@ -2632,3 +2640,18 @@ body.print-mode .focused-target {
 
 
 /* THEME PACKS */
+
+/* Phones held upright: one column, so nothing has to be scrolled sideways */
+@media screen and (max-width: 600px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .matrix-table th,
+  .matrix-table td {
+    padding: 0.4rem;
+    overflow-wrap: anywhere;
+  }
+}

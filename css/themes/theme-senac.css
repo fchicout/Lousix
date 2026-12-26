@@ -158,13 +158,13 @@ body.light-theme {
 [data-theme-mode="light"] .token.property, [data-theme-mode="light"] .token.boolean, [data-theme-mode="light"] .token.number, html.light-theme .token.number, body.light-theme .token.number { color: #DC2626 !important; }
 [data-theme-mode="light"] .token.selector, [data-theme-mode="light"] .token.attr-name, [data-theme-mode="light"] .token.string, html.light-theme .token.string, body.light-theme .token.string { color: #059669 !important; }
 [data-theme-mode="light"] .token.operator, [data-theme-mode="light"] .token.keyword, html.light-theme .token.keyword, body.light-theme .token.keyword { color: #D97706 !important; font-weight: 700; }
-[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function, body.light-theme .token.function { color: #0284C7 !important; font-weight: 600; }
+[data-theme-mode="light"] .token.function, [data-theme-mode="light"] .token.class-name, html.light-theme .token.function, body.light-theme .token.function { color: #0270A9 !important; font-weight: 600; }
 [data-theme-mode="light"] .token.regex, [data-theme-mode="light"] .token.variable, html.light-theme .token.variable, body.light-theme .token.variable { color: #7C3AED !important; }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Senac Theme
    -------------------------------------------------------------------------- */
-[data-theme="senac"] .token.comment { color: #6B7F96 !important; font-style: italic; }
+[data-theme="senac"] .token.comment { color: #7B8DA2 !important; font-style: italic; }
 [data-theme="senac"] .token.punctuation { color: #A3B3C6 !important; }
 [data-theme="senac"] .token.property, [data-theme="senac"] .token.boolean, [data-theme="senac"] .token.number { color: #F87171 !important; }
 [data-theme="senac"] .token.string, [data-theme="senac"] .token.char { color: #3DBE9A !important; }
@@ -172,7 +172,7 @@ body.light-theme {
 [data-theme="senac"] .token.function, [data-theme="senac"] .token.class-name { color: #6FB1F0 !important; font-weight: 600; }
 [data-theme="senac"] .token.variable, [data-theme="senac"] .token.regex { color: #B39DFA !important; }
 
-[data-theme="senac"][data-theme-mode="light"] .token.comment { color: #6B7A8C !important; font-style: italic; }
+[data-theme="senac"][data-theme-mode="light"] .token.comment { color: #627080 !important; font-style: italic; }
 [data-theme="senac"][data-theme-mode="light"] .token.punctuation { color: #44546A !important; }
 [data-theme="senac"][data-theme-mode="light"] .token.property, [data-theme="senac"][data-theme-mode="light"] .token.boolean, [data-theme="senac"][data-theme-mode="light"] .token.number { color: #C62828 !important; }
 [data-theme="senac"][data-theme-mode="light"] .token.string, [data-theme="senac"][data-theme-mode="light"] .token.char { color: #0F6E5A !important; }

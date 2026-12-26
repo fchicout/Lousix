@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="senac" data-theme-mode="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lousix — Slide Template Gallery</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@500;600;700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Master Design System Styles (Core Layout + Swappable Themes) -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="bg-mesh"></div>
+  <div class="progress-container"><div class="progress-bar-fill"></div></div>
+
+  <div class="presentation-container">
+
+    <!-- Header Navigation Bar -->
+    <header class="top-bar">
+      <div class="logo">
+        <span class="logo-accent">Lousix</span>
+      </div>
+      <div style="display: flex; align-items: center; gap: 0.75rem;">
+        <button class="btn-ctrl" id="btn-aspect" title="Proporção do Slide: Livre, 4:3, 16:10, 16:9 (A)">▭ Livre (A)</button>
+        <button class="btn-ctrl" id="btn-font-down" title="Diminuir Fonte (-)">A-</button>
+        <button class="btn-ctrl" id="btn-font-up" title="Aumentar Fonte (+)">A+</button>
+        <button class="btn-ctrl" id="btn-theme" title="Alternar Modo Claro / Escuro (T)">☀️ Claro (T)</button>
+        <div class="badge-delivery">Multi-Theme Engine</div>
+      </div>
+    </header>
+
+    <!-- Main Slides Deck Container -->
+    <main class="slides-deck">
+
+      <!-- title -->
+      <section class="slide title-slide active" id="tpl-title">
+        <span class="sprint-badge badge-lec title-kicker">Curso &bull; Encontro 1</span>
+        <h1>Galeria de Slide Templates</h1>
+        <p class="subtitle">Um slide para cada template conhecido pelo Lousix</p>
+        <div class="card highlight title-meta-card">
+          <div class="title-meta-content">
+            <div class="title-meta-item"><div>Docente</div><div><strong>Nome do Docente</strong></div></div>
+            <div class="title-meta-divider"></div>
+            <div class="title-meta-item"><div>Formato</div><div><strong>Talk e Practice</strong></div></div>
+          </div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template title.</p></aside>
+      </section>
+
+      <!-- cards-2 -->
+      <section class="slide" id="tpl-cards-2">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">cards-2</span>
+          <h2>2 cartões</h2>
+          <div class="subtitle">Slide template <code class="language-none">cards-2</code></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Cartão 1</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-amber"><h3>Cartão 2</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template cards-2.</p></aside>
+      </section>
+
+      <!-- cards-3 -->
+      <section class="slide" id="tpl-cards-3">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">cards-3</span>
+          <h2>3 cartões</h2>
+          <div class="subtitle">Slide template <code class="language-none">cards-3</code></div>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Cartão 1</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-amber"><h3>Cartão 2</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-emerald"><h3>Cartão 3</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template cards-3.</p></aside>
+      </section>
+
+      <!-- cards-4 -->
+      <section class="slide" id="tpl-cards-4">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">cards-4</span>
+          <h2>4 cartões</h2>
+          <div class="subtitle">Slide template <code class="language-none">cards-4</code></div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><h3>Cartão 1</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-amber"><h3>Cartão 2</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-emerald"><h3>Cartão 3</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+          <div class="card accent-purple"><h3>Cartão 4</h3><p>Texto com <strong>destaque</strong>, <kbd>N</kbd> e <code class="language-none">codigo</code>.</p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template cards-4.</p></aside>
+      </section>
+
+      <!-- callouts -->
+      <section class="slide" id="tpl-callouts">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">callouts</span>
+          <h2>Destaques e faixas</h2>
+          <div class="subtitle">Slide template <code class="language-none">callouts</code></div>
+        </div>
+        <div class="grid-3">
+          <div class="card highlight"><h3>Destaque</h3><p>highlight</p></div>
+          <div class="card accent-teal"><h3>Teal</h3><p>accent-teal</p></div>
+          <div class="card accent-red"><h3>Red</h3><p>accent-red</p></div>
+          <div class="card callout-amber"><h3>Amber</h3><p>callout-amber</p></div>
+          <div class="card callout-emerald"><h3>Emerald</h3><p>callout-emerald</p></div>
+          <div class="card callout-red"><h3>Red</h3><p>callout-red</p></div>
+        </div>
+        <div class="callout callout-teal"><strong>Conclusão:</strong> uma faixa abaixo dos cartões.</div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template callouts.</p></aside>
+      </section>
+
+      <!-- table -->
+      <section class="slide" id="tpl-table">
+        <div class="slide-header">
+          <span class="sprint-badge badge-practice">table</span>
+          <h2>Tabela comparativa</h2>
+          <div class="subtitle">Slide template <code class="language-none">table</code></div>
+        </div>
+        <table class="matrix-table">
+          <thead><tr><th>Critério</th><th>Opção A</th><th>Opção B</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Custo</strong></td><td>Baixo</td><td>Alto</td></tr>
+            <tr><td><strong>Prazo</strong></td><td>Curto</td><td>Longo</td></tr>
+          </tbody>
+        </table>
+        <div class="math-highlight">Trecho com a classe math-highlight.</div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template table.</p></aside>
+      </section>
+
+      <!-- code -->
+      <section class="slide" id="tpl-code">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">code</span>
+          <h2>Código em largura total</h2>
+          <div class="subtitle">Slide template <code class="language-none">code</code></div>
+        </div>
+        <div class="code-container"><div class="code-header"><span>exemplo.py</span></div><pre class="code-block"><code class="language-python"># comentário: soma dos quadrados
+def soma(valores):
+    total = 0
+    for v in valores:
+        total += v ** 2
+    return f"total={total}" if total > 10 else None</code></pre></div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template code.</p></aside>
+      </section>
+
+      <!-- code-explained -->
+      <section class="slide" id="tpl-code-explained">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">code-explained</span>
+          <h2>Código e explicação</h2>
+          <div class="subtitle">Slide template <code class="language-none">code-explained</code></div>
+        </div>
+        <div class="grid-2">
+          <div class="code-container"><div class="code-header"><span>exemplo.py</span></div><pre class="code-block"><code class="language-python"># comentário: soma dos quadrados
+def soma(valores):
+    total = 0
+    for v in valores:
+        total += v ** 2
+    return f"total={total}" if total > 10 else None</code></pre></div>
+          <div class="card"><h3>Como funciona</h3><ol><li>Percorre os valores.</li><li>Acumula os quadrados.</li></ol><p><a class="btn-demo-link" href="https://github.com/fchicout/Lousix" target="_blank" rel="noopener">Abrir demo</a></p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template code-explained.</p></aside>
+      </section>
+
+      <!-- cards-banner -->
+      <section class="slide" id="tpl-cards-banner">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">cards-banner</span>
+          <h2>Cartões com conclusão</h2>
+          <div class="subtitle">Slide template <code class="language-none">cards-banner</code></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Antes</h3><p>Situação atual.</p></div>
+          <div class="card accent-emerald"><h3>Depois</h3><p>Situação desejada.</p></div>
+        </div>
+        <div class="callout callout-amber"><strong>Regra prática:</strong> a conclusão fica abaixo dos cartões.</div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template cards-banner.</p></aside>
+      </section>
+
+      <!-- code-compare -->
+      <section class="slide" id="tpl-code-compare">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">code-compare</span>
+          <h2>Comparação de código</h2>
+          <div class="subtitle">Slide template <code class="language-none">code-compare</code></div>
+        </div>
+        <div class="grid-2">
+          <div class="card"><h3>Antes</h3><div class="code-container"><div class="code-header"><span>antes.py</span></div><pre class="code-block"><code class="language-python"># comentário: soma dos quadrados
+def soma(valores):
+    total = 0
+    for v in valores:
+        total += v ** 2
+    return f"total={total}" if total > 10 else None</code></pre></div></div>
+          <div class="card highlight"><h3>Depois</h3><div class="code-container"><div class="code-header"><span>depois.py</span></div><pre class="code-block"><code class="language-python"># comentário: soma dos quadrados
+def soma(valores):
+    total = 0
+    for v in valores:
+        total += v ** 2
+    return f"total={total}" if total > 10 else None</code></pre></div></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template code-compare.</p></aside>
+      </section>
+
+      <!-- figure -->
+      <section class="slide" id="tpl-figure">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">figure</span>
+          <h2>Figura em destaque</h2>
+          <div class="subtitle">Slide template <code class="language-none">figure</code></div>
+        </div>
+        <div class="slide-body">
+          <figure class="figure-container"><img src="figures/metrics_f1.svg" alt="Fórmula da métrica F1"><figcaption>Figura em largura total</figcaption></figure>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template figure.</p></aside>
+      </section>
+
+      <!-- figure-text -->
+      <section class="slide" id="tpl-figure-text">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">figure-text</span>
+          <h2>Figura e texto</h2>
+          <div class="subtitle">Slide template <code class="language-none">figure-text</code></div>
+        </div>
+        <div class="grid-2">
+          <figure class="figure-container"><img src="figures/metrics_f1.svg" alt="Fórmula da métrica F1"><figcaption>Legenda da figura</figcaption></figure>
+          <div class="card"><h3>Leitura da figura</h3><p>O que observar.</p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template figure-text.</p></aside>
+      </section>
+
+      <!-- presenter -->
+      <section class="slide" id="tpl-presenter">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">presenter</span>
+          <h2>Apresentador</h2>
+          <div class="subtitle">Slide template <code class="language-none">presenter</code></div>
+        </div>
+        <div class="slide-body">
+          <div class="presenter-layout">
+            <div class="presenter-media">
+              <img class="presenter-portrait" src="figures/presenter-placeholder.svg" alt="Foto do apresentador">
+              <div class="presenter-qr-row"><div class="presenter-qr-item"><img class="presenter-qr" src="figures/qr-placeholder.svg" alt="QR do site"><span class="presenter-qr-label">Site</span></div></div>
+            </div>
+            <div class="card"><h3>Nome</h3><ul><li>Formação</li><li>Contato</li></ul></div>
+          </div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template presenter.</p></aside>
+      </section>
+
+      <!-- video -->
+      <section class="slide" id="tpl-video">
+        <div class="slide-header">
+          <span class="sprint-badge badge-demo">video</span>
+          <h2>Vídeo</h2>
+          <div class="subtitle">Slide template <code class="language-none">video</code></div>
+        </div>
+        <div class="slide-body">
+          <div class="figure-card">
+            <video controls preload="metadata" playsinline style="max-width: 100%; max-height: 40vh;" aria-label="Vídeo de exemplo"><source src="figures/video-placeholder.mp4" type="video/mp4"></video>
+          </div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template video.</p></aside>
+      </section>
+
+      <!-- steps -->
+      <section class="slide" id="tpl-steps">
+        <div class="slide-header">
+          <span class="sprint-badge badge-practice">steps</span>
+          <h2>Processo em passos</h2>
+          <div class="subtitle">Slide template <code class="language-none">steps</code></div>
+        </div>
+        <div class="grid-4">
+          <div class="card"><span class="step-badge">1</span><h3>Coletar</h3><p>Passo um.</p></div>
+          <div class="card"><span class="step-badge">2</span><h3>Preparar</h3><p>Passo dois.</p></div>
+          <div class="card"><span class="step-badge">3</span><h3>Treinar</h3><p>Passo três.</p></div>
+          <div class="card"><span class="step-badge">4</span><h3>Avaliar</h3><p>Passo quatro.</p></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template steps.</p></aside>
+      </section>
+
+      <!-- uml -->
+      <section class="slide" id="tpl-uml">
+        <div class="slide-header">
+          <span class="sprint-badge badge-lec">uml</span>
+          <h2>Diagrama de classes</h2>
+          <div class="subtitle">Slide template <code class="language-none">uml</code></div>
+        </div>
+        <div class="uml-container">
+          <div class="uml-box"><div class="uml-header">Conta</div><div class="uml-section"><div><span class="uml-vis-private">-</span> saldo: double</div><div><span class="uml-vis-public">+</span> sacar(v): boolean</div><div><span class="uml-vis-protected">#</span> validar(): void</div></div></div>
+          <div class="uml-box"><div class="uml-header">Poupança</div><div class="uml-section"><div><span class="uml-vis-public">+</span> render(): void</div></div></div>
+        </div>
+        <aside class="notes"><p><strong>Notas</strong></p><p>Template uml.</p></aside>
+      </section>
+
+    </main>
+
+    <!-- Bottom Controls & Action Bar -->
+    <footer class="bottom-bar">
+      <div class="controls-left">
+        <button class="btn-ctrl btn-circle" id="btn-prev" title="Anterior (← / Clique Esquerdo)">&lt;</button>
+      </div>
+
+      <div class="controls-right">
+        <button class="btn-ctrl btn-circle" id="btn-next" title="Próximo (→ / Clique Direito)">&gt;</button>
+        <span class="slide-counter">01 / 16</span>
+        <button class="btn-ctrl btn-circle" id="btn-help" title="Ajuda de Atalhos (?)">?</button>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Master Engine Script -->
+  <script src="script.js"></script>
+</body>
+</html>

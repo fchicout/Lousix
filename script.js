@@ -61,7 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
     shortcutsOverlay.innerHTML = `
       <div class="shortcuts-modal">
         <div class="shortcuts-modal-header">
-          <h3>⌨️ Atalhos do Teclado — Apresentação</h3>
+          <h3 aria-level="2">⌨️ Atalhos do Teclado — Apresentação</h3>
           <button class="shortcuts-modal-close" id="btn-close-modal" title="Fechar (Esc)">✕</button>
         </div>
         <table class="shortcuts-table">
@@ -726,6 +726,13 @@ document.addEventListener('DOMContentLoaded', () => {
   })();
 
   // Main UI & Active Slide State Updater
+  function markScrollable(slide) {
+    if (!slide) return;
+    if (slide.scrollHeight > slide.clientHeight + 1 || slide.scrollWidth > slide.clientWidth + 1) slide.setAttribute('tabindex', '0');
+    else slide.removeAttribute('tabindex');
+  }
+  window.addEventListener('resize', () => markScrollable(slides[currentSlideIndex]));
+
   function updateSlide(index, subStep = 0) {
     if (document.body.classList.contains('print-mode')) return;
     if (index < 0 || index >= totalSlides) return;
@@ -762,6 +769,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (activeSlide) {
       activeSlide.scrollTop = 0;
       applyBlockFocus(activeSlide, currentSubStep - 1);
+      markScrollable(activeSlide);
     }
 
     if (slideCounter) {
@@ -1081,11 +1089,13 @@ document.addEventListener('DOMContentLoaded', () => {
     annotationCanvas.className = 'annotation-canvas';
     document.body.appendChild(annotationCanvas);
   }
+  annotationCanvas.setAttribute('aria-hidden', 'true'); // ink carries no text for a screen reader
 
   // The blank screen ('.') has its own ink layer, stacked above it, so slide
   // annotations stay hidden while blanked and each surface keeps its drawing.
   const blankCanvas = document.createElement('canvas');
   blankCanvas.className = 'annotation-canvas annotation-canvas-blank';
+  blankCanvas.setAttribute('aria-hidden', 'true');
   document.body.appendChild(blankCanvas);
 
   const inkCanvases = [annotationCanvas, blankCanvas];
@@ -1472,13 +1482,20 @@ document.addEventListener('DOMContentLoaded', () => {
   // --------------------------------------------------------------------------
   let notesIndicator = document.querySelector('.notes-indicator-hint');
   if (!notesIndicator) {
-    notesIndicator = document.createElement('div');
+    notesIndicator = document.createElement('button');
+    notesIndicator.type = 'button';
     notesIndicator.className = 'notes-indicator-hint';
     notesIndicator.setAttribute('title', 'Notas do Apresentador disponíveis (Pressione N)');
-    notesIndicator.innerHTML = '<span class="mic-icon">🎙️</span>';
+    notesIndicator.setAttribute('aria-label', 'Abrir notas do apresentador');
+    notesIndicator.innerHTML = '<span class="mic-icon" aria-hidden="true">🎙️</span>';
     notesIndicator.addEventListener('click', toggleNotesPanel);
     const viewport = document.querySelector('.slide-viewport') || document.querySelector('.presentation-container') || document.body;
-    viewport.appendChild(notesIndicator);
+    // A landmark of its own, so the control is not loose content on the page
+    const landmark = document.createElement('aside');
+    landmark.className = 'notes-indicator-landmark';
+    landmark.setAttribute('aria-label', 'Notas do apresentador');
+    landmark.appendChild(notesIndicator);
+    viewport.appendChild(landmark);
   }
 
   function updatePresenterNotes(slide) {
@@ -1744,6 +1761,9 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
       `;
       document.body.appendChild(codeOverlay);
+      asDialog(codeOverlay, 'Código em tela cheia');
+      // focusable so a keyboard can scroll long code
+      codeOverlay.querySelector('.code-fullscreen-body').setAttribute('tabindex', '0');
 
       const btnClose = document.getElementById('btn-close-code-fs');
       if (btnClose) {
@@ -1865,8 +1885,74 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Global Keyboard Controls
+  // --------------------------------------------------------------------------
+  // Keyboard and screen reader access
+  // --------------------------------------------------------------------------
+  // Only a control reached with Tab keeps Space for itself: after a mouse click
+  // the button stays focused, and Space must go on advancing the slides
+  let tabbing = false;
+  let tabbedControl = null;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Tab') tabbing = true; }, true);
+  document.addEventListener('mousedown', () => { tabbing = false; tabbedControl = null; }, true);
+  document.addEventListener('focusin', (e) => { tabbedControl = tabbing ? e.target : null; });
+
+  // Symbol-only buttons written in decks get a name, unless the author gave one
+  const BUTTON_NAMES = {
+    'btn-prev': 'Anterior', 'btn-next': 'Próximo', 'btn-help': 'Atalhos do teclado',
+    'btn-font-down': 'A- diminuir fonte', 'btn-font-up': 'A+ aumentar fonte'
+  };
+  Object.entries(BUTTON_NAMES).forEach(([id, name]) => {
+    const button = document.getElementById(id);
+    if (button && !button.hasAttribute('aria-label')) button.setAttribute('aria-label', name);
+  });
+
+  // A dialog takes focus when it opens, keeps Tab inside and gives focus back
+  function asDialog(element, label) {
+    if (!element) return;
+    element.setAttribute('role', 'dialog');
+    element.setAttribute('aria-modal', 'true');
+    element.setAttribute('aria-label', label);
+    const controls = () => [...element.querySelectorAll('button, input, a[href], [tabindex="0"]')]
+      .filter((control) => control.offsetParent !== null || control.getClientRects().length);
+    let open = false;
+    let returnTo = null;
+    new MutationObserver(() => {
+      if (element.classList.contains('active') === open) return;
+      open = !open;
+      if (open) {
+        returnTo = document.activeElement;
+        if (!element.contains(returnTo)) controls()[0]?.focus({ preventScroll: true });
+      } else {
+        if (element.contains(document.activeElement)) document.activeElement.blur();
+        if (returnTo && returnTo !== document.body && tabbedControl !== null) returnTo.focus({ preventScroll: true });
+        returnTo = null;
+      }
+    }).observe(element, { attributes: true, attributeFilter: ['class'] });
+    element.addEventListener('keydown', (e) => {
+      const list = controls();
+      if (e.key !== 'Tab' || !list.length) return;
+      const step = e.shiftKey ? -1 : 1;
+      const next = list[(list.indexOf(document.activeElement) + step + list.length) % list.length];
+      e.preventDefault();
+      next.focus();
+    }, true);
+  }
+  asDialog(shortcutsOverlay, 'Atalhos do teclado');
+  asDialog(gotoOverlay, 'Ir para o slide');
+  asDialog(lightboxModal, 'Figura ampliada');
+  notesPanel.setAttribute('role', 'region');
+  notesPanel.setAttribute('aria-label', 'Notas do apresentador');
+  btnCloseNotes?.setAttribute('aria-label', 'Fechar notas');
+  btnCloseLightbox?.setAttribute('aria-label', 'Fechar figura');
+  document.getElementById('btn-close-modal')?.setAttribute('aria-label', 'Fechar atalhos');
+  printControlsOverlay.setAttribute('role', 'region');
+  printControlsOverlay.setAttribute('aria-label', 'Modo de impressão');
+  themeToast.setAttribute('role', 'status');
+
   document.addEventListener('keydown', (e) => {
     if (e.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+    // Space on a control reached with Tab presses it, as it does anywhere else
+    if (e.key === ' ' && e.target === tabbedControl && e.target.matches('button, summary, video')) return;
     // Ctrl, Cmd and Alt combinations belong to the browser. AltGr is only how some layouts type a character
     if ((e.ctrlKey || e.metaKey || e.altKey) && !e.getModifierState('AltGraph')) return;
 

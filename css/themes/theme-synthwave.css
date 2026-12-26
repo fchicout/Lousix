@@ -42,7 +42,7 @@
   /* Typography & Text */
   --text-main: #FFFFFF;
   --text-muted: #E0C3FC;
-  --text-dim: #9D4EDD;
+  --text-dim: #A45BDF;
 
   --font-heading: 'Outfit', 'Inter', -apple-system, sans-serif;
   --font-body: 'Inter', -apple-system, sans-serif;
@@ -54,7 +54,7 @@
   --drawing-color: #00F0FF;
   --card-border-radius: 22px;
   --slide-shadow: 0 30px 70px -10px rgba(255, 42, 133, 0.25), 0 20px 40px rgba(0, 0, 0, 0.8);
-  --progress-gradient: linear-gradient(90deg, #FF2A85, #9D4EDD, #00F0FF);
+  --progress-gradient: linear-gradient(90deg, #FF2A85, #A45BDF, #00F0FF);
 }
 
 /* --------------------------------------------------------------------------
@@ -80,16 +80,16 @@
   --bg-mesh-2: rgba(8, 145, 178, 0.06);
   --bg-mesh-3: rgba(147, 51, 234, 0.05);
 
-  --primary-teal: #0891B2;
+  --primary-teal: #066F89;
   --primary-teal-glow: rgba(8, 145, 178, 0.30);
-  --secondary-amber: #D97706;
-  --secondary-emerald: #059669;
-  --accent-purple: #D9116B;
+  --secondary-amber: #A25904;
+  --secondary-emerald: #047854;
+  --accent-purple: #BF0F5E;
   --danger-red: #E11D48;
 
-  --primary: #D9116B;
+  --primary: #BF0F5E;
   --primary-glow: rgba(217, 17, 107, 0.30);
-  --accent: #0891B2;
+  --accent: #066F89;
 
   --text-main: #2E1065;
   --text-muted: #6B21A8;
@@ -97,15 +97,15 @@
 
   --laser-color: #E11D48;
   --laser-glow: rgba(225, 29, 72, 0.7);
-  --drawing-color: #D9116B;
+  --drawing-color: #BF0F5E;
   --slide-shadow: 0 20px 45px -8px rgba(157, 78, 221, 0.15);
-  --progress-gradient: linear-gradient(90deg, #D9116B, #9333EA, #0891B2);
+  --progress-gradient: linear-gradient(90deg, #BF0F5E, #9333EA, #066F89);
 }
 
 /* --------------------------------------------------------------------------
    Syntax Highlighting Tokens for Synthwave Theme
    -------------------------------------------------------------------------- */
-[data-theme="synthwave"] .token.comment { color: #9D4EDD !important; font-style: italic; }
+[data-theme="synthwave"] .token.comment { color: #A45BDF !important; font-style: italic; }
 [data-theme="synthwave"] .token.punctuation { color: #FFFFFF !important; }
 [data-theme="synthwave"] .token.property, [data-theme="synthwave"] .token.boolean, [data-theme="synthwave"] .token.number { color: #FFE600 !important; }
 [data-theme="synthwave"] .token.string, [data-theme="synthwave"] .token.char { color: #05FFA1 !important; }
@@ -115,8 +115,8 @@
 
 [data-theme="synthwave"][data-theme-mode="light"] .token.comment { color: #7E22CE !important; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.punctuation { color: #2E1065 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #D97706 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #059669 !important; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #D9116B !important; font-weight: 700; }
-[data-theme="synthwave"][data-theme-mode="light"] .token.function { color: #0891B2 !important; font-weight: 600; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.boolean, [data-theme="synthwave"][data-theme-mode="light"] .token.property, [data-theme="synthwave"][data-theme-mode="light"] .token.number { color: #A25904 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.string { color: #047854 !important; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.keyword { color: #BF0F5E !important; font-weight: 700; }
+[data-theme="synthwave"][data-theme-mode="light"] .token.function, [data-theme="synthwave"][data-theme-mode="light"] .token.class-name { color: #066F89 !important; font-weight: 600; }
 [data-theme="synthwave"][data-theme-mode="light"] .token.variable { color: #9333EA !important; }
